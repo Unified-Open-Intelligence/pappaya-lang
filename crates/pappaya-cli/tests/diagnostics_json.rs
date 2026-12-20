@@ -770,26 +770,45 @@ fn a_build_names_the_path_it_refuses() {
 
 #[cfg(unix)]
 #[test]
-fn a_failed_probe_of_the_toolchain_is_written_at_stage_build_with_no_file() {
+fn a_missing_or_failing_linker_is_a_toolchain_probe_in_both_languages() {
     let scratch = Scratch::new();
     scratch.file("valid.papx", VALID_STRICT);
+    scratch.file("valid.pap", VALID_ENGLISH);
     let real = Toolchain::find(Rustc::Pinned, &scratch.dir().join("valid.papx"))
         .expect("the pinned rustc");
     fs::create_dir_all(scratch.dir().join("empty")).expect("a folder with no linker");
-    let mut build = pappaya_in(
-        scratch.dir(),
-        &with_flag("build", &["valid.papx", "-o", "built", ALLOW_OTHER_RUSTC]),
+    executable::write(
+        &scratch.dir().join("broken/cc"),
+        "#!/bin/sh\nprintf 'linker version unavailable\\nsecond line\\n' >&2\nexit 1\n",
     );
-    build
-        .env(CACHE_VARIABLE, cache())
-        .env(RUSTC_VARIABLE, real.rustc_path())
-        .env("PATH", scratch.dir().join("empty"));
-    let refused = bounded::output(bounded::started(&mut build));
-    assert_eq!(status(&refused), Some(74), "{}", text(&refused.stderr));
-    let lines = lines_of(&refused);
-    assert_eq!(lines.stages(), ["build"]);
-    assert_eq!(lines.objects[0]["file"], Value::Null);
-    assert!(!scratch.dir().join("built").exists());
+    for input in ["valid.papx", "valid.pap"] {
+        for (folder, expected) in [
+            ("empty", "cannot find cc"),
+            ("broken", "linker version unavailable"),
+        ] {
+            let mut build = pappaya_in(
+                scratch.dir(),
+                &with_flag("build", &[input, "-o", "built", ALLOW_OTHER_RUSTC]),
+            );
+            build
+                .env(CACHE_VARIABLE, cache())
+                .env(RUSTC_VARIABLE, real.rustc_path())
+                .env("PATH", scratch.dir().join(folder));
+            let refused = bounded::output(bounded::started(&mut build));
+            assert_eq!(status(&refused), Some(74), "{}", text(&refused.stderr));
+            assert!(refused.stdout.is_empty());
+            let lines = lines_of(&refused);
+            assert_eq!(lines.stages(), ["toolchain"], "{input} {folder}");
+            let object = &lines.objects[0];
+            assert_eq!(object["file"], Value::Null);
+            assert_eq!(object["code"], Value::Null);
+            assert!(
+                object["message"].as_str().unwrap().contains(expected),
+                "{object}"
+            );
+            assert!(!scratch.dir().join("built").exists());
+        }
+    }
 }
 
 #[cfg(unix)]

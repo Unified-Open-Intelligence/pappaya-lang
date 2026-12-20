@@ -415,7 +415,9 @@ pub fn build_refused(program: &Path, error: &BuildError) -> String {
             )
         }
         BuildError::Clash(..) => format!("pappaya build: {error}; {NO_SENTENCE}"),
-        BuildError::Files(..) => format!("pappaya: {}", on_one_line(&error.to_string())),
+        BuildError::Probe(_) | BuildError::Files(..) => {
+            format!("pappaya: {}", on_one_line(&error.to_string()))
+        }
     }
 }
 

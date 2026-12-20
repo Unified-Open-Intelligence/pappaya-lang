@@ -4,6 +4,7 @@ use std::path::Path;
 
 use crate::abort::{Reason, Site, abort};
 use crate::context::Cx;
+use crate::diagnostics;
 use crate::show::Show;
 use crate::streams::{standard_error, standard_output};
 
@@ -47,7 +48,11 @@ impl Output for Stderr {
     }
 
     fn send(self, text: &str) -> io::Result<()> {
-        sent(standard_error(), text)
+        if diagnostics::enabled() {
+            diagnostics::output(&mut standard_error(), text)
+        } else {
+            sent(standard_error(), text)
+        }
     }
 }
 

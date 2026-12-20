@@ -186,7 +186,7 @@ fn a_missing_section_is_not_a_working_link() {
 }
 
 #[test]
-fn the_inventory_accounts_for_both_diagnostic_exceptions_and_all_pending_table_rows() {
+fn the_inventory_accounts_for_diagnostic_repairs_and_all_pending_table_rows() {
     let text = read(OUTPUT);
     let page = rendered(&text);
     let entries = rows(
@@ -210,9 +210,41 @@ fn the_inventory_accounts_for_both_diagnostic_exceptions_and_all_pending_table_r
             "incomplete entry {entry:?}"
         );
     }
+    let reported = rows(
+        &page,
+        &[
+            "ID",
+            "Kind",
+            "What happened",
+            "Found by",
+            "State",
+            "User report",
+            "Case",
+        ],
+    )
+    .unwrap();
     for id in ["D1-probe", "D1-native"] {
-        assert_eq!(entries.iter().filter(|row| row[0] == id).count(), 1, "{id}");
+        assert_eq!(
+            reported
+                .iter()
+                .filter(|row| row[0] == id && row[4] == "closed")
+                .count(),
+            1,
+            "{id}"
+        );
+        assert!(!entries.iter().any(|row| row[0] == id), "{id}");
     }
+    let diagnostics = read("spec/diagnostics-v1.md");
+    let document = rendered(&diagnostics);
+    let today = document
+        .paragraphs
+        .iter()
+        .find(|line| line.starts_with("Today."))
+        .expect("diagnostic status");
+    assert!(
+        !today.to_lowercase().contains("not yet enforced"),
+        "record new diagnostic exceptions in the ledger"
+    );
     for item in fs::read_dir(repo_root().join("spec")).unwrap() {
         let file = item.unwrap().path();
         if file.extension().is_none_or(|ext| ext != "md") || file.ends_with("known-holes.md") {

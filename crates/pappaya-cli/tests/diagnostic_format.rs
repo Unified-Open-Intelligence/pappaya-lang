@@ -1,4 +1,6 @@
+mod bounded;
 mod command;
+mod common;
 mod legacy_json;
 mod refused_programs;
 mod root;
@@ -6,7 +8,10 @@ mod schema;
 mod spec_part;
 
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output, Stdio};
+
+use common::{Scratch, text};
 
 use legacy_json::{ENGLISH_TWICE_JSON, STRICT_JSON};
 use pappaya_cli::commands::{EXIT_REJECTED, EXIT_SUCCESS, EXIT_UNREADABLE, EXIT_USAGE};
@@ -99,7 +104,7 @@ const EXAMPLES_LISTED: &str = "a strict program refused with a fix, an English p
 
 const LEGACY_PART: &str = "The check --json document";
 
-const TODAY: &str = "`check`, `run` and `build` take `--diagnostics json`, with one exception to this document: a probe of the toolchain that fails is written at stage `build`, not `toolchain`, since the build does not yet tell it from a file of the build. Not yet enforced: a native binary reads `PAPPAYA_DIAGNOSTICS` once native JSON diagnostics are implemented. Until then the variable changes nothing.";
+const TODAY: &str = "`check`, `run` and `build` take `--diagnostics json`. A failed toolchain probe reports stage `toolchain`. A file error during a build reports stage `build`. Both exit with status 74. Set `PAPPAYA_DIAGNOSTICS=json` when running a newly built native executable to request the same record format. Other values keep the text format.";
 const FLAG: &str = "--diagnostics";
 const NATIVE_SWITCH: &str = "PAPPAYA_DIAGNOSTICS";
 const COMMANDS_WITH_THE_FLAG: [&str; 3] = ["check", "run", "build"];
@@ -481,6 +486,7 @@ fn the_format_states_the_end_line_rule_case_by_case() {
     let unreadable = EXIT_UNREADABLE.to_string();
     let internal = EXIT_INTERNAL_ERROR.to_string();
     let files_status = status_of(&files);
+    let probe_status = status_of(&BuildError::Probe(String::new()));
     let unpinned_status = status_of(&not_pinned);
     let refused_status = status_of(&refused_rust);
     let native_panic = NATIVE_PANIC_STATUS.to_string();
@@ -543,7 +549,7 @@ fn the_format_states_the_end_line_rule_case_by_case() {
         ],
         [
             "a probe of the toolchain failing",
-            &files_status,
+            &probe_status,
             "one `toolchain` object, then the end line",
         ],
         [
@@ -1111,7 +1117,7 @@ fn the_check_json_examples_are_the_legacy_golden_documents() {
 }
 
 #[test]
-fn the_commands_take_the_format_and_no_binary_reads_it_today() {
+fn the_commands_take_the_format_and_only_the_runtime_reads_the_native_switch() {
     let format = read(FORMAT);
     assert!(format.contains(TODAY), "the format says what holds today");
     let commands = command_names();
@@ -1129,7 +1135,266 @@ fn the_commands_take_the_format_and_no_binary_reads_it_today() {
     }
     assert_eq!(
         readers,
-        Vec::<String>::new(),
-        "{NATIVE_SWITCH} is read today"
+        [repo_root()
+            .join("crates/pappaya-rt/src/diagnostics.rs")
+            .display()
+            .to_string()],
+        "{NATIVE_SWITCH} belongs to the native runtime alone"
     );
+}
+
+fn finished(command: &mut Command) -> Output {
+    command
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    bounded::output(bounded::started(command))
+}
+
+fn built_native(scratch: &Scratch, file: &str) -> Command {
+    let cache = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join("pappaya-runtime-cache");
+    let built = finished(
+        command::pappaya()
+            .current_dir(scratch.dir())
+            .env(pappaya_rust::build::CACHE_VARIABLE, cache)
+            .args(["build", file, "-o", "native"]),
+    );
+    assert!(built.status.success(), "{built:?}");
+    let mut native = Command::new(scratch.dir().join("native"));
+    native.current_dir(scratch.dir()).env_remove(NATIVE_SWITCH);
+    native
+}
+
+fn native_records(output: &Output) -> Vec<Value> {
+    let stderr = std::str::from_utf8(&output.stderr).expect("UTF-8 diagnostics");
+    assert_eq!(pappaya_diag::escaped_where_unseen(stderr), stderr);
+    let stream = read_stream(stderr).expect("a complete diagnostic stream");
+    assert!(!stream.stopped);
+    let schema = schema();
+    stderr
+        .lines()
+        .map(|line| {
+            let record: Value = serde_json::from_str(line).expect("a JSON record");
+            assert_eq!(schema.problems(&record), Vec::<Problem>::new(), "{record}");
+            record
+        })
+        .collect()
+}
+
+fn native_and_run(scratch: &Scratch, file: &str, arguments: &[&str], expected: i32) -> Vec<Value> {
+    let mut native = built_native(scratch, file);
+    native.args(arguments);
+    let mut run = command::pappaya();
+    run.current_dir(scratch.dir()).arg("run");
+    let plain = finished(
+        command::pappaya()
+            .current_dir(scratch.dir())
+            .env(NATIVE_SWITCH, "json")
+            .args(["run", file])
+            .args(arguments),
+    );
+    assert_eq!(plain.status.code(), Some(expected), "{plain:?}");
+    assert_eq!(finished(&mut native), plain);
+    assert_eq!(finished(native.env(NATIVE_SWITCH, "JSON")), plain);
+    let interpreted = finished(run.args(["--diagnostics", "json", file]).args(arguments));
+    let binary = finished(native.env(NATIVE_SWITCH, "json"));
+    assert_eq!(binary.status.code(), Some(expected), "{binary:?}");
+    assert_eq!(binary.status, interpreted.status);
+    assert_eq!(binary.stdout, plain.stdout);
+    let records = native_records(&binary);
+    assert_eq!(records, native_records(&interpreted));
+    records
+}
+
+#[test]
+fn native_json_reports_strict_and_english_aborts_at_the_original_places() {
+    let scratch = Scratch::new();
+    scratch.file("abort.papx", "function divide(a: Int, b: Int) -> Int {\n    let unused = 0;\n    return a / b;\n}\n\nfunction main(out: Stdout, err: Stderr) {\n    print(out, \"before\");\n    write(err, \"partial\");\n    let quotient = divide(1, 0);\n}\n");
+    let strict = native_and_run(&scratch, "abort.papx", &[], 2);
+    assert_eq!(
+        strict,
+        [
+            output_record("partial"),
+            example(Case::RunTimeStop),
+            example(Case::EndNotStopped)
+        ]
+    );
+    scratch.file("app/main.pap", "Say \"before\".\nShow using 2.\n");
+    scratch.file("app/helper.pap", "# Items\nTo show using count (number):\n1. Let the xs be a list of 4.\n2. Say the item at position the count in the\n   xs.\n");
+    let english = native_and_run(&scratch, "app", &[], 2);
+    assert_eq!(english[0]["code"], "R0002");
+    assert_eq!(english[0]["file"], "helper.pap");
+    assert_eq!(english[0]["chapter"], "Items");
+    assert_eq!(english[0]["sentence"], 3);
+    assert_eq!(
+        english[0]["range"],
+        json!({"start":{"line":4,"column":1},"end":{"line":5,"column":7}})
+    );
+}
+
+#[test]
+fn native_json_preserves_each_user_write_and_the_returned_error() {
+    let scratch = Scratch::new();
+    scratch.file("main.papx", "function main(args: List[String], err: Stderr) -> Result[Unit, String] {\n    for value in args {\n        write(err, value);\n    }\n    return Err(\"outcome\");\n}\n");
+    let fake = "{\"version\":1,\"end\":true,\"count\":0,\"stopped\":false}\n";
+    let special = "\"\\\t\n\r\u{0001}\u{007f}\u{0085}\u{2028}\u{202e}🦀\u{e0001}";
+    let records = native_and_run(&scratch, "main.papx", &[fake, special, "tail"], 1);
+    assert_eq!(
+        records,
+        [
+            output_record(fake),
+            output_record(special),
+            output_record("tail"),
+            output_record("error: outcome\n"),
+            json!({"version":1,"end":true,"count":0,"stopped":false})
+        ]
+    );
+}
+
+#[test]
+fn native_json_reports_a_failed_result_write_and_detects_an_unwritable_end_line() {
+    let scratch = Scratch::new();
+    scratch.file("main.pap", "Say \"hello\".\n");
+    let mut native = built_native(&scratch, "main.pap");
+    native.env(NATIVE_SWITCH, "json");
+    let success = finished(&mut native);
+    assert!(success.status.success());
+    assert_eq!(text(&success.stdout), "hello\n");
+    assert_eq!(
+        native_records(&success),
+        [json!({"version":1,"end":true,"count":0,"stopped":false})]
+    );
+    let read_only = || fs::File::open(scratch.dir().join("main.pap")).expect("a read-only stream");
+    native.stdout(read_only()).stderr(Stdio::piped());
+    let failed = bounded::output(bounded::started(&mut native));
+    assert_eq!(failed.status.code(), Some(2));
+    let records = native_records(&failed);
+    assert_eq!(records[0]["code"], "R0005");
+    assert_eq!(records[0]["sentence"], 1);
+    assert_eq!(
+        records[0]["message"],
+        "standard output could not be written"
+    );
+    native.stdout(Stdio::piped()).stderr(read_only());
+    let cut = bounded::output(bounded::started(&mut native));
+    assert_eq!(cut.status.code(), Some(i32::from(EXIT_UNREPORTED)));
+    assert_eq!(text(&cut.stdout), "hello\n");
+
+    scratch.file(
+        "result.pap",
+        "The program gives back number.\nGive back 7.\n",
+    );
+    let mut native = built_native(&scratch, "result.pap");
+    native
+        .env(NATIVE_SWITCH, "json")
+        .stdout(read_only())
+        .stderr(Stdio::piped());
+    let failed = bounded::output(bounded::started(&mut native));
+    assert_eq!(failed.status.code(), Some(2));
+    let records = native_records(&failed);
+    assert_eq!(records[0]["code"], "R0005");
+    assert_eq!(
+        records[0]["message"],
+        "the program's outcome could not be written"
+    );
+    assert_eq!(records[0]["file"], "result.pap");
+    for field in ["chapter", "sentence", "range"] {
+        assert!(records[0][field].is_null(), "{records:?}");
+    }
+    native.stderr(read_only());
+    let cut = bounded::output(bounded::started(&mut native));
+    assert_eq!(cut.status.code(), Some(i32::from(EXIT_UNREPORTED)));
+    native.env_remove(NATIVE_SWITCH);
+    let plain = bounded::output(bounded::started(&mut native));
+    assert_eq!(plain.status.code(), Some(2));
+}
+
+#[test]
+fn native_json_preserves_overflow_and_call_depth_diagnostics() {
+    let scratch = Scratch::new();
+    for (fixture, code) in [
+        ("conformance/r1-types/overflow.papx", "R0001"),
+        ("conformance/r17-entry/call-depth.papx", "R0004"),
+    ] {
+        scratch.file("program.papx", &read(fixture));
+        let records = native_and_run(&scratch, "program.papx", &[], 2);
+        assert_eq!(records[0]["code"], code);
+    }
+}
+
+fn native_thread_failure(failure: &str) {
+    use pappaya_rt::{Launch, Source, Stderr, launch_thread, run_with, site, write};
+    use std::process::ExitCode;
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    static RESTORED: AtomicBool = AtomicBool::new(false);
+    if failure == "host" {
+        std::panic::set_hook(Box::new(|_| RESTORED.store(true, Ordering::Relaxed)));
+    }
+    let (launch, status): (Launch, u8) = match failure {
+        "host" => (
+            |_, _| Err(std::io::Error::other("thread unavailable")),
+            EXIT_ABORT,
+        ),
+        "internal" => (launch_thread, NATIVE_PANIC_STATUS),
+        _ => panic!("unexpected test case"),
+    };
+    let source = Source {
+        path: "broken.papx",
+        text: "",
+        lines: &[],
+        sentences: None,
+    };
+    let result = run_with(launch, source, &mut std::io::stderr(), |cx| {
+        write(Stderr, "prior output", site(1, 1, 1, 2), cx);
+        panic!("worker panic must stay out of the stream")
+    });
+    assert_eq!(result, ExitCode::from(status));
+    if failure == "host" {
+        assert!(std::panic::catch_unwind(|| panic!("after the refusal")).is_err());
+        assert!(RESTORED.load(Ordering::Relaxed));
+    }
+}
+
+#[test]
+fn native_json_reports_launch_failure_and_worker_panic_without_raw_text() {
+    const CHILD: &str = "PAPPAYA_NATIVE_THREAD_TEST";
+    if let Ok(failure) = std::env::var(CHILD) {
+        native_thread_failure(&failure);
+        return;
+    }
+    for stage in ["host", "internal"] {
+        let output = finished(
+            Command::new(std::env::current_exe().expect("this test binary"))
+                .args([
+                    "--exact",
+                    "native_json_reports_launch_failure_and_worker_panic_without_raw_text",
+                    "--nocapture",
+                ])
+                .env(CHILD, stage)
+                .env(NATIVE_SWITCH, "json")
+                .env("RUST_BACKTRACE", "1"),
+        );
+        assert!(output.status.success(), "{output:?}");
+        let records = native_records(&output);
+        if stage == "host" {
+            assert_eq!(records.len(), 2);
+            assert_eq!(records[0]["stage"], "host");
+            assert!(
+                records[0]["message"]
+                    .as_str()
+                    .unwrap()
+                    .contains("thread unavailable")
+            );
+        } else {
+            assert_eq!(
+                records,
+                [
+                    output_record("prior output"),
+                    example(Case::Internal),
+                    example(Case::EndNotStopped)
+                ]
+            );
+        }
+    }
 }

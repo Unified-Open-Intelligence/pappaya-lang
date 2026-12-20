@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use common::{cases_dir, written_english};
 use pappaya_diag::rules::{ENGLISH, Reference, Registry};
 use pappaya_english::GCode;
-use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
+use pulldown_cmark::{CodeBlockKind, Event, Options, Parser, Tag, TagEnd};
 
 fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -835,8 +835,68 @@ fn every_form_in_the_list_is_read_and_said_back() {
     assert_eq!(checked, FORM_CHECKS, "the forms list's checks");
 }
 
-const FORM_ROWS: usize = 57;
-const FORM_CHECKS: usize = 185;
+const FORM_ROWS: usize = 61;
+const FORM_CHECKS: usize = 193;
+
+fn form_programs() -> Vec<String> {
+    let forms = read(&root().join("spec/english-forms.md"));
+    let mut programs = Vec::new();
+    let mut current = None;
+    for event in Parser::new_ext(&forms, Options::ENABLE_TABLES) {
+        match event {
+            Event::Start(Tag::CodeBlock(CodeBlockKind::Fenced(lang))) if lang.as_ref() == "pap" => {
+                current = Some(String::new());
+            }
+            Event::Text(text) => {
+                if let Some(program) = &mut current {
+                    program.push_str(&text);
+                }
+            }
+            Event::End(TagEnd::CodeBlock) => {
+                if let Some(program) = current.take() {
+                    programs.push(program);
+                }
+            }
+            _ => {}
+        }
+    }
+    programs
+}
+
+fn explain_example(text: &str) -> Vec<String> {
+    let file = pappaya_english::SourceFile {
+        name: "main.pap".to_string(),
+        text: text.to_string(),
+    };
+    let checked = pappaya_english::check(&[file])
+        .unwrap_or_else(|error| panic!("the example must check: {text}\n{}", error.kind.id()));
+    let [file] = checked.said_back().try_into().expect("one example file");
+    file.lines
+}
+
+#[test]
+fn the_forms_guide_shows_the_four_near_forms_and_when_a_procedure_wins() {
+    let programs = form_programs();
+    let [source, explained, call] = programs.as_slice() else {
+        panic!("expected a program, its explanation and a procedure example");
+    };
+    for phrase in [
+        "Increase the total by",
+        "greater than",
+        "print",
+        "Show total.",
+    ] {
+        assert!(source.contains(phrase), "missing {phrase:?} in {source}");
+    }
+    let expected: Vec<_> = explained.lines().collect();
+    assert_eq!(explain_example(source), expected);
+    assert_eq!(explain_example(explained), expected);
+
+    let case = "e11-a-procedure-call-wins-over-show";
+    assert_eq!(call, &read(&cases_dir().join(format!("{case}.pap"))));
+    let spec = read(&cases_dir().join(format!("{case}.expect")));
+    assert_eq!(explain_example(call), field(&spec, "says:"));
+}
 
 #[test]
 fn a_form_pattern_reads_placeholders_as_any_words() {

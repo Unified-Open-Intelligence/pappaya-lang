@@ -162,11 +162,28 @@ fn reported_source(path: &str, reported: Reported<'_>, out: &mut Writer) {
         Reported::AtSentences { origins, shown } => {
             out.line("text: \"\",");
             out.line("lines: &[],");
-            out.open("sentences: Some(&[");
-            for said in origins.said() {
-                out.line(&format!("{},", string_literal(&shown(&said.to_string()))));
+            out.open("sentences: Some(const { &[");
+            for (said, (end_line, end_col)) in origins.sentences_with_ends() {
+                let place = &said.place;
+                let chapter = place.chapter.as_deref().map_or_else(
+                    || "None".to_string(),
+                    |title| format!("Some({})", string_literal(title)),
+                );
+                out.open(&format!("{RT}::Sentence {{"));
+                out.line(&format!(
+                    "shown: {},",
+                    string_literal(&shown(&said.to_string()))
+                ));
+                out.line(&format!("file: {},", string_literal(&place.file)));
+                out.line(&format!("chapter: {chapter},"));
+                out.line(&format!("number: {},", place.number));
+                out.line(&format!(
+                    "range: {RT}::site({}, {}, {end_line}, {end_col}),",
+                    place.line, place.col
+                ));
+                out.close("},");
             }
-            out.close("]),");
+            out.close("] }),");
         }
     }
     out.close("},");

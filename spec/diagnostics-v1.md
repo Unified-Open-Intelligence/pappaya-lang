@@ -2,9 +2,11 @@
 
 ## What this is
 
+For new tools, use `pappaya check --diagnostics json program.pap`. Read one record per line from standard error. The older `check --json` writes one document to standard output and reports only the first English refusal. Neither format lists alternative readings for `G0002`. Run `pappaya check program.pap` for the text report.
+
 This document says how Pappaya writes diagnostics for tools: the versioned format, version 1, and the older `check --json` document. What a diagnostic says, and which codes and rules exist, belong to the chapters: R16 in `pappaya-v0.md` for strict programs and runs, E15 in `english-v0.md` for English programs, and the code table of each. The format is a contract for tools, not language a program is written in, so it lives beside the chapters. `diagnostics-v1.schema.json` (JSON Schema, draft 2020-12) checks each line of the format, and `diagnostics-v1.examples.jsonl` holds one line for each case the Examples part lists.
 
-**Today.** `check`, `run` and `build` take `--diagnostics json`, with one exception to this document: a probe of the toolchain that fails is written at stage `build`, not `toolchain`, since the build does not yet tell it from a file of the build. Not yet enforced: a native binary reads `PAPPAYA_DIAGNOSTICS` once native JSON diagnostics are implemented. Until then the variable changes nothing.
+**Today.** `check`, `run` and `build` take `--diagnostics json`. A failed toolchain probe reports stage `toolchain`. A file error during a build reports stage `build`. Both exit with status 74. Set `PAPPAYA_DIAGNOSTICS=json` when running a newly built native executable to request the same record format. Other values keep the text format.
 
 ## Asking for it
 

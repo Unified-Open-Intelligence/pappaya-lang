@@ -32,7 +32,7 @@ When you can explain, run and build after a successful check, follow these steps
 
 ## Where to look in llms.txt
 
-The reference has 116893 bytes. Search for these chapter headings in order.
+The reference has 117323 bytes. Search for these chapter headings in order.
 
 - **Pappaya specification, v0: the exact English chapter**
 - **A first program**

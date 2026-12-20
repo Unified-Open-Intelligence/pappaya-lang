@@ -42,10 +42,12 @@ A dash in the user column means we have no recorded user report. It does not mea
 | ID | Kind | What happened | Found by | State | User report | Case |
 |---|---|---|---|---|---|---|
 | E13-257 | misleading say-back | A strict sum with 257 additions could produce English the reader refused. Now `explain` exits 3 without printing a program. | Project boundary test | closed | — | [Operator boundary](../crates/pappaya-cli/tests/english.rs) |
+| D1-probe | stage | A failed toolchain probe used to look like a build file error. It now reports `toolchain` and keeps exit status 74. | Diagnostic specification | closed | — | [Missing and failing linker](../crates/pappaya-cli/tests/diagnostics_json.rs) |
+| D1-native | format | Native executables used to ignore `PAPPAYA_DIAGNOSTICS=json`. Newly built programs emit versioned records on standard error when requested. | Diagnostic specification | closed | — | [Native switch and output](../crates/pappaya-cli/tests/diagnostic_format.rs) |
 
 ## Open gaps
 
-A specification row describes the intended behavior. A test of the table checks that description. The listed behavior is still missing in the stated mode. Diagnostic gaps come from the [current diagnostic contract](diagnostics-v1.md#what-this-is).
+A specification row describes the intended behavior. A test of the table checks that description. The listed behavior is still missing in the stated mode. The [diagnostic contract](diagnostics-v1.md#what-this-is) describes how tools can distinguish a program’s output from a compiler error.
 
 | ID | Kind | Case | Found by | State | User report | Check |
 |---|---|---|---|---|---|---|
@@ -53,23 +55,6 @@ A specification row describes the intended behavior. A test of the table checks 
 
 pub fn section_id(heading: &str) -> String {
     heading.to_lowercase().replace(' ', "-")
-}
-
-fn diagnostics(source: &str) -> Vec<String> {
-    let shown = rendered(source);
-    let today = shown
-        .paragraphs
-        .iter()
-        .find(|line| line.starts_with("Today."))
-        .expect("missing diagnostic status");
-    let mut output = Vec::new();
-    if today.contains("a probe of the toolchain that fails is written at stage `build`") {
-        output.push("| D1-probe | not yet enforced | A failed toolchain probe reports the build stage | Diagnostic specification | open | — | [Probe result](../crates/pappaya-cli/tests/diagnostics_json.rs) |".to_owned());
-    }
-    if today.contains("Not yet enforced: a native binary reads `PAPPAYA_DIAGNOSTICS`") {
-        output.push("| D1-native | not yet enforced | A native binary ignores `PAPPAYA_DIAGNOSTICS` | Diagnostic specification | open | — | [Native switch](../crates/pappaya-cli/tests/diagnostic_format.rs) |".to_owned());
-    }
-    output
 }
 
 fn row_id(name: &str, case: &str) -> String {
@@ -82,11 +67,7 @@ fn row_id(name: &str, case: &str) -> String {
 }
 
 pub fn gaps(name: &str, source: &str) -> Vec<String> {
-    let mut output = if name == "diagnostics-v1.md" {
-        diagnostics(source)
-    } else {
-        Vec::new()
-    };
+    let mut output = Vec::new();
     let mut ids = BTreeSet::new();
     let parts = sections(source);
     let start = source.len() - parts.iter().map(|(_, part)| part.len()).sum::<usize>();

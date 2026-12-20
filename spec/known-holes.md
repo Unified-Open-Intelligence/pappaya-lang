@@ -34,15 +34,15 @@ A dash in the user column means we have no recorded user report. It does not mea
 | ID | Kind | What happened | Found by | State | User report | Case |
 |---|---|---|---|---|---|---|
 | E13-257 | misleading say-back | A strict sum with 257 additions could produce English the reader refused. Now `explain` exits 3 without printing a program. | Project boundary test | closed | — | [Operator boundary](../crates/pappaya-cli/tests/english.rs) |
+| D1-probe | stage | A failed toolchain probe used to look like a build file error. It now reports `toolchain` and keeps exit status 74. | Diagnostic specification | closed | — | [Missing and failing linker](../crates/pappaya-cli/tests/diagnostics_json.rs) |
+| D1-native | format | Native executables used to ignore `PAPPAYA_DIAGNOSTICS=json`. Newly built programs emit versioned records on standard error when requested. | Diagnostic specification | closed | — | [Native switch and output](../crates/pappaya-cli/tests/diagnostic_format.rs) |
 
 ## Open gaps
 
-A specification row describes the intended behavior. A test of the table checks that description. The listed behavior is still missing in the stated mode. Diagnostic gaps come from the [current diagnostic contract](diagnostics-v1.md#what-this-is).
+A specification row describes the intended behavior. A test of the table checks that description. The listed behavior is still missing in the stated mode. The [diagnostic contract](diagnostics-v1.md#what-this-is) describes how tools can distinguish a program’s output from a compiler error.
 
 | ID | Kind | Case | Found by | State | User report | Check |
 |---|---|---|---|---|---|---|
-| D1-probe | not yet enforced | A failed toolchain probe reports the build stage | Diagnostic specification | open | — | [Probe result](../crates/pappaya-cli/tests/diagnostics_json.rs) |
-| D1-native | not yet enforced | A native binary ignores `PAPPAYA_DIAGNOSTICS` | Diagnostic specification | open | — | [Native switch](../crates/pappaya-cli/tests/diagnostic_format.rs) |
 | editions-v0-frozen | not yet enforced | Frozen · edition enforcement | [editions-v0.md](editions-v0.md#editions) | open | — | [Edition policy](../crates/pappaya-cli/tests/edition_policy.rs) |
 | editions-v0-selection | not yet enforced | Selection · edition enforcement | [editions-v0.md](editions-v0.md#editions) | open | — | [Edition policy](../crates/pappaya-cli/tests/edition_policy.rs) |
 | editions-v0-corpus | not yet enforced | Corpus · edition enforcement | [editions-v0.md](editions-v0.md#editions) | open | — | [Edition policy](../crates/pappaya-cli/tests/edition_policy.rs) |

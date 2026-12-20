@@ -385,7 +385,9 @@ pub fn build_command(file: &Path, wanted: &Wanted) -> ExitCode {
 
 fn build_refused(error: &BuildError) -> String {
     match error {
-        BuildError::Files(..) => format!("pappaya: {}", on_one_line(&error.to_string())),
+        BuildError::Probe(_) | BuildError::Files(..) => {
+            format!("pappaya: {}", on_one_line(&error.to_string()))
+        }
         _ => format!("pappaya: {error}"),
     }
 }
@@ -450,9 +452,10 @@ pub fn build_stopped(error: &BuildError) -> Object {
     let stage = match error {
         BuildError::Clash(..) => Stage::Usage,
         BuildError::Files(..) => Stage::Build,
-        BuildError::NoRustc(_) | BuildError::NotPinned(_) | BuildError::Rustc { .. } => {
-            Stage::Toolchain
-        }
+        BuildError::Probe(_)
+        | BuildError::NoRustc(_)
+        | BuildError::NotPinned(_)
+        | BuildError::Rustc { .. } => Stage::Toolchain,
     };
     let object = Object::new(stage, error.to_string());
     match error.path() {

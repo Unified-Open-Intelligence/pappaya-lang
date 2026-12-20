@@ -62,6 +62,7 @@ pub enum BuildError {
         named: Named,
         saved: Option<PathBuf>,
     },
+    Probe(String),
     Files(String, Option<PathBuf>),
     Clash(String, Option<PathBuf>),
 }
@@ -89,14 +90,17 @@ impl BuildError {
             BuildError::Clash(..) => 64,
             BuildError::NoRustc(_) | BuildError::NotPinned(_) => 69,
             BuildError::Rustc { .. } => 70,
-            BuildError::Files(..) => 74,
+            BuildError::Probe(_) | BuildError::Files(..) => 74,
         }
     }
 
     pub fn path(&self) -> Option<&Path> {
         match self {
             BuildError::Files(_, path) | BuildError::Clash(_, path) => path.as_deref(),
-            BuildError::NoRustc(_) | BuildError::NotPinned(_) | BuildError::Rustc { .. } => None,
+            BuildError::NoRustc(_)
+            | BuildError::NotPinned(_)
+            | BuildError::Probe(_)
+            | BuildError::Rustc { .. } => None,
         }
     }
 }
@@ -157,7 +161,8 @@ impl fmt::Display for BuildError {
                     }
                 }
             },
-            BuildError::Files(reason, _)
+            BuildError::Probe(reason)
+            | BuildError::Files(reason, _)
             | BuildError::Clash(reason, _)
             | BuildError::NotPinned(reason) => {
                 write!(f, "{reason}")
@@ -263,16 +268,13 @@ fn passed_value(name: &str) -> OsString {
 fn said_by(mut command: Command, shown: &str) -> Result<Vec<u8>, BuildError> {
     let output = command
         .output()
-        .map_err(|error| BuildError::Files(format!("cannot run `{shown}`: {error}"), None))?;
+        .map_err(|error| BuildError::Probe(format!("cannot run `{shown}`: {error}")))?;
     if !output.status.success() {
-        return Err(BuildError::Files(
-            format!(
-                "`{shown}` failed with {}: {}",
-                output.status,
-                String::from_utf8_lossy(&output.stderr).trim()
-            ),
-            None,
-        ));
+        return Err(BuildError::Probe(format!(
+            "`{shown}` failed with {}: {}",
+            output.status,
+            String::from_utf8_lossy(&output.stderr).trim()
+        )));
     }
     Ok(output.stdout.trim_ascii().to_vec())
 }
@@ -286,11 +288,10 @@ fn path_said(said: Vec<u8>, _: &str) -> Result<PathBuf, BuildError> {
 #[cfg(not(unix))]
 fn path_said(said: Vec<u8>, shown: &str) -> Result<PathBuf, BuildError> {
     String::from_utf8(said).map(PathBuf::from).map_err(|_| {
-        BuildError::Files(
+        BuildError::Probe(
             format!(
                 "`{shown}` printed a path that is not UTF-8; the runtime's key needs its bytes, so nothing is built"
-            ),
-            None,
+            )
         )
     })
 }
@@ -324,11 +325,10 @@ pub fn linker_on_path() -> Result<PathBuf, BuildError> {
         .map(|folder| folder.join(&name))
         .find(|candidate| is_runnable(candidate))
         .ok_or_else(|| {
-            BuildError::Files(
+            BuildError::Probe(
                 format!(
                     "cannot find {name}, the linker rustc calls, on PATH; the runtime's key needs its SHA-256, so nothing is built"
-                ),
-                None,
+                )
             )
         })?;
     std::path::absolute(&found).map_err(|error| cannot("find", &found, &error))

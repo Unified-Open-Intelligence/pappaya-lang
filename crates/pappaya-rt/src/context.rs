@@ -4,9 +4,11 @@ use std::process::ExitCode;
 use std::thread::JoinHandle;
 
 use crate::abort::{Reason, Site, Source, abort, remember, sentence_site};
+use crate::diagnostics;
+use crate::io::{Output, Stderr, Stdout};
 use crate::list::List;
 use crate::show::Show;
-use crate::streams::{standard_error, standard_input, standard_output};
+use crate::streams::{standard_error, standard_input};
 
 pub const MAX_CALL_DEPTH: usize = 10_000;
 pub const EXIT_SUCCESS: u8 = 0;
@@ -97,23 +99,41 @@ pub fn launch_thread(stack_bytes: usize, program: Program) -> std::io::Result<Jo
 pub fn run_with(
     launch: Launch,
     source: Source,
-    refusal: &mut dyn Write,
+    errors: &mut dyn Write,
     main: fn(&mut Cx<'_>) -> u8,
 ) -> ExitCode {
-    match launch(PROGRAM_STACK_BYTES, Box::new(move || started(main))) {
-        Ok(worker) => worker.join().map_or(ExitCode::FAILURE, ExitCode::from),
+    let json = diagnostics::select();
+    let previous = json.then(|| {
+        let previous = std::panic::take_hook();
+        std::panic::set_hook(Box::new(|_| {}));
+        previous
+    });
+    let outcome =
+        launch(PROGRAM_STACK_BYTES, Box::new(move || started(main))).map(JoinHandle::join);
+    if let Some(previous) = previous {
+        std::panic::set_hook(previous);
+    }
+    match outcome {
+        Ok(Ok(status)) if json => ExitCode::from(diagnostics::completed(errors, status)),
+        Ok(Err(_)) if json => ExitCode::from(diagnostics::panicked(errors)),
+        Ok(result) => result.map_or(ExitCode::FAILURE, ExitCode::from),
+        Err(error) if json => ExitCode::from(diagnostics::refused(errors, launch_error(&error))),
         Err(error) => {
-            let _ = writeln!(refusal, "{}", refused_launch(source, &error));
+            let _ = writeln!(errors, "{}", refused_launch(source, &error));
             ExitCode::from(EXIT_ABORT)
         }
     }
 }
 
-fn refused_launch(source: Source, error: &std::io::Error) -> String {
-    let refused = format!(
+fn launch_error(error: &std::io::Error) -> String {
+    format!(
         "the system refused a thread with the {} MiB stack that {MAX_CALL_DEPTH} nested calls need (R17): {error}; the program did not start",
         PROGRAM_STACK_BYTES >> 20
-    );
+    )
+}
+
+fn refused_launch(source: Source, error: &std::io::Error) -> String {
+    let refused = launch_error(error);
     match source.sentences {
         Some(_) => format!(
             "pappaya: {}: {refused}; there is no sentence to point at",
@@ -135,14 +155,11 @@ fn write_unless_unit<T: Show>(value: &T, at: Site) {
     let mut text = String::new();
     value.show(&mut text);
     text.push('\n');
-    final_write(standard_output(), &text, at);
+    final_write(Stdout, &text, at);
 }
 
-fn final_write(mut stream: impl Write, text: &str, at: Site) {
-    let written = stream
-        .write_all(text.as_bytes())
-        .and_then(|()| stream.flush());
-    if written.is_err() {
+fn final_write(stream: impl Output, text: &str, at: Site) {
+    if stream.send(text).is_err() {
         abort(at, Reason::ResultUnwritten);
     }
 }
@@ -160,7 +177,7 @@ pub fn finish_result<T: Show, E: Show>(value: &Result<T, E>, at: Site) -> u8 {
         }
         Err(error) => {
             let text = format!("error: {}\n", error.error_text());
-            final_write(standard_error(), &text, at);
+            final_write(Stderr, &text, at);
             EXIT_ERR
         }
     }

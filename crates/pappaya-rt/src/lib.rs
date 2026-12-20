@@ -1,5 +1,6 @@
 mod abort;
 mod context;
+mod diagnostics;
 mod io;
 mod list;
 mod numbers;
@@ -9,7 +10,7 @@ mod text;
 
 pub use crate::abort::{
     CALL_TOO_DEEP, CODES, Code, DIVISION_BY_ZERO, INDEX_OUT_OF_RANGE, INTEGER_OVERFLOW, Line,
-    OUTPUT_FAILED, Operation, Reason, Site, Source, abort, diagnostic_block, said_abort,
+    OUTPUT_FAILED, Operation, Reason, Sentence, Site, Source, abort, diagnostic_block, said_abort,
     sentence_site, site,
 };
 pub use crate::context::{
