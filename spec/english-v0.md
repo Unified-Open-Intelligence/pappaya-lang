@@ -4,11 +4,11 @@
 
 A `.pap` file is a program in **exact English**. The reader accepts a fixed set of [sentence forms](english-forms.md). You or an agent can write the file. The compiler uses no AI and cannot translate a free-form request.
 
-1. **Write and check.** Save the [worked example](#a-worked-program) as `grades.pap`. Run `pappaya check grades.pap`. The reader maps the sentences to [strict Pappaya](pappaya-v0.md) by E14. The core checker then checks that program.
+1. **Write and check.** Save the [worked example](#a-worked-program) as `grades.pap`. Run `pappaya check grades.pap`. The reader maps the sentences to [strict Pappaya](pappaya-v0.md) by E14. Once the reader has built that program, the checker checks it against the core rules.
 2. **Read it back.** Run `pappaya explain grades.pap`. The **say-back** is the compiler’s wording of the program (E12). Compare it with the intended rule. At a pass mark of 50, `at least 50` includes 50 and `more than 50` excludes it. Both programs can pass the checker.
 3. **Check the limits.** A strict `.papx` program can pass `check` even when its English would exceed the reader’s limits. In that case `explain` prints no program and exits with status 3 (E13.2).
 
-**Proposed translator and approval lock.** In this proposal a person confirms the explanation of an AI draft. A lock records the request, strict code, say-back, model, glossary and source map (E13.3). Changing any of them requires approval again. Builds never run the translator. Neither feature ships today.
+**Proposed translator and approval lock.** In this proposal a person confirms the explanation of an AI draft. The lock then records the person's English, the strict code, the say-back, the model and glossary that produced them, and the source map (E13.3). A change to any of them asks for approval again. Builds never run the translator. Neither feature ships today.
 
 Rules are numbered **E1** to **E16**, and the cases in `spec/english-conformance/` cite them. English refusals have `G` codes, listed at the end. Core errors retain their `P` or `E` codes in JSON (E15.2). Libraries add procedures, said with the call form (E8), never sentence forms.
 

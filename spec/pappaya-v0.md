@@ -2,11 +2,15 @@
 
 ## What this is
 
-You can write a `.pap` file using [exact English](english-v0.md). The reader maps it to **strict Pappaya**, the language defined here. The checker applies the same rules to that result and to a strict source file (`.papx`).
+You can write a `.pap` file using [exact English](english-v0.md). The reader maps it to **strict Pappaya**, the language defined here. Whether the reader produces that program or you supply a strict source file (`.papx`), the checker checks it against the same rules.
 
 Use **S** rules to read the syntax and **R** rules to understand what runs. Each conformance case cites a rule. For a quick check of a particular behavior, see the [limits](#limits), [diagnostic codes](#diagnostic-codes) and [known gaps](known-holes.md).
 
-This chapter covers values, types, functions, control flow, errors and input and output. R12, R13 and R14 are reserved for the effects chapter. Modules (R11), checked capabilities, `once`, `cancellable`, journals and replay are outside the current language. A program that receives `Fs` can reach every file the host account can reach (R18).
+This chapter covers values, types, functions, control flow, errors and input and output.
+
+Rules R12, R13 and R14 (audio, playout and barge-in, once effects) are reserved for the effects chapter.
+
+Modules (R11), checked capabilities, `once`, `cancellable`, journals and replay are outside the current language. A program that receives `Fs` can reach every file the host account can reach (R18).
 
 ## Syntax
 

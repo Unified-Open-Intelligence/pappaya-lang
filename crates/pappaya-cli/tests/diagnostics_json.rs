@@ -770,21 +770,30 @@ fn a_build_names_the_path_it_refuses() {
 
 #[cfg(unix)]
 #[test]
-fn a_missing_or_failing_linker_is_a_toolchain_probe_in_both_languages() {
+fn sysroot_and_linker_failures_are_toolchain_probes_in_both_languages() {
     let scratch = Scratch::new();
     scratch.file("valid.papx", VALID_STRICT);
     scratch.file("valid.pap", VALID_ENGLISH);
     let real = Toolchain::find(Rustc::Pinned, &scratch.dir().join("valid.papx"))
         .expect("the pinned rustc");
     fs::create_dir_all(scratch.dir().join("empty")).expect("a folder with no linker");
+    let broken = scratch.dir().join("tools/rustc");
+    executable::write(
+        &broken,
+        &format!(
+            "#!/bin/sh\nif [ \"$*\" = '--print sysroot' ]; then echo 'sysroot unavailable' >&2; exit 1; fi\nexec '{}' \"$@\"\n",
+            real.rustc_path().display()
+        ),
+    );
     executable::write(
         &scratch.dir().join("broken/cc"),
         "#!/bin/sh\nprintf 'linker version unavailable\\nsecond line\\n' >&2\nexit 1\n",
     );
     for input in ["valid.papx", "valid.pap"] {
-        for (folder, expected) in [
-            ("empty", "cannot find cc"),
-            ("broken", "linker version unavailable"),
+        for (rustc, folder, expected) in [
+            (broken.as_path(), "empty", "sysroot unavailable"),
+            (real.rustc_path(), "empty", "cannot find cc"),
+            (real.rustc_path(), "broken", "linker version unavailable"),
         ] {
             let mut build = pappaya_in(
                 scratch.dir(),
@@ -792,7 +801,7 @@ fn a_missing_or_failing_linker_is_a_toolchain_probe_in_both_languages() {
             );
             build
                 .env(CACHE_VARIABLE, cache())
-                .env(RUSTC_VARIABLE, real.rustc_path())
+                .env(RUSTC_VARIABLE, rustc)
                 .env("PATH", scratch.dir().join(folder));
             let refused = bounded::output(bounded::started(&mut build));
             assert_eq!(status(&refused), Some(74), "{}", text(&refused.stderr));
