@@ -74,7 +74,12 @@ install_preview() {
 inventory() {
     (
         cd "$visitor"
-        find . -print | sort | while IFS= read -r item; do
+        case $target in
+            aarch64-apple-darwin) stat -f '%d %i %p %l %u %g' . ;;
+            aarch64-unknown-linux-gnu) stat -c '%d %i %f %h %u %g' . ;;
+            *) exit 1 ;;
+        esac
+        find . -mindepth 1 -print | sort | while IFS= read -r item; do
             ls -ldin "$item"
             if [ -f "$item" ] && [ ! -L "$item" ]; then
                 /usr/bin/openssl dgst -sha256 < "$item"
@@ -157,6 +162,7 @@ sign "$trusted"
 refusal 'a signed other commit' 'trusted commit'
 sed "5s/.*/$other_state/" "$work/original" > "$release/manifest"
 sign "$trusted"
+touch -t 200001010000 "$visitor"
 refusal 'a signed other source state' 'trusted state'
 cp "$work/original" "$release/manifest"
 tail -1 "$work/original" >> "$release/manifest"

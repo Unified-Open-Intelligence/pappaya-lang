@@ -1,0 +1,11 @@
+{
+  "Main with standard output": {
+    "prefix": "main",
+    "body": [
+      "function main(out: Stdout) {",
+      "\tprint(out, \"${1:hello}\");",
+      "}"
+    ],
+    "description": "Start a strict Pappaya program that writes one line of text."
+  }
+}

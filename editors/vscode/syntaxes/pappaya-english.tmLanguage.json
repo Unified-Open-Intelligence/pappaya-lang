@@ -105,7 +105,7 @@
       "name": "constant.numeric.pappaya-english"
     },
     "phrase": {
-      "match": "(?<![A-Za-z0-9_])(?i:followed[ \\t]+by|on[ \\t]+standard[ \\t]+error|without[ \\t]+a[ \\t]+line[ \\t]+end|the[ \\t]+result[ \\t]+of|using|giving|is[ \\t]+at[ \\t]+least|is[ \\t]+at[ \\t]+most|is[ \\t]+less[ \\t]+than|is[ \\t]+more[ \\t]+than|is[ \\t]+not|is[ \\t]+one[ \\t]+of|and[ \\t]+call[ \\t]+it|and[ \\t]+call[ \\t]+the[ \\t]+answer)(?![A-Za-z0-9_])",
+      "match": "(?<![A-Za-z0-9_])(?i:plus|minus|times|divided[ \\t]+by|the[ \\t]+remainder[ \\t]+of|the[ \\t]+remainder[ \\t]+is[ \\t]+dropped|as[ \\t]+text|followed[ \\t]+by|on[ \\t]+standard[ \\t]+error|without[ \\t]+a[ \\t]+line[ \\t]+end|the[ \\t]+result[ \\t]+of|using|giving|is[ \\t]+at[ \\t]+least|is[ \\t]+at[ \\t]+most|is[ \\t]+less[ \\t]+than|is[ \\t]+more[ \\t]+than|is[ \\t]+not|is[ \\t]+one[ \\t]+of|and[ \\t]+call[ \\t]+it|and[ \\t]+call[ \\t]+the[ \\t]+answer)(?![A-Za-z0-9_])",
       "name": "keyword.operator.phrase.pappaya-english"
     },
     "form-after-break": {

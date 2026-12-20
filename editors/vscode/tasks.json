@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Pappaya check",
+      "type": "process",
+      "command": "pappaya",
+      "args": ["check", "${file}"],
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pappaya explain",
+      "type": "process",
+      "command": "pappaya",
+      "args": ["explain", "${file}"],
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pappaya run",
+      "type": "process",
+      "command": "pappaya",
+      "args": ["run", "${file}"],
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pappaya build",
+      "type": "process",
+      "command": "pappaya",
+      "args": ["build", "${file}"],
+      "options": { "cwd": "${fileDirname}" },
+      "problemMatcher": []
+    }
+  ]
+}
