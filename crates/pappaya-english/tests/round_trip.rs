@@ -441,6 +441,9 @@ const PHRASES_IN_FORMS: [&[&str]; 4] = [
     &["followed", "by"],
 ];
 
+const WORDS_FROM_FORMER_FILE_PATHS: [&str; 7] =
+    ["crates", "english", "match", "md", "rs", "spec", "tests"];
+
 fn form_words() -> Vec<String> {
     let forms = fs::read_to_string(repo().join("spec/english-forms.md")).expect("the forms list");
     let mut words: Vec<String> = forms
@@ -541,11 +544,19 @@ fn named_programs(words: &[&str]) -> Vec<(&'static str, String)> {
 
 #[test]
 fn a_name_holding_any_word_of_exact_english_says_back_to_itself_in_every_role() {
-    let words = form_words();
+    let mut words = form_words();
     assert_eq!(
         words.len(),
-        170,
+        173,
         "the lowercase words of two or more letters in the backticked text of the forms list"
+    );
+    words.extend(WORDS_FROM_FORMER_FILE_PATHS.map(str::to_string));
+    words.sort();
+    words.dedup();
+    assert_eq!(
+        words.len(),
+        180,
+        "all distinct name words, including earlier examples"
     );
     let mut tried = 0;
     let mut failures = Vec::new();
@@ -568,7 +579,7 @@ fn a_name_holding_any_word_of_exact_english_says_back_to_itself_in_every_role() 
             }
         }
     }
-    assert_eq!(tried, 5083, "the named programs the core accepts");
+    assert_eq!(tried, 5382, "the named programs the core accepts");
     assert!(
         failures.is_empty(),
         "{}\n{} of {tried} named programs do not say back to themselves",

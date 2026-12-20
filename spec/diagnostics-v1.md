@@ -2,9 +2,11 @@
 
 ## What this is
 
+For new tools, use `pappaya check --diagnostics json program.pap`. Read one record per line from standard error. The older `check --json` writes one document to standard output and reports only the first English refusal. Neither format lists alternative readings for `G0002`. Run `pappaya check program.pap` for the text report.
+
 This document says how Pappaya writes diagnostics for tools: the versioned format, version 1, and the older `check --json` document. What a diagnostic says, and which codes and rules exist, belong to the chapters: R16 in `pappaya-v0.md` for strict programs and runs, E15 in `english-v0.md` for English programs, and the code table of each. The format is a contract for tools, not language a program is written in, so it lives beside the chapters. `diagnostics-v1.schema.json` (JSON Schema, draft 2020-12) checks each line of the format, and `diagnostics-v1.examples.jsonl` holds one line for each case the Examples part lists.
 
-**Today.** `check`, `run` and `build` take `--diagnostics json`, with one exception to this document: a probe of the toolchain that fails is written at stage `build`, not `toolchain`, since the build does not yet tell it from a file of the build. Not yet enforced: a native binary reads `PAPPAYA_DIAGNOSTICS` once native JSON diagnostics are implemented. Until then the variable changes nothing.
+**Today.** `check`, `run` and `build` take `--diagnostics json`. A failed toolchain probe reports stage `toolchain`. A file error during a build reports stage `build`. Both exit with status 74. Set `PAPPAYA_DIAGNOSTICS=json` when running a newly built native executable to request the same record format. Other values keep the text format.
 
 ## Asking for it
 
@@ -18,6 +20,8 @@ This document says how Pappaya writes diagnostics for tools: the versioned forma
 - A line is one of three records: a diagnostic object, an output record carrying the program's own standard error, or the end line.
 - Standard output carries only the program's own output, as it does without the format.
 - Text fields keep their characters as they are, with none of the control pictures the text form shows (E15.1). A character that JSON must escape, or that `check --json` escapes, is written as an escape, which decodes to that same character.
+
+Keep standard output and standard error separate. If the process dies from a signal, the host may write plain text and the stream can end without a valid end record. Treat that stream as incomplete.
 
 ## Objects
 
@@ -33,11 +37,13 @@ Every diagnostic object holds exactly the fields below, each `null` where it doe
 | `rule` | the registry id of the code's rule, such as `core:R4` or `english:E4` (R16) | `code` is `null` |
 | `file` | the file at fault, named as the text form names it: as supplied for a refusal, by its own name for a run-time abort (R19, E15.5) | no file is at fault |
 | `range` | `{"start":{"line":L,"column":C},"end":{"line":L,"column":C}}`: lines and columns from 1, columns counting characters as R16 says, the end exclusive | the problem has no place in a file |
-| `chapter` | the title of the chapter, as E15.1 names a refusal's place | not an English program, an opening chapter with no title, or a diagnostic at the start of a file |
-| `sentence` | the sentence's number in its chapter, as E15.1 names it | not an English program, a heading, or a diagnostic at the start of a file |
+| `chapter` | the title of the chapter, as E15.1 names a refusal's place | not an English program, an opening chapter with no title, a diagnostic at the start of a file, or a failure with no source sentence |
+| `sentence` | the sentence's number in its chapter, as E15.1 names it | not an English program, a heading, a diagnostic at the start of a file, or a failure with no source sentence |
 | `fix` | `{"message":M,"edits":[{"range":R,"replacement":T}]}`, each `R` a range as above | no fix, or one whose edits cannot be applied mechanically (R16) |
 
-A core diagnostic of an English program is placed at the sentence that made the construct (E15.2); else, when no sentence made it, at the program's last sentence; else, when the program has no sentence at all, at the start of its first file: `file` is that file, `range` runs from line 1, column 1 to line 1, column 1, and `chapter` and `sentence` are `null`.
+When the host cannot write the final outcome of an English program (R19), the `R0005` record names the main file. No sentence performed that write. The `chapter`, `sentence` and `range` fields are `null`. An explicit `Say` that fails instead points at the sentence that wrote it.
+
+A core diagnostic of an English program during checking is placed at the sentence that made the construct (E15.2); else, when no sentence made it, at the program's last sentence; else, when the program has no sentence at all, at the start of its first file: `file` is that file, `range` runs from line 1, column 1 to line 1, column 1, and `chapter` and `sentence` are `null`.
 
 ## Stages
 

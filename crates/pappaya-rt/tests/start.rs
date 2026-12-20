@@ -15,7 +15,13 @@ const ENGLISH: Source = Source {
     path: "app/main.pap",
     text: "",
     lines: &[],
-    sentences: Some(&["main.pap, sentence 1 (main.pap:1:1): Say \"hi\"."]),
+    sentences: Some(&[pappaya_rt::Sentence {
+        shown: "main.pap, sentence 1 (main.pap:1:1): Say \"hi\".",
+        file: "main.pap",
+        chapter: None,
+        number: 1,
+        range: pappaya_rt::site(1, 1, 1, 10),
+    }]),
 };
 const REFUSED: &str = "the system refused a thread with the 1024 MiB stack that 10000 nested calls need (R17): no thread for you; the program did not start";
 

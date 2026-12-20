@@ -770,26 +770,54 @@ fn a_build_names_the_path_it_refuses() {
 
 #[cfg(unix)]
 #[test]
-fn a_failed_probe_of_the_toolchain_is_written_at_stage_build_with_no_file() {
+fn sysroot_and_linker_failures_are_toolchain_probes_in_both_languages() {
     let scratch = Scratch::new();
     scratch.file("valid.papx", VALID_STRICT);
+    scratch.file("valid.pap", VALID_ENGLISH);
     let real = Toolchain::find(Rustc::Pinned, &scratch.dir().join("valid.papx"))
         .expect("the pinned rustc");
     fs::create_dir_all(scratch.dir().join("empty")).expect("a folder with no linker");
-    let mut build = pappaya_in(
-        scratch.dir(),
-        &with_flag("build", &["valid.papx", "-o", "built", ALLOW_OTHER_RUSTC]),
+    let broken = scratch.dir().join("tools/rustc");
+    executable::write(
+        &broken,
+        &format!(
+            "#!/bin/sh\nif [ \"$*\" = '--print sysroot' ]; then echo 'sysroot unavailable' >&2; exit 1; fi\nexec '{}' \"$@\"\n",
+            real.rustc_path().display()
+        ),
     );
-    build
-        .env(CACHE_VARIABLE, cache())
-        .env(RUSTC_VARIABLE, real.rustc_path())
-        .env("PATH", scratch.dir().join("empty"));
-    let refused = bounded::output(bounded::started(&mut build));
-    assert_eq!(status(&refused), Some(74), "{}", text(&refused.stderr));
-    let lines = lines_of(&refused);
-    assert_eq!(lines.stages(), ["build"]);
-    assert_eq!(lines.objects[0]["file"], Value::Null);
-    assert!(!scratch.dir().join("built").exists());
+    executable::write(
+        &scratch.dir().join("broken/cc"),
+        "#!/bin/sh\nprintf 'linker version unavailable\\nsecond line\\n' >&2\nexit 1\n",
+    );
+    for input in ["valid.papx", "valid.pap"] {
+        for (rustc, folder, expected) in [
+            (broken.as_path(), "empty", "sysroot unavailable"),
+            (real.rustc_path(), "empty", "cannot find cc"),
+            (real.rustc_path(), "broken", "linker version unavailable"),
+        ] {
+            let mut build = pappaya_in(
+                scratch.dir(),
+                &with_flag("build", &[input, "-o", "built", ALLOW_OTHER_RUSTC]),
+            );
+            build
+                .env(CACHE_VARIABLE, cache())
+                .env(RUSTC_VARIABLE, rustc)
+                .env("PATH", scratch.dir().join(folder));
+            let refused = bounded::output(bounded::started(&mut build));
+            assert_eq!(status(&refused), Some(74), "{}", text(&refused.stderr));
+            assert!(refused.stdout.is_empty());
+            let lines = lines_of(&refused);
+            assert_eq!(lines.stages(), ["toolchain"], "{input} {folder}");
+            let object = &lines.objects[0];
+            assert_eq!(object["file"], Value::Null);
+            assert_eq!(object["code"], Value::Null);
+            assert!(
+                object["message"].as_str().unwrap().contains(expected),
+                "{object}"
+            );
+            assert!(!scratch.dir().join("built").exists());
+        }
+    }
 }
 
 #[cfg(unix)]

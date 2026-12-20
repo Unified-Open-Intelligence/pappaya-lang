@@ -24,6 +24,7 @@ const REPORT: &str = concat!(
 const STATUS: i32 = 70;
 const UNWRITTEN_STATUS: i32 = 74;
 const HOOK_FILE: &str = "crates/pappaya-cli/src/internal_error.rs";
+const NATIVE_HOOK_FILE: &str = "crates/pappaya-rt/src/context.rs";
 const MAIN_FILE: &str = "crates/pappaya-cli/src/main.rs";
 const MAIN_OPENING: &str = "fn main() -> ExitCode {";
 const INSTALL_CALL: &str = "internal_error::install()";
@@ -61,8 +62,8 @@ const CHECKS: [(&str, Check); 8] = [
         the_flag_check_sees_a_new_short_or_long_flag,
     ),
     (
-        "only_the_internal_error_module_sets_a_panic_hook",
-        only_the_internal_error_module_sets_a_panic_hook,
+        "only_the_cli_and_native_runtime_set_panic_hooks",
+        only_the_cli_and_native_runtime_set_panic_hooks,
     ),
 ];
 
@@ -256,7 +257,7 @@ fn rust_files_under(folder: &Path, found: &mut Vec<PathBuf>) {
     }
 }
 
-fn only_the_internal_error_module_sets_a_panic_hook() {
+fn only_the_cli_and_native_runtime_set_panic_hooks() {
     let root = repo_root();
     let mut sources = Vec::new();
     for entry in fs::read_dir(root.join("crates")).expect("crates listed") {
@@ -265,7 +266,7 @@ fn only_the_internal_error_module_sets_a_panic_hook() {
             rust_files_under(&source_folder, &mut sources);
         }
     }
-    let setting: Vec<String> = sources
+    let mut setting: Vec<String> = sources
         .iter()
         .filter(|path| {
             fs::read_to_string(path)
@@ -279,5 +280,6 @@ fn only_the_internal_error_module_sets_a_panic_hook() {
                 .to_string()
         })
         .collect();
-    assert_eq!(setting, [HOOK_FILE]);
+    setting.sort();
+    assert_eq!(setting, [HOOK_FILE, NATIVE_HOOK_FILE]);
 }

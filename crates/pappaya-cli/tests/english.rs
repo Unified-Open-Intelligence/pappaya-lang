@@ -1609,7 +1609,7 @@ fn an_emitted_map_names_the_file_chapter_number_line_and_column_of_each_sentence
             TICKET_LINE,
             8,
             ("main.pap", 3, 3),
-            11..=28,
+            11..=46,
         ),
         (
             &folder,
@@ -1617,7 +1617,7 @@ fn an_emitted_map_names_the_file_chapter_number_line_and_column_of_each_sentence
             HELPER_LINE,
             7,
             ("helper.pap", 3, 3),
-            15..=34,
+            15..=64,
         ),
     ];
     for (scratch, program, line, number, (file, sentence, at), entry) in pinned {

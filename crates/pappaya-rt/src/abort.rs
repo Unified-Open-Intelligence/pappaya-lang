@@ -4,6 +4,7 @@ use std::ops::Range;
 use std::sync::OnceLock;
 
 use crate::context::{EXIT_ABORT, MAX_CALL_DEPTH};
+use crate::diagnostics;
 use crate::streams::standard_error;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -236,11 +237,26 @@ pub struct Line {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Sentence {
+    pub shown: &'static str,
+    pub file: &'static str,
+    pub chapter: Option<&'static str>,
+    pub number: usize,
+    pub range: Site,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Source {
     pub path: &'static str,
     pub text: &'static str,
     pub lines: &'static [Line],
-    pub sentences: Option<&'static [&'static str]>,
+    pub sentences: Option<&'static [Sentence]>,
+}
+
+impl Source {
+    pub(crate) fn sentence(self, at: Site) -> Option<&'static Sentence> {
+        self.sentences?.get(from_one(at.written_by?.get()))
+    }
 }
 
 static SOURCE: OnceLock<Source> = OnceLock::new();
@@ -258,6 +274,10 @@ pub fn abort(at: Site, reason: Reason) -> ! {
         lines: &[],
         sentences: None,
     });
+    if diagnostics::enabled() {
+        let status = diagnostics::aborted(&mut standard_error(), source, at, reason);
+        std::process::exit(i32::from(status));
+    }
     let block = diagnostic_block(source, at, reason);
     let _ = writeln!(standard_error(), "{block}\n");
     std::process::exit(i32::from(EXIT_ABORT))
@@ -265,13 +285,7 @@ pub fn abort(at: Site, reason: Reason) -> ! {
 
 pub fn diagnostic_block(source: Source, at: Site, reason: Reason) -> String {
     match source.sentences {
-        Some(sentences) => {
-            let written = at
-                .written_by
-                .and_then(|sentence| sentences.get(from_one(sentence.get())))
-                .copied();
-            said_abort(source.path, written, reason)
-        }
+        Some(_) => said_abort(source.path, source.sentence(at).map(|s| s.shown), reason),
         None => strict_block(source, at, reason),
     }
 }

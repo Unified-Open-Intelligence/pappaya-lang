@@ -62,6 +62,10 @@ impl Origins {
         &self.said
     }
 
+    pub fn sentences_with_ends(&self) -> impl Iterator<Item = (&Said, (u32, u32))> {
+        self.said.iter().zip(self.ends.iter().copied())
+    }
+
     pub fn end_of(&self, place: &Place) -> Option<(u32, u32)> {
         let index = self.said.iter().position(|said| said.place == *place)?;
         self.ends.get(index).copied()

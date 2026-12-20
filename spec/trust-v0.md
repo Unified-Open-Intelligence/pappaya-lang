@@ -12,6 +12,22 @@ You can skip the strict code. Read the say-back of the parts you care about. Use
 
 For example, suppose a score of 70 earns merit. A program can pass the checker with either “more than 70” or “at least 70”. Only the second includes 70. Write down the results you expect for 69, 70 and 71 before you run it.
 
+## Reading the result of a run
+
+An exit status tells a shell whether the process succeeded. For a failed run, text can help a person diagnose it, but the status alone cannot identify the cause. A program can even write a line that looks like a diagnostic.
+
+Use `pappaya run --diagnostics json grades.pap` or, for a newly built executable, `PAPPAYA_DIAGNOSTICS=json ./grades`. Read standard error as [version 1 records](diagnostics-v1.md). Validate each line and require one final end record. Its count must equal the number of diagnostic objects. Output records carry program text and never count as diagnostics. A missing, malformed or repeated end record, an inconsistent count or an interrupted stream leaves the result unverified.
+
+| Status | Evidence in a complete stream | What happened |
+|---|---|---|
+| 1 | An `output` record for the returned error, no diagnostic | The program returned `Err`. |
+| 1 | An `internal` diagnostic from the native worker | The worker panicked. |
+| 2 | A `run` diagnostic with an `R` code | The program aborted under a language rule. |
+| 2 | A `host` diagnostic at native startup | The host refused the program thread. The proposed status 71 is not in use. |
+| 2 | An `internal` diagnostic from the interpreter | The interpreter encountered an invalid state. |
+
+For example, a program that returns `Err("missing row")` writes `error: missing row` with a newline inside an output record and ends with count 0. A native worker panic also exits 1, but the end count is 1 and the diagnostic stage is `internal`. Treat that as a compiler or runtime problem, even if the program printed an error first.
+
 ## What has to work
 
 A fault in any of these parts can affect the result. Paths in the first column start at the root of this repository. The checks exercise particular cases.
