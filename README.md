@@ -206,9 +206,11 @@ The local checks run on macOS on Apple silicon and in a Linux arm64 container. A
 ```bash
 git clone https://github.com/Unified-Open-Intelligence/pappaya-lang.git pappaya
 cd pappaya
-cargo install --path crates/pappaya-cli
+cargo install --locked --path crates/pappaya-cli
 pappaya --help
 ```
+
+For syntax colouring, snippets and tasks, [set up VS Code or Cursor](/editors/README.md).
 
 There is no public installer yet. If you have a private preview, [verify its contents before installing](/ci/preview/README.md).
 
@@ -259,13 +261,13 @@ See [CONTRIBUTING.md](/CONTRIBUTING.md). Everyone taking part follows the [code 
 | `spec/` | The specification: exact English, with its cases, strict Pappaya, editions and upgrades, what to trust and known gaps. |
 | `conformance/` | The conformance suite, one folder per rule. |
 | `examples/` | Example programs and their data. |
-| `editors/` | Editor support: syntax colouring for `.papx` and `.pap` files, as a VS Code extension folder. |
+| `editors/` | [Set up VS Code or Cursor](/editors/README.md) with syntax colouring and snippets for `.pap` and `.papx` files. |
 | `docs/` | The programming guide and the agent kit, with its skill and language reference. |
 | `brand/` | The logo, icons and social preview image, with the rules for using them. |
 | `.github/` | `README.md` mirrors this page. `pull_request_template.md` and `ISSUE_TEMPLATE` provide prompts for a change. `dependabot.yml` configures update proposals. `freshness-exceptions.toml` records blocked versions and the constraints responsible. `workflows` holds CI and a read-only freshness check. |
-| `ci/` | The checks a change must pass: the six steps CI and the local gate both run, the list of tests that must pass, the osv-scanner pin and configuration, the read-only freshness check, the fixtures that show the vulnerability scan, the dependency rules and the freshness check failing, and the local gate that runs those steps on macOS and in a Linux container. The refusal variants exercise the CLI on broken programs and their corrected neighbors. |
+| `ci/` | The checks a change must pass: the six steps CI and the local gate both run, the list of tests that must pass, the osv-scanner pin and configuration, the read-only freshness check, the fixtures that show the vulnerability scan, the dependency rules and the freshness check failing, and the local gate that runs those steps on macOS and in a Linux container. |
 | `README.md` | This file. |
-| `LICENSE`, `LICENSE-MIT-0`, `NOTICE`, [`CREDITS.md`](/CREDITS.md) | Licence terms, attribution and the provenance of adapted test code. |
+| `LICENSE`, `LICENSE-MIT-0`, `NOTICE`, [`CREDITS.md`](/CREDITS.md) | Licence terms and notices for dependencies, Unicode data and community guidelines. |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `GOVERNANCE.md`, `TRADEMARKS.md` | How to take part, how the project is run, and how to use the name. |
 | `.editorconfig` | Editor settings: UTF-8, LF line ends, a final newline, spaces for indentation. |
 | `.gitattributes` | Stores text with LF line ends, marks PNG and ICO images, PDFs and `.bin` files as binary, leaves logs as they are, and marks `Cargo.lock` as generated; keeps the one conformance case written with lone carriage returns byte for byte, with no line-end conversion and no whitespace check. |

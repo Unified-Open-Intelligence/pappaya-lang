@@ -532,7 +532,13 @@ const CARGO_CHECKS: [&str; 5] = [
     "cargo clippy --workspace --all-targets --locked -- -D warnings",
     "cargo test --workspace --locked --release --no-fail-fast",
 ];
-const CARGO_INSTALL: [&str; 4] = ["cargo", "install", "--path", "crates/pappaya-cli"];
+const CARGO_INSTALL: [&str; 5] = [
+    "cargo",
+    "install",
+    "--locked",
+    "--path",
+    "crates/pappaya-cli",
+];
 const PLAIN_FORMS: &str = "`pappaya <arguments>`, `cargo run -p pappaya-cli -- <arguments>`, `cd pappaya`, the clone or the install";
 
 fn mentions_pappaya(text: &str) -> bool {
@@ -1456,6 +1462,7 @@ fn the_readme_checks_catch_each_kind_of_drift() {
         "Indented:\n\n    pappaya chekc grades.papx\n",
         "```bash\nalias p=pappaya\np chekc grades.papx\n```\n",
         "```bash\ncargo r -p pappaya-cli -- chekc grades.papx\n```\n",
+        "```bash\ncargo install --path crates/pappaya-cli\n```\n",
         "```bash\ncargo +stable run -p pappaya-cli -- chekc grades.papx\n```\n",
         "```bash\ncargo run --manifest-path crates/pappaya-cli/Cargo.toml -- chekc grades.papx\n```\n",
         "```bash\ncargo run -p pappaya-cli --release -- check grades.papx\n```\n",
@@ -1491,7 +1498,7 @@ fn the_readme_checks_catch_each_kind_of_drift() {
         "- Build it:\n  ```bash\n  pappaya check grades.papx\n  ```\n",
         "> ```bash\n> pappaya check grades.papx\n> ```\n",
         "```bash\ncargo run -p pappaya-cli -- check grades.papx\n```\n",
-        "```bash\ncargo install --path crates/pappaya-cli\npappaya --help\n```\n",
+        "```bash\ncargo install --locked --path crates/pappaya-cli\npappaya --help\n```\n",
         "```console\n$ pappaya check grades.papx\npappaya: cannot read x.papx\n```\n",
         "Use the `pappaya` command from `crates/pappaya-cli`.",
         "```bash\ngit clone https://github.com/Unified-Open-Intelligence/pappaya-lang.git pappaya\ncd pappaya\n```\n",

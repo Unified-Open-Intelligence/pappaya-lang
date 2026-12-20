@@ -1,10 +1,17 @@
 {
   "name": "pappaya",
   "displayName": "Pappaya",
-  "description": "Colouring for Pappaya: strict Pappaya (.papx) and Pappaya English (.pap)",
-  "version": "0.0.0",
+  "description": "Syntax highlighting and snippets for Pappaya English (.pap) and strict Pappaya (.papx).",
+  "version": "0.0.1",
   "publisher": "unified-open-intelligence",
   "private": true,
+  "license": "Apache-2.0",
+  "keywords": [
+    "pappaya",
+    "pap",
+    "papx",
+    "exact English"
+  ],
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -16,8 +23,10 @@
       {
         "id": "pappaya",
         "aliases": [
+          "Pappaya Strict",
           "Pappaya",
-          "pappaya"
+          "pappaya",
+          "papx"
         ],
         "extensions": [
           ".papx"
@@ -27,7 +36,9 @@
       {
         "id": "pappaya-english",
         "aliases": [
-          "Pappaya English"
+          "Pappaya English",
+          "pappaya-english",
+          "pap"
         ],
         "extensions": [
           ".pap"
@@ -45,6 +56,16 @@
         "language": "pappaya-english",
         "scopeName": "source.pappaya-english",
         "path": "./syntaxes/pappaya-english.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "pappaya-english",
+        "path": "./snippets-english.json"
+      },
+      {
+        "language": "pappaya",
+        "path": "./snippets.json"
       }
     ]
   }

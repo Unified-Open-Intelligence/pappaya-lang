@@ -1,3 +1,4 @@
+mod command;
 mod every_program;
 mod programs;
 mod root;
@@ -1801,4 +1802,73 @@ fn the_lexer_check_reads_every_editor_line_a_token_covers() {
         first_unexpected(&scopes, (0, 0), (0, 1), &expected),
         Some((0, 0, &name))
     );
+}
+
+fn snippet_program(body: &Value) -> String {
+    let mut fields = BTreeMap::new();
+    let field = Regex::new(r"\$\{([1-9]\d*):([^{}$]+)\}|\$([1-9]\d*)").unwrap();
+    let mut program = String::new();
+    for line in body.as_array().expect("snippet lines") {
+        let line = line.as_str().expect("a snippet line");
+        let expanded = field.replace_all(line, |parts: &regex::Captures<'_>| {
+            if let Some(reference) = parts.get(3) {
+                return String::clone(&fields[reference.as_str()]);
+            }
+            let value = parts[2].to_owned();
+            assert!(fields.insert(parts[1].to_owned(), value.clone()).is_none());
+            value
+        });
+        assert!(
+            !expanded.contains('$'),
+            "unsupported snippet field in {line}"
+        );
+        program.push_str(&expanded);
+        program.push('\n');
+    }
+    program
+}
+
+#[test]
+fn the_registered_snippets_run_with_their_default_fields() {
+    let manifest = json("package.json");
+    let snippets = manifest["contributes"]["snippets"]
+        .as_array()
+        .expect("snippets");
+    assert_eq!(snippets.len(), REGISTRATIONS.len());
+    let mut expected = BTreeMap::from(
+        [
+            ((".pap", "say"), "hello\n"),
+            ((".pap", "let"), "hello\n"),
+            ((".pap", "scores"), "fail\npass\npass\n"),
+            ((".pap", "divide"), "3\n"),
+            ((".papx", "main"), "hello\n"),
+        ]
+        .map(|((ext, prefix), text)| ((ext, prefix.to_owned()), text)),
+    );
+    for wanted in REGISTRATIONS {
+        let entry = snippets
+            .iter()
+            .find(|item| item["language"] == wanted.id)
+            .expect("language snippets");
+        let source = json(entry["path"].as_str().expect("snippet path"));
+        for snippet in source.as_object().expect("named snippets").values() {
+            let prefix = snippet["prefix"].as_str().expect("prefix");
+            let stdout = expected
+                .remove(&(wanted.extension, prefix.to_owned()))
+                .expect("known snippet");
+            let work =
+                pappaya_cli::conformance::Workspace::create_in(&std::env::temp_dir()).unwrap();
+            let file = format!("example{}", wanted.extension);
+            fs::write(work.folder().join(&file), snippet_program(&snippet["body"])).unwrap();
+            let output = command::pappaya()
+                .current_dir(work.folder())
+                .args(["run", &file])
+                .output()
+                .expect("run snippet");
+            assert!(output.status.success(), "{prefix}: {output:?}");
+            assert_eq!(output.stdout, stdout.as_bytes(), "{prefix}");
+            assert!(output.stderr.is_empty(), "{prefix}: {output:?}");
+        }
+    }
+    assert!(expected.is_empty(), "missing snippets: {expected:?}");
 }

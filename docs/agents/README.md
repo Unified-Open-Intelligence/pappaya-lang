@@ -1,6 +1,6 @@
 # docs/agents
 
-The kit gives Claude Code, Codex and Grok a writing guide and a reference generated from this checkout. The tests run the examples with the local compiler. Loading the kit in each tool is a separate check, recorded in the table below.
+The kit contains a writing guide and a language reference generated from this checkout. The tests run the examples with the local compiler. Loading the kit in each tool is a separate check, recorded in the table below.
 
 | File | What it is |
 |---|---|

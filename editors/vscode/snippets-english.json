@@ -1,0 +1,33 @@
+{
+  "Say a line": {
+    "prefix": "say",
+    "body": [
+      "Say \"${1:hello}\"."
+    ],
+    "description": "Write a line of text."
+  },
+  "Name and use a value": {
+    "prefix": "let",
+    "body": [
+      "Let the ${1:message} be \"${2:hello}\".",
+      "Say the $1."
+    ],
+    "description": "Give some text a name and use the same name in the next sentence."
+  },
+  "Test a score boundary": {
+    "prefix": "scores",
+    "body": [
+      "For each score from ${1:49} to ${2:51}:",
+      "1. If the score is at least ${3:50}, say \"${4:pass}\".",
+      "1. Otherwise, say \"${5:fail}\"."
+    ],
+    "description": "Try scores below, at and above the pass mark. Otherwise repeats the If step number."
+  },
+  "Divide whole numbers": {
+    "prefix": "divide",
+    "body": [
+      "Say ${1:7} divided by ${2:2} (the remainder is dropped)."
+    ],
+    "description": "Divide two whole numbers and acknowledge the dropped remainder."
+  }
+}
