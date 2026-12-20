@@ -154,6 +154,7 @@ enum Cut {
     NoEndLine,
     NotJson(usize),
     Miscounted,
+    InvalidRecord(usize),
 }
 
 fn schema() -> Schema {
@@ -226,6 +227,14 @@ fn read_stream(standard_error: &str) -> Result<Stream, Cut> {
     let (end, records) = lines.split_last().ok_or(Cut::NoEndLine)?;
     if definition_of(end) != "end" {
         return Err(Cut::NoEndLine);
+    }
+    let schema = schema();
+    for (index, record) in lines.iter().enumerate() {
+        if !schema.problems(record).is_empty()
+            || (index < records.len() && definition_of(record) == "end")
+        {
+            return Err(Cut::InvalidRecord(index));
+        }
     }
     let program_errors = records
         .iter()
@@ -1170,14 +1179,9 @@ fn native_records(output: &Output) -> Vec<Value> {
     assert_eq!(pappaya_diag::escaped_where_unseen(stderr), stderr);
     let stream = read_stream(stderr).expect("a complete diagnostic stream");
     assert!(!stream.stopped);
-    let schema = schema();
     stderr
         .lines()
-        .map(|line| {
-            let record: Value = serde_json::from_str(line).expect("a JSON record");
-            assert_eq!(schema.problems(&record), Vec::<Problem>::new(), "{record}");
-            record
-        })
+        .map(|line| serde_json::from_str(line).expect("a checked record"))
         .collect()
 }
 
@@ -1204,6 +1208,52 @@ fn native_and_run(scratch: &Scratch, file: &str, arguments: &[&str], expected: i
     let records = native_records(&binary);
     assert_eq!(records, native_records(&interpreted));
     records
+}
+
+#[test]
+fn one_exit_status_can_describe_two_different_outcomes() {
+    let returned = output_record("error: missing row\n");
+    let end = example(Case::EndNotStopped);
+    let zero = with(end.clone(), "count", json!(0));
+    let ordinary = stream_of(&[&returned, &zero]);
+    let panic = example(Case::Internal);
+    let fault = stream_of(&[&returned, &panic, &end]);
+    let abort = example(Case::RunTimeStop);
+    let stop = stream_of(&[&abort, &end]);
+    let host = example(Case::HostFailure);
+    let refused = stream_of(&[&host, &end]);
+    for (status, log, stage) in [
+        (1, &ordinary, None),
+        (1, &fault, Some("internal")),
+        (2, &stop, Some("run")),
+        (2, &refused, Some("host")),
+        (2, &fault, Some("internal")),
+    ] {
+        let stream = read_stream(log).expect("complete records");
+        let actual = stream.diagnostics.first().and_then(|d| d["stage"].as_str());
+        assert_eq!(actual, stage, "status {status}, {log}");
+    }
+    let fake = output_record(&ordinary);
+    assert_eq!(
+        read_stream(&stream_of(&[&fake, &zero]))
+            .unwrap()
+            .program_errors,
+        ordinary
+    );
+    assert_eq!(
+        read_stream(&format!("{ordinary}{zero}\n")),
+        Err(Cut::InvalidRecord(1))
+    );
+    let malformed = with(zero.clone(), "end", json!(false));
+    assert_eq!(
+        read_stream(&stream_of(&[&returned, &malformed])),
+        Err(Cut::InvalidRecord(1))
+    );
+    assert_eq!(
+        read_stream(&stream_of(&[&returned, &end])),
+        Err(Cut::Miscounted)
+    );
+    assert_eq!(read_stream(&stream_of(&[&returned])), Err(Cut::NoEndLine));
 }
 
 #[test]
