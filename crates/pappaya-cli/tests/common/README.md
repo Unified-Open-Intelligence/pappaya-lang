@@ -1,6 +1,6 @@
 # pappaya-cli/tests/common
 
-Shared by the test files in `tests` through `mod common;`: `build.rs`, `call_depth.rs`, `chapter_one.rs`, `cli.rs`, `closed_stdout.rs`, `conformance.rs`, `diagnostics_json.rs`, `edition_policy.rs`, `english.rs`, `float_table.rs`, `fmt.rs`, `freshness.rs`, `front_door.rs`, `grammar_gaps.rs`, `inlined_aborts.rs`, `native.rs`, `new_names.rs`, `old_forms.rs`, `rename.rs`, `report.rs`, `report_writes.rs`, `rewrite.rs`, `rule_registry.rs`, `safety.rs` and `visibility.rs`. Cargo does not build a subfolder as a test of its own. Every other helper has a folder of its own beside this one, so a test file takes only the helpers it calls and carries no unused code.
+Shared by the test files in `tests` through `mod common;`: `build.rs`, `call_depth.rs`, `chapter_one.rs`, `cli.rs`, `closed_stderr.rs`, `closed_stdout.rs`, `conformance.rs`, `diagnostics_json.rs`, `edition_policy.rs`, `english.rs`, `float_table.rs`, `fmt.rs`, `freshness.rs`, `front_door.rs`, `grammar_gaps.rs`, `inlined_aborts.rs`, `native.rs`, `new_names.rs`, `old_forms.rs`, `rename.rs`, `report.rs`, `report_writes.rs`, `rewrite.rs`, `rule_registry.rs`, `safety.rs` and `visibility.rs`. Cargo does not build a subfolder as a test of its own. Every other helper has a folder of its own beside this one, so a test file takes only the helpers it calls and carries no unused code.
 
 | File | What it holds |
 |---|---|

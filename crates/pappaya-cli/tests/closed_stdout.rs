@@ -1,30 +1,17 @@
 mod command;
 mod common;
 mod feed;
+mod only_test;
 
-use std::process::{Command, Stdio};
+use std::process::Stdio;
 
 use common::{Scratch, text};
 
 const CLOSED_STDOUT_TEST: &str = "run_aborts_when_standard_output_is_gone";
 
-fn tests_in_this_binary() -> Vec<String> {
-    let out = Command::new(std::env::current_exe().expect("this test binary"))
-        .args(["--list", "--format", "terse"])
-        .stdin(Stdio::null())
-        .output()
-        .expect("this test binary lists its tests");
-    assert!(out.status.success(), "{out:?}");
-    String::from_utf8_lossy(&out.stdout)
-        .lines()
-        .filter_map(|line| line.rsplit_once(": "))
-        .map(|(name, _)| name.to_string())
-        .collect()
-}
-
 #[test]
 fn run_aborts_when_standard_output_is_gone() {
-    assert_eq!(tests_in_this_binary(), [CLOSED_STDOUT_TEST]);
+    only_test::require(CLOSED_STDOUT_TEST);
     let scratch = Scratch::new();
     let file = scratch.file(
         "echo.papx",

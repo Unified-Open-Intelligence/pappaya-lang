@@ -107,6 +107,33 @@ fn report_of(passed: usize) -> String {
 }
 
 #[test]
+fn a_package_reading_input_cannot_skip_the_next_manifest() {
+    let folder = Folder::new();
+    let bin = fake_tool(
+        &folder.0,
+        "cargo",
+        r#"case "$1:$2" in
+    run:*) printf 'one folder/Cargo.toml\000two/Cargo.toml\000' ;;
+    test:--workspace) exit 0 ;;
+    test:--manifest-path)
+        printf 'tested %s\n' "$3"
+        case "$3" in
+            "one folder/Cargo.toml") cat >/dev/null ;;
+            two/Cargo.toml) exit 11 ;;
+            *) exit 12 ;;
+        esac ;;
+    *) exit 13 ;;
+esac
+"#,
+    );
+    let output = steps(Some("3"), &folder.0, Some(&bin));
+    let report = stdout(&output);
+    assert_eq!(output.status.code(), Some(1), "{report}");
+    assert!(report.contains("tested one folder/Cargo.toml\ntested two/Cargo.toml\n"));
+    assert!(report.contains("step 3 test: exit 1"));
+}
+
+#[test]
 fn an_unknown_or_empty_step_selection_is_refused() {
     for only in ["9", "0", "7", "six", "6 9", "", "  "] {
         let folder = Folder::new();

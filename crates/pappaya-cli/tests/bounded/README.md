@@ -1,6 +1,6 @@
 # pappaya-cli/tests/bounded
 
-Shared by `agent_kit.rs` and `agent_kit_writer.rs` (for `agent_kit_maker`), `bench.rs`, `build.rs`, `cli.rs`, `diagnostics_json.rs`, `docs.rs`, `fmt.rs`, `internal_error.rs`, `report_writes.rs` and `visibility.rs` through `mod bounded;`. Cargo does not build a subfolder as a test of its own.
+Shared by `agent_kit.rs` and `agent_kit_writer.rs` (for `agent_kit_maker`), `bench.rs`, `build.rs`, `cli.rs`, `closed_stderr.rs`, `diagnostics_json.rs`, `docs.rs`, `fmt.rs`, `internal_error.rs`, `report_writes.rs` and `visibility.rs` through `mod bounded;`. Cargo does not build a subfolder as a test of its own.
 
 | File | What it holds |
 |---|---|
