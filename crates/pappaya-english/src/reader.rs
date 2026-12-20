@@ -1,5 +1,6 @@
 use std::cell::{Cell, RefCell};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::ops::Range;
 use std::rc::Rc;
 
 use pappaya_diag::Code;
@@ -270,6 +271,7 @@ pub struct Reader<'a, 'g> {
     depth: Vec<i32>,
     close: Vec<Option<usize>>,
     verbs: Vec<Vec<usize>>,
+    words: Vec<usize>,
     pub balanced: bool,
     pub ctx: &'a Ctx<'g>,
     values: RefCell<HashMap<(Cat, usize, usize), Vec<Val>>>,
@@ -477,12 +479,14 @@ impl<'a, 'g> Reader<'a, 'g> {
     ) -> Reader<'a, 'g> {
         let mut depth = Vec::with_capacity(toks.len() + 1);
         let mut close = vec![None; toks.len()];
+        let mut words = Vec::new();
         let mut open = Vec::new();
         let mut level = 0;
         let mut balanced = true;
         for (index, tok) in toks.iter().enumerate() {
             depth.push(level);
             match tok {
+                Tok::Word(_) => words.push(index),
                 Tok::Open => {
                     open.push(index);
                     level += 1;
@@ -511,6 +515,7 @@ impl<'a, 'g> Reader<'a, 'g> {
             depth,
             close,
             verbs,
+            words,
             balanced,
             ctx,
             values: RefCell::new(HashMap::new()),
@@ -533,9 +538,18 @@ impl<'a, 'g> Reader<'a, 'g> {
         self.depth[k] == self.depth[i] && !matches!(self.toks[k], Tok::Close)
     }
 
+    fn top_words(&self, anchor: usize, span: Range<usize>) -> impl Iterator<Item = usize> + '_ {
+        let first = self.words.partition_point(|&k| k < span.start);
+        self.words[first..]
+            .iter()
+            .copied()
+            .take_while(move |&k| k < span.end)
+            .filter(move |&k| self.top(anchor, k))
+    }
+
     pub fn tops(&self, i: usize, j: usize, word: &str) -> Vec<usize> {
-        (i..j)
-            .filter(|&k| self.top(i, k) && self.is(k, word))
+        self.top_words(i, i..j)
+            .filter(|&k| self.is(k, word))
             .collect()
     }
 
@@ -621,7 +635,7 @@ impl<'a, 'g> Reader<'a, 'g> {
     fn sum(&self, i: usize, j: usize) -> Vec<Val> {
         self.memo(Cat::Sum, i, j, || {
             let mut out = self.product(i, j);
-            for k in (i + 1..j.saturating_sub(1)).filter(|&k| self.top(i, k)) {
+            for k in self.top_words(i, i + 1..j.saturating_sub(1)) {
                 let op = if self.is(k, "plus") {
                     Op::Plus
                 } else if self.is(k, "minus") {
@@ -647,7 +661,7 @@ impl<'a, 'g> Reader<'a, 'g> {
     fn product(&self, i: usize, j: usize) -> Vec<Val> {
         self.memo(Cat::Product, i, j, || {
             let mut out = self.as_text(i, j);
-            for k in (i + 1..j.saturating_sub(1)).filter(|&k| self.top(i, k)) {
+            for k in self.top_words(i, i + 1..j.saturating_sub(1)) {
                 let (op, width) = if self.is(k, "times") {
                     (Op::Times, 1)
                 } else if self.are(k, &["divided", "by"]) {
@@ -1382,7 +1396,7 @@ impl<'a, 'g> Reader<'a, 'g> {
                             to: j,
                         })
                         .collect();
-                    for k in (i + 1..j.saturating_sub(1)).filter(|&k| self.top(i, k)) {
+                    for k in self.top_words(i, i + 1..j.saturating_sub(1)) {
                         let and = if self.is(k, "and") {
                             true
                         } else if self.is(k, "or") {
@@ -1889,4 +1903,33 @@ fn counts_from_zero(from: &[Tok]) -> bool {
 
 fn spelled_as(toks: &[Tok], words: &[&str]) -> bool {
     toks.len() == words.len() && toks.iter().zip(words).all(|(tok, word)| tok.is(word))
+}
+
+#[test]
+fn word_positions_match_a_scan_at_each_bracket_depth() {
+    use crate::lex::lex;
+    use crate::scope::Globals;
+
+    let ctx = Ctx {
+        globals: &Globals::default(),
+        locals: Vec::new(),
+        area: Area::Main,
+    };
+    for input in [
+        "",
+        "1, 2, 3",
+        r#"plus (1 plus (2 times 3)) plus "plus" 'plus' 4.5 and 5"#,
+        ") plus (1 plus",
+    ] {
+        let tokens = lex(input);
+        let reader = Reader::new(&tokens, &ctx);
+        for i in 0..=tokens.len() {
+            for j in 0..=tokens.len() {
+                let scan = |k: &usize| reader.top(i, *k) && tokens[*k].word().is_some();
+                assert!(reader.top_words(i, i..j).eq((i..j).filter(scan)));
+                let inside = i + 1..j.saturating_sub(1);
+                assert!(reader.top_words(i, inside.clone()).eq(inside.filter(scan)));
+            }
+        }
+    }
 }
