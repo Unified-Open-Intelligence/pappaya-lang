@@ -1,0 +1,3 @@
+rule: R18
+expect: error E0122
+at: 1:31

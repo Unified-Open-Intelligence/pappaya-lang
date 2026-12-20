@@ -1,0 +1,43 @@
+name: Language proposal
+description: A change to what Pappaya programs mean or how they are written, in strict Pappaya or in English.
+title: "proposal: "
+body:
+  - type: markdown
+    attributes:
+      value: For a possible security problem, stop and [report it privately](https://pappaya.org/about#report). Remove credentials, personal data and private paths. An accepted proposal is written into the specification before any code changes.
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: The problem, shown with a real program that is hard or impossible to write today.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design
+      description: The change, written as the rule you would add to or change in the specification, with its diagnostics.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: Programs the change accepts and rejects, written as conformance cases with their expectations.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: english
+    attributes:
+      label: The English side
+      description: How the change is said back in exact English, or why it needs no new sentence form.
+    validations:
+      required: true
+  - type: textarea
+    id: costs
+    attributes:
+      label: Costs and alternatives
+      description: What the change makes harder, and the other designs you weighed.
+    validations:
+      required: true

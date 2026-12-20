@@ -1,0 +1,5 @@
+[[exception]]
+crate = "hex"
+version = "0.4.3"
+requirement = 'freshness-blocked v0.1.0 requires hex = "<0.4.3"'
+approval = "https://example.invalid/freshness/hex"

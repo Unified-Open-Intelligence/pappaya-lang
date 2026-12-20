@@ -1,0 +1,4 @@
+function main(out: Stdout) -> Result[Unit, String] {
+    write(out, "partial");
+    return Err("stopped");
+}

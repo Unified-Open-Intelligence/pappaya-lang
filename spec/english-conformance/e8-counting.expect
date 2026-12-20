@@ -1,0 +1,16 @@
+rule: E8
+expect: accept
+says: For each n from 1 to 3 (both ends included and worked out once), say n.
+strict: function main(out_0: Stdout) {
+strict:     var next_1 = 1;
+strict:     let last_1 = 3;
+strict:     var going_1 = next_1 <= last_1;
+strict:     while going_1 {
+strict:         let n = next_1;
+strict:         print(out_0, to_string(n));
+strict:         if next_1 == last_1 { going_1 = false; } else { next_1 = next_1 + 1; }
+strict:     }
+strict: }
+output: 1
+output: 2
+output: 3

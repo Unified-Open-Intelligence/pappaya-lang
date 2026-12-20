@@ -1,0 +1,3 @@
+function main() -> Result[Int, String] {
+    return Ok(len(Ok([])?));
+}

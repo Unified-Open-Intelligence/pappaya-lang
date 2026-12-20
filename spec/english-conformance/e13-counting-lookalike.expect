@@ -1,0 +1,9 @@
+rule: E13
+expect: accept
+says: Start the i at 1.
+says: While the i is at most 3 (3 is included):
+says: 1. Say the i.
+says: 2. Add 1 to the i.
+output: 1
+output: 2
+output: 3

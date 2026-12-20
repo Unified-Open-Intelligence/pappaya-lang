@@ -1,0 +1,7 @@
+To load, giving text or failure of text:
+1. Read the rest of the input and call it the text.
+2. Give back the text.
+
+Depending on the outcome of load:
+1. If it is success with t, say t.
+2. If it is failure with anything, say "no".

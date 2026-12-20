@@ -1,0 +1,10 @@
+rule: E13
+expect: accept
+says: Each 'Box' has no fields.
+says: Each 'Boxe' has no fields.
+says: Each 'Number' has: n (number).
+says: Let the ns (list of 'Number' values) be an empty list.
+says: Let the bs (list of 'Box' values) be an empty list.
+says: Let the cs (list of 'Boxe' values) be an empty list.
+says: Say "ok".
+output: ok

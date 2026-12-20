@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0006 (E4) at e9-option-in-two-choices.pap, sentence 2 (e9-option-in-two-choices.pap:2:1): Each cup is one of: small or tall.
+message: small already names something, so it cannot name this too
+control: Each cup is one of: short or tall.

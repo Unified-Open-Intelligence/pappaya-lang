@@ -1,0 +1,6 @@
+function main(out: Stdout) -> Result[Unit, String] {
+    let r: Result[Int, String] = Ok(4);
+    let n = r? + r?;
+    print(out, to_string(n));
+    return Ok(());
+}

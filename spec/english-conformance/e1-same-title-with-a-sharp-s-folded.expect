@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter STRASSE (e1-same-title-with-a-sharp-s-folded.pap:3:1): # STRASSE
+message: two chapters are titled Straße and STRASSE, and letter case does not count in a title

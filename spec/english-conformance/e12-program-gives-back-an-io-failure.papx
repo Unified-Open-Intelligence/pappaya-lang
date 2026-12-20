@@ -1,0 +1,4 @@
+function main(fs: Fs) -> Result[Unit, IoError] {
+    read_file(fs, "a.txt")?;
+    return Err(IoError.Failed("x"));
+}

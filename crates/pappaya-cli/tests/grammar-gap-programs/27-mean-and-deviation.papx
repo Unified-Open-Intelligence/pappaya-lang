@@ -1,0 +1,159 @@
+function digit_value(digit: String) -> Float {
+    let digits = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+    var value = 0.0;
+    var i = 0;
+    while i < 10 {
+        if digits[i] == digit {
+            return value;
+        }
+        value = value + 1.0;
+        i = i + 1;
+    }
+    return value;
+}
+
+function as_float(n: Int) -> Float {
+    var total = 0.0;
+    for digit in chars(to_string(n)) {
+        if digit != "-" {
+            total = total * 10.0 + digit_value(digit);
+        }
+    }
+    if n < 0 {
+        return -total;
+    }
+    return total;
+}
+
+function absolute(x: Float) -> Float {
+    if x < 0.0 {
+        return -x;
+    }
+    return x;
+}
+
+function square_root(x: Float) -> Float {
+    if x != x or x < 0.0 {
+        return 0.0 / 0.0;
+    }
+    if x == 0.0 or x == 1.0 / 0.0 {
+        return x;
+    }
+    var guess = x;
+    var next = (guess + x / guess) / 2.0;
+    while absolute(next - guess) > 0.000000000001 * next {
+        guess = next;
+        next = (guess + x / guess) / 2.0;
+    }
+    return next;
+}
+
+let TwoTo64 = 18446744073709551616.0;
+
+function exponent_of(x: Float) -> Int {
+    var v = absolute(x);
+    if v != v or v == 0.0 or v == 1.0 / 0.0 {
+        return 0;
+    }
+    var e = 0;
+    while v >= TwoTo64 {
+        v = v / TwoTo64;
+        e = e + 64;
+    }
+    while v >= 2.0 {
+        v = v / 2.0;
+        e = e + 1;
+    }
+    while v < 1.0 / TwoTo64 {
+        v = v * TwoTo64;
+        e = e - 64;
+    }
+    while v < 1.0 {
+        v = v * 2.0;
+        e = e - 1;
+    }
+    return e;
+}
+
+function power_of_two(n: Int) -> Float {
+    var value = 1.0;
+    var left = n;
+    while left >= 64 {
+        value = value * TwoTo64;
+        left = left - 64;
+    }
+    while left > 0 {
+        value = value * 2.0;
+        left = left - 1;
+    }
+    while left <= -64 {
+        value = value / TwoTo64;
+        left = left + 64;
+    }
+    while left < 0 {
+        value = value / 2.0;
+        left = left + 1;
+    }
+    return value;
+}
+
+function scale_of(xs: List[Float]) -> Float {
+    var largest = 0.0;
+    for x in xs {
+        if absolute(x) > largest {
+            largest = absolute(x);
+        }
+    }
+    return power_of_two(exponent_of(largest));
+}
+
+function scaled_mean(xs: List[Float], scale: Float) -> Float {
+    var total = 0.0;
+    var lost = 0.0;
+    for x in xs {
+        let part = x / scale;
+        let sum = total + part;
+        if absolute(total) >= absolute(part) {
+            lost = lost + ((total - sum) + part);
+        } else {
+            lost = lost + ((part - sum) + total);
+        }
+        total = sum;
+    }
+    return total / as_float(len(xs)) + lost / as_float(len(xs));
+}
+
+function mean(xs: List[Float]) -> Option[Float] {
+    if len(xs) == 0 {
+        return None;
+    }
+    let scale = scale_of(xs);
+    return Some(scaled_mean(xs, scale) * scale);
+}
+
+function sample_deviation(xs: List[Float]) -> Option[Float] {
+    if len(xs) < 2 {
+        return None;
+    }
+    let scale = scale_of(xs);
+    let first = xs[0] / scale;
+    var differences: List[Float] = [];
+    for x in xs {
+        push(inout differences, x / scale - first);
+    }
+    let centre = scaled_mean(differences, 1.0);
+    var squares = 0.0;
+    for d in differences {
+        squares = squares + (d - centre) * (d - centre);
+    }
+    return Some(square_root(squares / as_float(len(xs) - 1)) * scale);
+}
+
+function main() -> List[Option[Float]] {
+    let scores = [72, 85, 90, 66, 85, 93, 78];
+    var values: List[Float] = [];
+    for score in scores {
+        push(inout values, as_float(score));
+    }
+    return [mean(values), sample_deviation(values), mean([2.5, 3.5]), sample_deviation([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]), mean([]), sample_deviation([]), sample_deviation([5.0]), Some(as_float(-9223372036854775808)), mean([99.9, 99.9, 99.9]), sample_deviation([99.9, 99.9, 99.9]), mean([100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0]), sample_deviation([100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0])];
+}

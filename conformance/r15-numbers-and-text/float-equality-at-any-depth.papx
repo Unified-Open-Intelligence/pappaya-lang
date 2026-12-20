@@ -1,0 +1,22 @@
+struct Point {
+    x: Float,
+}
+
+enum Reading {
+    At(Float),
+}
+
+function main() -> List[Bool] {
+    let n = 0.0 / 0.0;
+    let ok: Result[Float, Int] = Ok(0.0);
+    return [
+        0.0 == -0.0,
+        [0.0] == [-0.0],
+        [n] == [n],
+        Some(0.0) == Some(-0.0),
+        Point { x: 0.0 } == Point { x: -0.0 },
+        Reading.At(0.0) == Reading.At(-0.0),
+        ok == Ok(-0.0),
+        Reading.At(n) == Reading.At(n),
+    ];
+}

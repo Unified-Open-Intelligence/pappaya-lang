@@ -1,0 +1,5 @@
+rule: E6
+expect: refuse
+diagnostic: E0100 (R1) at e6-at-least-text-and-number.pap, sentence 1 (e6-at-least-text-and-number.pap:1:1): If "a" is at least 2 (2 is included), say "yes".
+message: a comparison needs two numbers, two decimals or two texts, but here it has text and a number
+control: If 2 is at least 2 (2 is included), say "yes".

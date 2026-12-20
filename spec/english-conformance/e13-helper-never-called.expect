@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: To 'answer_0', giving text:
+says: 1. Depending on the success of (the next line of the input):
+says: 1.1. If it is some 'line_0', give back 'line_0'.
+says: 1.2. If it is no value, give back failure with (failed with "standard input").

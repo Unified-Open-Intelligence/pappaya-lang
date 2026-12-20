@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-counter-named-as-a-constant.pap, sentence 2 (e4-counter-named-as-a-constant.pap:2:1): For each price from 1 to 2, say "x".
+message: price already names a constant, an option or an adjective, so it cannot name this too
+control: For each cost from 1 to 2, say "x".

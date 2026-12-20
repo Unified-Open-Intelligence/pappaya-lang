@@ -1,0 +1,11 @@
+rule: E13
+expect: accept
+says: Let the 'a' be true.
+says: Let the b be true.
+says: Let the c be false.
+says: If the 'a' is true and (the b is true and the c is true), say "x".
+says: Otherwise, say "y".
+says: If the 'a' is true and the b is true and the c is true, say "x".
+says: Otherwise, say "z".
+output: y
+output: z

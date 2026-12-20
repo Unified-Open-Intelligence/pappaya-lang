@@ -1,0 +1,9 @@
+rule: E4
+expect: accept
+says: Let the match be 1.
+says: Say the match.
+strict: function main(out_0: Stdout) {
+strict:     let match_ = 1;
+strict:     print(out_0, to_string(match_));
+strict: }
+output: 1

@@ -1,0 +1,5 @@
+rule: E6
+expect: refuse
+diagnostic: G0003 (E5) at e6-not-before-an-order-comparison.pap, sentence 2 (e6-not-before-an-order-comparison.pap:2:1): If the x is not more than 5, say "a".
+message: `is not more than 5` puts not before a comparison of order, which exact English does not read: each comparison of order has its own opposite
+control: If the x is no more than 5, say "a".

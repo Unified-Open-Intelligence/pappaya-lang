@@ -1,0 +1,4 @@
+struct Fs { root: String }
+
+function main() {
+}

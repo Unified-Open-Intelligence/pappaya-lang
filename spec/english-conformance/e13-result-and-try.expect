@@ -1,0 +1,14 @@
+rule: E13
+expect: accept
+says: To parse age using t (text), giving number or failure of text:
+says: 1. Depending on the number written in the t:
+says: 1.1. If it is some n, give back n.
+says: 1.2. If it is no value, give back failure with ("not a number: " followed by the t).
+says: The program gives back nothing or failure of text.
+says: Let the 'a' be the result of parse age using "7" (stopping on failure).
+says: Say the 'a'.
+says: Let the b be the result of parse age using "x" (stopping on failure).
+says: Say the b.
+output: 7
+error: error: not a number: x
+status: 1

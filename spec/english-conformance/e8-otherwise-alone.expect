@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0007 (E3) at e8-otherwise-alone.pap, sentence 1 (e8-otherwise-alone.pap:1:1): Otherwise, say "no".
+message: an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level
+control: If false, say "no".

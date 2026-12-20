@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the line be "# x".
+says: If the line starts with "#", say "heading".
+strict: function main(out_0: Stdout) {
+strict:     let line = "# x";
+strict:     if starts_with(line, "#") { print(out_0, "heading"); }
+strict: }
+output: heading

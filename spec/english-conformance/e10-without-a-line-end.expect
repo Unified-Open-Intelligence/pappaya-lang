@@ -1,0 +1,9 @@
+rule: E10
+expect: accept
+says: Say "a" without a line end.
+says: Say "b".
+strict: function main(out_0: Stdout) {
+strict:     write(out_0, "a");
+strict:     print(out_0, "b");
+strict: }
+output: ab

@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-phrase-as-name.pap, sentence 1 (e4-phrase-as-name.pap:1:1): Let the number of items in the box be 5.
+message: `the number of items in the box` uses `of`, a reserved word: exact English keeps it for its own forms, so a name in words cannot hold it
+control: Let the box size be 5.

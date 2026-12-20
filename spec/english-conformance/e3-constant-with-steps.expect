@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-constant-with-steps.pap, sentence 1 (e3-constant-with-steps.pap:1:1): The fee is 10:
+message: only an if, an Otherwise, a for each, a while, a depending on, a case or a procedure ends with a colon, and this sentence is none of them
+control: If 10 is 10:

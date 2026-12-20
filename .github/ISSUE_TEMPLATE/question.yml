@@ -1,0 +1,20 @@
+name: Question
+description: Ask how to do something with Pappaya, or what a rule, a message or a document means.
+title: "question: "
+body:
+  - type: markdown
+    attributes:
+      value: For a possible security problem, stop and [report it privately](https://pappaya.org/about#report). Remove credentials, personal data and private paths.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What you want to know, and what you have read or tried so far.
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: Program and output
+      description: If the question is about a program, the smallest one that shows it, and the command you ran with private data removed from the output.
+      render: text

@@ -1,0 +1,6 @@
+program: bench/programs/print.papx
+input: 100000 lines, each its line number
+command: {binary}
+unit: ns per operation
+operations per line: 1
+check: each line echoed, then the sum of the line numbers

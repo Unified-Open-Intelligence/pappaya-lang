@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0004 (E4) at e4-number-in-name.pap, sentence 1 (e4-number-in-name.pap:1:1): Let the top 3 be 5.
+message: `the top 3` cannot name something new: a new name is "the" and words, none of them a reserved word, a number or a limit word
+control: Let the top3 be 5.

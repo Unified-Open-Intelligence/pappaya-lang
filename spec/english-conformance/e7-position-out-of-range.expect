@@ -1,0 +1,17 @@
+rule: E7
+expect: accept
+says: Let the xs be a list of 4.
+says: Say the item at position 1 in the xs (counting from 0).
+strict: function main(out_0: Stdout) {
+strict:     let xs = [4];
+strict:     print(out_0, to_string(xs[1]));
+strict: }
+error: R0002 (R15) at e7-position-out-of-range.pap, sentence 2 (e7-position-out-of-range.pap:2:1): Say the item at position 1 in the xs.
+error:   there is no item at position 1: the list has 1 item
+error:
+strict-error: main.papx:3:31: R0002 (R15) index 1 is outside a List of 1 item(s)
+strict-error:   |
+strict-error: 3 |     print(out_0, to_string(xs[1]));
+strict-error:   |                               ^
+strict-error:
+status: 2

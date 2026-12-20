@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-step-without-owner.pap, sentence 1 (e3-step-without-owner.pap:1:1): 1. Say "a".
+message: this numbered line has no sentence ending in a colon to own it

@@ -1,0 +1,4 @@
+function main(screen: Stdout) {
+    let out_0 = 1;
+    print(screen, to_string(out_0));
+}

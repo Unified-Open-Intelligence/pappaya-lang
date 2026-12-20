@@ -1,0 +1,31 @@
+function main(out: Stdout) {
+    let cs = chars("ab");
+    print(out, join(cs, "-"));
+    print(out, join(split_words(" a  b "), ","));
+    print(out, join(split("a;b", ";"), "+"));
+    print(out, to_lower("AB"));
+    print(out, trim("  x "));
+    if is_digit("7") { print(out, "digit"); }
+    if starts_with("pappaya", "pap") { print(out, "starts"); }
+    print(out, substring("pappaya", 0, 3));
+    match get([1, 2], 5) {
+        Some(v) => { print(out, to_string(v)); }
+        None => { print(out, "none"); }
+    }
+    match checked_add(9223372036854775807, 1) {
+        Some(v) => { print(out, to_string(v)); }
+        None => { print(out, "overflow"); }
+    }
+    match checked_sub(1, 2) {
+        Some(v) => { print(out, to_string(v)); }
+        None => { }
+    }
+    match checked_mul(3, 4) {
+        Some(v) => { print(out, to_string(v)); }
+        None => { }
+    }
+    print(out, to_string(min(3, 4)));
+    print(out, to_string(max(3, 4)));
+    print(out, to_string(abs(-5)));
+    print(out, to_string(clamp(15, 0, 10)));
+}

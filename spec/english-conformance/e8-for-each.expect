@@ -1,0 +1,15 @@
+rule: E8
+expect: accept
+says: Start the sum at 0.
+says: Let the prices be a list of 3, 5 and 7.
+says: For each p in the prices, add p to the sum.
+says: Say the sum.
+strict: function main(out_0: Stdout) {
+strict:     var sum = 0;
+strict:     let prices = [3, 5, 7];
+strict:     for p in prices {
+strict:         sum = sum + p;
+strict:     }
+strict:     print(out_0, to_string(sum));
+strict: }
+output: 15

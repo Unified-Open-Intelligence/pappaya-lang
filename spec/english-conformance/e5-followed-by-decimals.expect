@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-followed-by-decimals.pap, sentence 1 (e5-followed-by-decimals.pap:1:1): Say 1.5 followed by 2.5.
+message: followed by joins two texts, but here the sides are a decimal and a decimal
+control: Say "1.5" followed by "2.5".

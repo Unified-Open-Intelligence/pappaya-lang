@@ -1,0 +1,15 @@
+rule: E9
+expect: accept
+says: Each patient has: name (text) and age (number).
+says: Each patient is young when the age of it is less than 6 (6 is not included).
+says: Let the p be a new patient with name "Ann" and age 4.
+says: If the p is young, say "needs a parent".
+strict: struct Patient { name: String, age: Int }
+strict: function is_young(it: Patient) -> Bool {
+strict:     return it.age < 6;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     let p = Patient { name: "Ann", age: 4 };
+strict:     if is_young(p) { print(out_0, "needs a parent"); }
+strict: }
+output: needs a parent

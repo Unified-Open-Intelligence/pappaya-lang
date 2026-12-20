@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-no-refusal-for-a-name-a-refused-sentence-makes.pap, sentence 1 (e15-no-refusal-for-a-name-a-refused-sentence-makes.pap:1:1): Let the v be the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+control: Let the v be "missing".

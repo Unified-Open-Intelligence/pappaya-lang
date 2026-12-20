@@ -1,0 +1,7 @@
+struct Bag { items: List[Int] }
+function main(out: Stdout) {
+    var b = Bag { items: [3] };
+    let add_1 = len(b.items);
+    push(inout b.items, add_1);
+    print(out, to_string(len(b.items)));
+}

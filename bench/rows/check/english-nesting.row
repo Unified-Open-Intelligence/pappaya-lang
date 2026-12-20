@@ -1,0 +1,5 @@
+program: nested negatives, 200 and 800 deep
+input: none
+command: pappaya check {program}
+unit: times
+status: 3

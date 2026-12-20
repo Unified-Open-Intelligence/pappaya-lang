@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-inline-if-ending-in-a-colon.pap, sentence 1 (e3-inline-if-ending-in-a-colon.pap:1:1): If true, say "first":
+message: this if or Otherwise says its step on its own line, so it ends with a full stop and owns no numbered steps
+control: If true:

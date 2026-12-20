@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One line of Pappaya's diagnostic format, version 1",
+  "oneOf": [
+    { "$ref": "#/$defs/diagnostic" },
+    { "$ref": "#/$defs/output" },
+    { "$ref": "#/$defs/end" }
+  ],
+  "$defs": {
+    "diagnostic": {
+      "type": "object",
+      "required": ["version", "stage", "severity", "message", "code", "rule", "file", "range", "chapter", "sentence", "fix"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "stage": { "enum": ["parse", "check", "english", "run", "build", "toolchain", "usage", "host", "internal"] },
+        "severity": { "const": "error" },
+        "message": { "type": "string", "minLength": 1 },
+        "code": { "type": ["string", "null"], "pattern": "^[PEGR][0-9]{4}$" },
+        "rule": { "type": ["string", "null"], "pattern": "^[a-z]+:[A-Z][0-9]+$" },
+        "file": { "type": ["string", "null"], "minLength": 1 },
+        "range": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/range" }] },
+        "chapter": { "type": ["string", "null"], "minLength": 1 },
+        "sentence": { "type": ["integer", "null"], "minimum": 1 },
+        "fix": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/fix" }] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "code": { "type": "null" } } },
+          "then": { "properties": { "rule": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "code": { "type": "string" } } },
+          "then": { "properties": { "rule": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "stage": { "enum": ["build", "toolchain", "usage", "host", "internal"] } } },
+          "then": { "properties": { "code": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "stage": { "const": "parse" } } },
+          "then": { "properties": { "code": { "type": "string", "pattern": "^P" } } }
+        },
+        {
+          "if": { "properties": { "stage": { "const": "check" } } },
+          "then": { "properties": { "code": { "type": "string", "pattern": "^E" } } }
+        },
+        {
+          "if": { "properties": { "stage": { "const": "english" } } },
+          "then": { "properties": { "code": { "type": "string", "pattern": "^[GPE]" } } }
+        },
+        {
+          "if": { "properties": { "stage": { "const": "run" } } },
+          "then": { "properties": { "code": { "type": "string", "pattern": "^R" } } }
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "required": ["version", "output"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "output": { "type": "string" }
+      }
+    },
+    "end": {
+      "type": "object",
+      "required": ["version", "end", "count", "stopped"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "end": { "const": true },
+        "count": { "type": "integer", "minimum": 0 },
+        "stopped": { "type": "boolean" }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": ["line", "column"],
+      "additionalProperties": false,
+      "properties": {
+        "line": { "type": "integer", "minimum": 1 },
+        "column": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "range": {
+      "type": "object",
+      "required": ["start", "end"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "$ref": "#/$defs/position" },
+        "end": { "$ref": "#/$defs/position" }
+      }
+    },
+    "fix": {
+      "type": "object",
+      "required": ["message", "edits"],
+      "additionalProperties": false,
+      "properties": {
+        "message": { "type": "string", "minLength": 1 },
+        "edits": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/edit" } }
+      }
+    },
+    "edit": {
+      "type": "object",
+      "required": ["range", "replacement"],
+      "additionalProperties": false,
+      "properties": {
+        "range": { "$ref": "#/$defs/range" },
+        "replacement": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+rule: E2
+expect: refuse
+diagnostic: G0003 (E5) at e2-full-stop-in-a-text-over-two-lines.pap, sentence 1 (e2-full-stop-in-a-text-over-two-lines.pap:1:1): Say "one two. three".
+message: a text ends on the line it starts on, and this one does not

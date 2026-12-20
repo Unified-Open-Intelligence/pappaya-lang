@@ -1,0 +1,10 @@
+function bump(inout n: Int) {
+    n = n + 1;
+}
+
+function main() -> Int {
+    var n = 1;
+    bump(inout n);
+    bump(inout n);
+    return n;
+}

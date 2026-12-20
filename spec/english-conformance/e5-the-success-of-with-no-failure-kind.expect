@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-the-success-of-with-no-failure-kind.pap, sentence 1 (e5-the-success-of-with-no-failure-kind.pap:1:1): Let the v (list of texts) be the success of (success with (an empty list of numbers)).
+message: an empty list of numbers is given where a list of texts is wanted
+control: Let the v (list of texts) be an empty list of texts.

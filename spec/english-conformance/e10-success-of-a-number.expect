@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0204 (R10) at e10-success-of-a-number.pap, sentence 1 (e10-success-of-a-number.pap:1:1): Say the success of 1.
+message: only an outcome that can fail has a failure to pass on, but this is a number
+control: Say 1.

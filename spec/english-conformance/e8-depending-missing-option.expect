@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: E0105 (R7) at e8-depending-missing-option.pap, sentence 3 (e8-depending-missing-option.pap:3:1): Depending on the size: if it is small, say "S".
+message: this depending on has no case for large, and no Otherwise
+control: Depending on the size: if it is small, say "S"; if it is large, say "L".

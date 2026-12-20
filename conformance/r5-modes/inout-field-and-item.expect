@@ -1,0 +1,2 @@
+rule: R5
+expect: value [P { x: 2 }, P { x: 3 }]

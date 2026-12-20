@@ -1,0 +1,5 @@
+program: bench/programs/print.pap
+input: none
+command: pappaya build {program} -o {work}/program
+unit: ms
+cache: cold

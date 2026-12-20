@@ -1,0 +1,7 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-minus-of-a-text-inside-a-plus-of-an-empty-list.pap, sentence 1 (e7-minus-of-a-text-inside-a-plus-of-an-empty-list.pap:1:1): Let the n be (1 minus "x") plus (an empty list of numbers).
+message: minus needs two numbers or two decimals, but here it has a number and text
+control: Let the n be (1 minus 1) plus 2.
+diagnostic: E0100 (R1) at e7-minus-of-a-text-inside-a-plus-of-an-empty-list.pap, sentence 1 (e7-minus-of-a-text-inside-a-plus-of-an-empty-list.pap:1:1): Let the n be (1 minus "x") plus (an empty list of numbers).
+message: plus needs two numbers or two decimals, but here it has a number and a list of numbers

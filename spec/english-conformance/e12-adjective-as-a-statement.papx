@@ -1,0 +1,7 @@
+function is_big(it: Int) -> Bool {
+    return it > 50;
+}
+function main(out: Stdout) {
+    is_big(70);
+    print(out, "big");
+}

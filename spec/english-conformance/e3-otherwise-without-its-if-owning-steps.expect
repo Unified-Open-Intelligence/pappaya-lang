@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-otherwise-without-its-if-owning-steps.pap, sentence 2 (e3-otherwise-without-its-if-owning-steps.pap:2:1): Otherwise:
+message: an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level
+control: For each missingthing in a list of x:

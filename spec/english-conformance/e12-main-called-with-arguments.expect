@@ -1,0 +1,6 @@
+rule: E12
+expect: accept
+says: To relay:
+says: 1. 'main' using (a list of "x").
+says: Say "hi".
+output: hi

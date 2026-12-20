@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0003 (E5) at e15-full-width-letter-is-named.pap, sentence 1 (e15-full-width-letter-is-named.pap:1:1): Let the ｘ be 1.
+message: `ｘ` is not a word exact English reads: `ｘ` (U+FF58) is not a letter from a to z or a digit, and a name of other characters is quoted
+control: Let the x be 1.

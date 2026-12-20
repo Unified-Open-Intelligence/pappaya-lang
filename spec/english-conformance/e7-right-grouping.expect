@@ -1,0 +1,7 @@
+rule: E7
+expect: accept
+says: Say 8 minus (3 minus 1).
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(8 - (3 - 1)));
+strict: }
+output: 6

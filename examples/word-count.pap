@@ -1,0 +1,11 @@
+Start the lines at 0.
+Start the words at 0.
+Start the reading at true.
+While the reading is true:
+1. Depending on the success of (the next line of the input):
+1.1. If it is some line:
+1.1.1. Add 1 to the lines.
+1.1.2. Add the number of items in (the result of split words using line) to the words.
+1.2. If it is no value, set the reading to false.
+Say "lines: " followed by the lines as text.
+Say "words: " followed by the words as text.

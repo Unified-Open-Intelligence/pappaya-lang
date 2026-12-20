@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0006 (E4) at e9-constant-twice.pap, sentence 2 (e9-constant-twice.pap:2:1): The limit is 2.
+message: this name is already defined
+control: The cap is 2.

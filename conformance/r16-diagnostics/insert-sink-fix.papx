@@ -1,0 +1,8 @@
+function take(sink xs: List[Int]) -> Int {
+    return len(xs);
+}
+
+function main() -> Int {
+    var x = [1];
+    return take(x);
+}

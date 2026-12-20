@@ -1,0 +1,4 @@
+Let the n be some (an empty list of numbers).
+Depending on the n:
+    1. If it is some x, say the number of items in x.
+    2. If it is no value, say "none".

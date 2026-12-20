@@ -1,0 +1,4 @@
+function main(inp: Stdin, out: Stdout) {
+    read_line(inp);
+    print(out, "x");
+}

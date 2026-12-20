@@ -1,0 +1,8 @@
+rule: E1
+expect: refuse
+diagnostic: G0001 (E11) at e1-commentary-refused.pap, sentence 2 (e1-commentary-refused.pap:2:1): This program greets people.
+message: no form of exact English fits this sentence
+shape: Let N be V.
+shape: If C, S.
+shape: Say V.
+control: Say "This program greets people.".

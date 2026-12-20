@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-kind-defined-twice.pap, sentence 2 (e4-kind-defined-twice.pap:2:1): Each color is one of: blue or white.
+message: this kind is already defined
+control: Each tint is one of: blue or white.

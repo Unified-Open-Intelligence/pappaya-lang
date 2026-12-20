@@ -1,0 +1,4 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind-pushed-onto.pap, sentence 1 (e5-empty-list-of-another-kind-pushed-onto.pap:1:1): Push using (an empty list of numbers) and "a".
+message: an empty list of numbers is given where a list of texts is wanted

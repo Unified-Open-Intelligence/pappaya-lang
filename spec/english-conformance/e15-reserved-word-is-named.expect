@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0003 (E5) at e15-reserved-word-is-named.pap, sentence 1 (e15-reserved-word-is-named.pap:1:1): Let the result be 5.
+message: `the result` uses `result`, a reserved word: exact English keeps it for its own forms, so a name in words cannot hold it
+control: Let the score be 5.

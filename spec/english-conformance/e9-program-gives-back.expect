@@ -1,0 +1,8 @@
+rule: E9
+expect: accept
+says: The program gives back number.
+says: Give back 6 times 7.
+strict: function main() -> Int {
+strict:     return 6 * 7;
+strict: }
+output: 42

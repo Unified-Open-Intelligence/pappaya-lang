@@ -1,0 +1,5 @@
+To check, giving number or failure of text:
+1. Give back failure with "x".
+Depending on the outcome of check:
+1. If it is success with n, say n.
+2. If it is failure with why, say why.

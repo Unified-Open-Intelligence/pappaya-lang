@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-bad-escape.pap, sentence 1 (e5-bad-escape.pap:1:1): Say "a\qb".
+message: `"a\qb"` is not a text exact English reads: a text ends with a double quote, and its only escapes are \n, \t, \" and \\
+control: Say "a\nb".

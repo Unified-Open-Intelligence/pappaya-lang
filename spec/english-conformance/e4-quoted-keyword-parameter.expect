@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-keyword-parameter.pap, sentence 1 (e4-quoted-keyword-parameter.pap:1:1): To draw using 'if' (number):
+message: 'if' is a word the language keeps for itself, so it never names a parameter
+control: To draw using 'if_' (number):

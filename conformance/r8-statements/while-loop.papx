@@ -1,0 +1,9 @@
+function main() -> Int {
+    var i = 1;
+    var total = 0;
+    while i <= 4 {
+        total = total + i;
+        i = i + 1;
+    }
+    return total;
+}

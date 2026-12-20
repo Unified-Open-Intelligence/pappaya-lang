@@ -1,0 +1,8 @@
+rule: E5
+expect: accept
+strict: function main() {
+strict:     let words = ["a"];
+strict:     let n: Option[List[String]] = get([[], words], 0);
+strict: }
+says: Let the words be a list of "a".
+says: Let the n (optional list of texts) be the result of get using (a list of (an empty list) and the words) and 0.

@@ -1,0 +1,12 @@
+rule: E10
+input: ab
+input: c
+expect: accept
+says: Read the rest of the input and call it the text.
+says: Say the number of characters in the text.
+strict: function main(in_0: Stdin, out_0: Stdout) -> Result[Unit, IoError] {
+strict:     let text = read_all(in_0)?;
+strict:     print(out_0, to_string(len(text)));
+strict:     return Ok(());
+strict: }
+output: 5

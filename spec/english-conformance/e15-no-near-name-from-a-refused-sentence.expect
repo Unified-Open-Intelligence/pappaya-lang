@@ -1,0 +1,7 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-no-near-name-from-a-refused-sentence.pap, sentence 2 (e15-no-near-name-from-a-refused-sentence.pap:2:1): Say the totl.
+message: nothing named `the totl` exists here: a name is made in an earlier sentence
+diagnostic: G0009 (E5) at e15-no-near-name-from-a-refused-sentence.pap, sentence 1 (e15-no-near-name-from-a-refused-sentence.pap:1:1): Let the total be the number of items in 1.
+message: only a list has items, and this is a number
+control: Let the totl be the number of items in (a list of 1).

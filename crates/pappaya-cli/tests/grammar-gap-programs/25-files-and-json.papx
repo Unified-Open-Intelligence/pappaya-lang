@@ -1,0 +1,378 @@
+struct Field {
+    key: String,
+    value: Json,
+}
+
+enum Json {
+    Null,
+    Flag(Bool),
+    Number(Int),
+    Text(String),
+    Array(List[Json]),
+    Object(List[Field]),
+}
+
+function is_json_space(c: String) -> Bool {
+    return c == " " or c == "\t" or c == "\n";
+}
+
+function skip_space(letters: List[String], inout at: Int) {
+    while at < len(letters) and is_json_space(letters[at]) {
+        at = at + 1;
+    }
+}
+
+function expect(letters: List[String], inout at: Int, wanted: String) -> Result[Unit, String] {
+    skip_space(letters, inout at);
+    if get(letters, at) != Some(wanted) {
+        return Err("expected " + wanted + " at " + to_string(at));
+    }
+    at = at + 1;
+    return Ok(());
+}
+
+function word(letters: List[String], inout at: Int, text: String) -> Bool {
+    let size = len(text);
+    if at + size > len(letters) {
+        return false;
+    }
+    if join(letters_between(letters, at, at + size), "") == text {
+        at = at + size;
+        return true;
+    }
+    return false;
+}
+
+function letters_between(letters: List[String], start: Int, stop: Int) -> List[String] {
+    var part: List[String] = [];
+    var i = start;
+    while i < stop {
+        push(inout part, letters[i]);
+        i = i + 1;
+    }
+    return part;
+}
+
+function unescaped(escape: Option[String]) -> Result[String, String] {
+    match escape {
+        Some(c) => {
+            if c == "\"" or c == "\\" or c == "/" {
+                return Ok(c);
+            }
+            if c == "n" {
+                return Ok("\n");
+            }
+            if c == "t" {
+                return Ok("\t");
+            }
+            return Err("cannot decode the escape \\" + c);
+        }
+        None => {
+            return Err("unfinished escape");
+        }
+    }
+}
+
+function text(letters: List[String], inout at: Int) -> Result[String, String] {
+    expect(letters, inout at, "\"")?;
+    var value = "";
+    while at < len(letters) {
+        let c = letters[at];
+        at = at + 1;
+        if c == "\"" {
+            return Ok(value);
+        }
+        if c < " " {
+            return Err("raw control character in text at " + to_string(at - 1));
+        }
+        if c == "\\" {
+            value = value + unescaped(get(letters, at))?;
+            at = at + 1;
+        } else {
+            value = value + c;
+        }
+    }
+    return Err("unfinished text");
+}
+
+function number(letters: List[String], inout at: Int) -> Result[Int, String] {
+    let start = at;
+    if get(letters, at) == Some("-") {
+        at = at + 1;
+    }
+    let first_digit = at;
+    while at < len(letters) and is_digit(letters[at]) {
+        at = at + 1;
+    }
+    if get(letters, first_digit) == Some("0") and at - first_digit > 1 {
+        return Err("leading zero at " + to_string(start));
+    }
+    if get(letters, at) == Some(".") or get(letters, at) == Some("e") or get(letters, at) == Some("E") {
+        return Err("not a whole number at " + to_string(start));
+    }
+    let digits = join(letters_between(letters, start, at), "");
+    match parse_int(digits) {
+        Some(n) => {
+            return Ok(n);
+        }
+        None => {
+            return Err("bad number at " + to_string(start));
+        }
+    }
+}
+
+function value(letters: List[String], inout at: Int) -> Result[Json, String] {
+    skip_space(letters, inout at);
+    match get(letters, at) {
+        None => {
+            return Err("unexpected end");
+        }
+        Some(c) => {
+            if c == "{" {
+                return object(letters, inout at);
+            }
+            if c == "[" {
+                return array(letters, inout at);
+            }
+            if c == "\"" {
+                return Ok(Json.Text(text(letters, inout at)?));
+            }
+            if word(letters, inout at, "null") {
+                return Ok(Json.Null);
+            }
+            if word(letters, inout at, "true") {
+                return Ok(Json.Flag(true));
+            }
+            if word(letters, inout at, "false") {
+                return Ok(Json.Flag(false));
+            }
+            return Ok(Json.Number(number(letters, inout at)?));
+        }
+    }
+}
+
+function array(letters: List[String], inout at: Int) -> Result[Json, String] {
+    expect(letters, inout at, "[")?;
+    var items: List[Json] = [];
+    skip_space(letters, inout at);
+    if get(letters, at) == Some("]") {
+        at = at + 1;
+        return Ok(Json.Array(items));
+    }
+    push(inout items, value(letters, inout at)?);
+    skip_space(letters, inout at);
+    while get(letters, at) == Some(",") {
+        at = at + 1;
+        push(inout items, value(letters, inout at)?);
+        skip_space(letters, inout at);
+    }
+    expect(letters, inout at, "]")?;
+    return Ok(Json.Array(items));
+}
+
+function member(letters: List[String], inout at: Int) -> Result[Field, String] {
+    skip_space(letters, inout at);
+    let key = text(letters, inout at)?;
+    expect(letters, inout at, ":")?;
+    let found = value(letters, inout at)?;
+    skip_space(letters, inout at);
+    return Ok(Field { key: key, value: found });
+}
+
+function object(letters: List[String], inout at: Int) -> Result[Json, String] {
+    expect(letters, inout at, "{")?;
+    var fields: List[Field] = [];
+    skip_space(letters, inout at);
+    if get(letters, at) == Some("}") {
+        at = at + 1;
+        return Ok(Json.Object(fields));
+    }
+    push(inout fields, member(letters, inout at)?);
+    while get(letters, at) == Some(",") {
+        at = at + 1;
+        push(inout fields, member(letters, inout at)?);
+    }
+    expect(letters, inout at, "}")?;
+    return Ok(Json.Object(fields));
+}
+
+function parse(source: String) -> Result[Json, String] {
+    let letters = chars(source);
+    var at = 0;
+    let parsed = value(letters, inout at)?;
+    skip_space(letters, inout at);
+    if at != len(letters) {
+        return Err("extra text at " + to_string(at));
+    }
+    return Ok(parsed);
+}
+
+function field(json: Json, key: String) -> Option[Json] {
+    match json {
+        Json.Object(fields) => {
+            for f in fields {
+                if f.key == key {
+                    return Some(f.value);
+                }
+            }
+            return None;
+        }
+        _ => {
+            return None;
+        }
+    }
+}
+
+function whole_number(json: Option[Json]) -> Result[Int, String] {
+    match json {
+        Some(found) => {
+            match found {
+                Json.Number(n) => {
+                    return Ok(n);
+                }
+                _ => {
+                    return Err("not a number");
+                }
+            }
+        }
+        None => {
+            return Err("missing number");
+        }
+    }
+}
+
+function text_of(json: Option[Json]) -> Result[String, String] {
+    match json {
+        Some(found) => {
+            match found {
+                Json.Text(t) => {
+                    return Ok(t);
+                }
+                _ => {
+                    return Err("not text");
+                }
+            }
+        }
+        None => {
+            return Err("missing text");
+        }
+    }
+}
+
+function flag_of(json: Option[Json]) -> Result[String, String] {
+    match json {
+        Some(found) => {
+            match found {
+                Json.Flag(value) => {
+                    if value {
+                        return Ok("true");
+                    }
+                    return Ok("false");
+                }
+                _ => {
+                    return Err("not true or false");
+                }
+            }
+        }
+        None => {
+            return Err("missing true or false");
+        }
+    }
+}
+
+function list_of(json: Option[Json]) -> Result[List[Json], String] {
+    match json {
+        Some(found) => {
+            match found {
+                Json.Array(items) => {
+                    return Ok(items);
+                }
+                _ => {
+                    return Err("not a list");
+                }
+            }
+        }
+        None => {
+            return Err("missing list");
+        }
+    }
+}
+
+function quoted(value: String) -> String {
+    var escaped = "\"";
+    for c in chars(value) {
+        if c == "\"" or c == "\\" {
+            escaped = escaped + "\\" + c;
+        } else if c == "\n" {
+            escaped = escaped + "\\n";
+        } else if c == "\t" {
+            escaped = escaped + "\\t";
+        } else {
+            escaped = escaped + c;
+        }
+    }
+    return escaped + "\"";
+}
+
+function read_source(fs: Fs, path: String) -> Result[String, String] {
+    match read_file(fs, path) {
+        Ok(source) => {
+            return Ok(source);
+        }
+        Err(_) => {
+            return Err("cannot read " + path);
+        }
+    }
+}
+
+function fits(value: Option[Int]) -> Result[Int, String] {
+    match value {
+        Some(n) => {
+            return Ok(n);
+        }
+        None => {
+            return Err("the total does not fit in an Int");
+        }
+    }
+}
+
+function summary(source: String) -> Result[String, String] {
+    let json = parse(source)?;
+    let orders = list_of(field(json, "orders"))?;
+    var names: List[String] = [];
+    var total = 0;
+    for order in orders {
+        push(inout names, quoted(text_of(field(order, "item"))?));
+        let cost = fits(checked_mul(whole_number(field(order, "cents"))?, whole_number(field(order, "quantity"))?))?;
+        total = fits(checked_add(total, cost))?;
+    }
+    let open = flag_of(field(json, "open"))?;
+    let closed = flag_of(field(json, "closed"))?;
+    return Ok("{\"open\": " + open + ", \"closed\": " + closed + ", \"items\": [" + join(names, ", ") + "], \"total_cents\": " + to_string(total) + "}");
+}
+
+function main(fs: Fs, out: Stdout) -> Result[Unit, String] {
+    print(out, "orders.json: " + summary(read_source(fs, "orders.json")?)?);
+    let refusal_cases = ["refused-leading-zero.json", "refused-control.json", "refused-space.json", "refused-fraction.json", "refused-escape.json", "refused-carriage-return.json", "refused-escape-backspace.json", "refused-escape-form-feed.json", "refused-escape-return.json"];
+    for path in refusal_cases {
+        match parse(read_source(fs, path)?) {
+            Ok(_) => {
+                return Err(path + " was parsed, but the reader should refuse it");
+            }
+            Err(why) => {
+                print(out, path + ": refused: " + why);
+            }
+        }
+    }
+    for path in ["overflow-total.json", "overflow-sum.json"] {
+        match summary(read_source(fs, path)?) {
+            Ok(text) => {
+                return Err(path + " was summed, but its total cannot fit in an Int: " + text);
+            }
+            Err(why) => {
+                print(out, path + ": not summed: " + why);
+            }
+        }
+    }
+    return Ok(());
+}

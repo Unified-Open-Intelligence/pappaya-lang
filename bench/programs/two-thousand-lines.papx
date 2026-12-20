@@ -1,0 +1,2000 @@
+function step_1(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 1;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_2(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 2;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_3(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 3;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_4(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 4;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_5(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 5;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_6(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 6;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_7(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 7;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_8(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 8;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_9(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 9;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_10(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 10;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_11(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 11;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_12(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 12;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_13(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 13;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_14(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 14;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_15(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 15;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_16(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 16;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_17(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 17;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_18(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 18;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_19(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 19;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_20(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 20;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_21(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 21;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_22(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 22;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_23(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 23;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_24(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 24;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_25(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 25;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_26(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 26;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_27(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 27;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_28(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 28;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_29(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 29;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_30(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 30;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_31(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 31;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_32(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 32;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_33(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 33;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_34(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 34;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_35(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 35;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_36(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 36;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_37(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 37;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_38(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 38;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_39(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 39;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_40(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 40;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_41(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 41;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_42(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 42;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_43(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 43;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_44(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 44;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_45(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 45;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_46(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 46;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_47(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 47;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_48(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 48;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_49(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 49;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_50(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 50;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_51(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 51;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_52(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 52;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_53(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 53;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_54(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 54;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_55(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 55;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_56(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 56;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_57(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 57;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_58(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 58;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_59(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 59;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_60(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 60;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_61(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 61;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_62(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 62;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_63(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 63;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_64(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 64;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_65(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 65;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_66(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 66;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_67(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 67;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_68(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 68;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_69(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 69;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_70(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 70;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_71(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 71;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_72(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 72;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_73(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 73;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_74(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 74;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_75(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 75;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_76(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 76;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_77(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 77;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_78(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 78;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_79(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 79;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_80(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 80;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_81(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 81;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_82(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 82;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_83(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 83;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_84(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 84;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_85(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 85;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_86(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 86;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_87(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 87;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_88(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 88;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_89(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 89;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_90(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 90;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_91(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 91;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_92(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 92;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_93(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 93;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_94(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 94;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_95(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 95;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_96(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 96;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_97(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 97;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_98(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 98;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_99(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 99;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_100(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 100;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_101(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 101;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_102(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 102;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_103(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 103;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_104(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 104;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_105(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 105;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_106(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 106;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_107(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 107;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_108(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 108;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_109(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 109;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_110(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 110;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_111(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 111;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_112(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 112;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_113(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 113;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_114(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 114;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_115(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 115;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_116(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 116;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_117(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 117;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_118(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 118;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_119(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 119;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_120(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 120;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_121(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 121;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_122(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 122;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_123(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 123;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_124(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 124;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_125(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 125;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_126(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 126;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_127(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 127;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_128(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 128;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_129(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 129;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_130(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 130;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_131(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 131;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_132(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 132;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_133(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 133;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_134(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 134;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_135(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 135;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_136(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 136;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_137(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 137;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_138(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 138;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_139(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 139;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_140(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 140;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_141(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 141;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_142(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 142;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_143(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 143;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_144(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 144;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_145(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 145;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_146(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 146;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_147(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 147;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_148(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 148;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_149(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 149;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_150(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 150;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_151(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 151;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_152(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 152;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_153(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 153;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_154(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 154;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_155(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 155;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_156(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 156;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_157(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 157;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_158(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 158;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_159(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 159;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_160(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 160;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_161(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 161;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_162(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 162;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_163(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 163;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_164(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 164;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_165(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 165;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_166(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 166;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_167(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 167;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_168(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 168;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_169(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 169;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_170(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 170;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_171(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 171;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_172(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 172;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_173(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 173;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_174(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 174;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_175(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 175;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_176(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 176;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_177(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 177;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_178(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 178;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_179(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 179;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_180(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 180;
+        index = index + 1;
+    }
+    return total % 1000;
+}
+
+function step_181(x: Int) -> Int {
+    var total = x;
+    var index = 0;
+    while index < 3 {
+        total = total + index * 181;
+        index = index + 1;
+    }
+    total = total + 1;
+    total = total + 1;
+    total = total + 1;
+    total = total + 1;
+    total = total + 1;
+    return total % 1000;
+}
+
+function main() -> Int {
+    var sum = 0;
+    sum = sum + step_1(1);
+    sum = sum + step_2(1);
+    sum = sum + step_3(1);
+    sum = sum + step_4(1);
+    sum = sum + step_5(1);
+    sum = sum + step_6(1);
+    sum = sum + step_7(1);
+    sum = sum + step_8(1);
+    sum = sum + step_9(1);
+    sum = sum + step_10(1);
+    sum = sum + step_11(1);
+    sum = sum + step_12(1);
+    sum = sum + step_13(1);
+    sum = sum + step_14(1);
+    sum = sum + step_15(1);
+    sum = sum + step_16(1);
+    sum = sum + step_17(1);
+    sum = sum + step_18(1);
+    sum = sum + step_19(1);
+    sum = sum + step_20(1);
+    sum = sum + step_21(1);
+    sum = sum + step_22(1);
+    sum = sum + step_23(1);
+    sum = sum + step_24(1);
+    sum = sum + step_25(1);
+    sum = sum + step_26(1);
+    sum = sum + step_27(1);
+    sum = sum + step_28(1);
+    sum = sum + step_29(1);
+    sum = sum + step_30(1);
+    sum = sum + step_31(1);
+    sum = sum + step_32(1);
+    sum = sum + step_33(1);
+    sum = sum + step_34(1);
+    sum = sum + step_35(1);
+    sum = sum + step_36(1);
+    sum = sum + step_37(1);
+    sum = sum + step_38(1);
+    sum = sum + step_39(1);
+    sum = sum + step_40(1);
+    sum = sum + step_41(1);
+    sum = sum + step_42(1);
+    sum = sum + step_43(1);
+    sum = sum + step_44(1);
+    sum = sum + step_45(1);
+    sum = sum + step_46(1);
+    sum = sum + step_47(1);
+    sum = sum + step_48(1);
+    sum = sum + step_49(1);
+    sum = sum + step_50(1);
+    sum = sum + step_51(1);
+    sum = sum + step_52(1);
+    sum = sum + step_53(1);
+    sum = sum + step_54(1);
+    sum = sum + step_55(1);
+    sum = sum + step_56(1);
+    sum = sum + step_57(1);
+    sum = sum + step_58(1);
+    sum = sum + step_59(1);
+    sum = sum + step_60(1);
+    sum = sum + step_61(1);
+    sum = sum + step_62(1);
+    sum = sum + step_63(1);
+    sum = sum + step_64(1);
+    sum = sum + step_65(1);
+    sum = sum + step_66(1);
+    sum = sum + step_67(1);
+    sum = sum + step_68(1);
+    sum = sum + step_69(1);
+    sum = sum + step_70(1);
+    sum = sum + step_71(1);
+    sum = sum + step_72(1);
+    sum = sum + step_73(1);
+    sum = sum + step_74(1);
+    sum = sum + step_75(1);
+    sum = sum + step_76(1);
+    sum = sum + step_77(1);
+    sum = sum + step_78(1);
+    sum = sum + step_79(1);
+    sum = sum + step_80(1);
+    sum = sum + step_81(1);
+    sum = sum + step_82(1);
+    sum = sum + step_83(1);
+    sum = sum + step_84(1);
+    sum = sum + step_85(1);
+    sum = sum + step_86(1);
+    sum = sum + step_87(1);
+    sum = sum + step_88(1);
+    sum = sum + step_89(1);
+    sum = sum + step_90(1);
+    sum = sum + step_91(1);
+    sum = sum + step_92(1);
+    sum = sum + step_93(1);
+    sum = sum + step_94(1);
+    sum = sum + step_95(1);
+    sum = sum + step_96(1);
+    sum = sum + step_97(1);
+    sum = sum + step_98(1);
+    sum = sum + step_99(1);
+    sum = sum + step_100(1);
+    sum = sum + step_101(1);
+    sum = sum + step_102(1);
+    sum = sum + step_103(1);
+    sum = sum + step_104(1);
+    sum = sum + step_105(1);
+    sum = sum + step_106(1);
+    sum = sum + step_107(1);
+    sum = sum + step_108(1);
+    sum = sum + step_109(1);
+    sum = sum + step_110(1);
+    sum = sum + step_111(1);
+    sum = sum + step_112(1);
+    sum = sum + step_113(1);
+    sum = sum + step_114(1);
+    sum = sum + step_115(1);
+    sum = sum + step_116(1);
+    sum = sum + step_117(1);
+    sum = sum + step_118(1);
+    sum = sum + step_119(1);
+    sum = sum + step_120(1);
+    sum = sum + step_121(1);
+    sum = sum + step_122(1);
+    sum = sum + step_123(1);
+    sum = sum + step_124(1);
+    sum = sum + step_125(1);
+    sum = sum + step_126(1);
+    sum = sum + step_127(1);
+    sum = sum + step_128(1);
+    sum = sum + step_129(1);
+    sum = sum + step_130(1);
+    sum = sum + step_131(1);
+    sum = sum + step_132(1);
+    sum = sum + step_133(1);
+    sum = sum + step_134(1);
+    sum = sum + step_135(1);
+    sum = sum + step_136(1);
+    sum = sum + step_137(1);
+    sum = sum + step_138(1);
+    sum = sum + step_139(1);
+    sum = sum + step_140(1);
+    sum = sum + step_141(1);
+    sum = sum + step_142(1);
+    sum = sum + step_143(1);
+    sum = sum + step_144(1);
+    sum = sum + step_145(1);
+    sum = sum + step_146(1);
+    sum = sum + step_147(1);
+    sum = sum + step_148(1);
+    sum = sum + step_149(1);
+    sum = sum + step_150(1);
+    sum = sum + step_151(1);
+    sum = sum + step_152(1);
+    sum = sum + step_153(1);
+    sum = sum + step_154(1);
+    sum = sum + step_155(1);
+    sum = sum + step_156(1);
+    sum = sum + step_157(1);
+    sum = sum + step_158(1);
+    sum = sum + step_159(1);
+    sum = sum + step_160(1);
+    sum = sum + step_161(1);
+    sum = sum + step_162(1);
+    sum = sum + step_163(1);
+    sum = sum + step_164(1);
+    sum = sum + step_165(1);
+    sum = sum + step_166(1);
+    sum = sum + step_167(1);
+    sum = sum + step_168(1);
+    sum = sum + step_169(1);
+    sum = sum + step_170(1);
+    sum = sum + step_171(1);
+    sum = sum + step_172(1);
+    sum = sum + step_173(1);
+    sum = sum + step_174(1);
+    sum = sum + step_175(1);
+    sum = sum + step_176(1);
+    sum = sum + step_177(1);
+    sum = sum + step_178(1);
+    sum = sum + step_179(1);
+    sum = sum + step_180(1);
+    sum = sum + step_181(1);
+    return sum;
+}

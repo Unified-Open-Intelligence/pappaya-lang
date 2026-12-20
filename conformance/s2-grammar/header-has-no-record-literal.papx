@@ -1,0 +1,6 @@
+let FLAG = false;
+
+function main() -> Int {
+    while FLAG {}
+    return 3;
+}

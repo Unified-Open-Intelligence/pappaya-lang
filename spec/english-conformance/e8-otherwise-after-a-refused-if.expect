@@ -1,0 +1,4 @@
+rule: E8
+expect: refuse
+diagnostic: G0005 (E4) at e8-otherwise-after-a-refused-if.pap, sentence 1 (e8-otherwise-after-a-refused-if.pap:1:1): If the missingthing is 1, say "first".
+message: nothing named `the missingthing` exists here: a name is made in an earlier sentence

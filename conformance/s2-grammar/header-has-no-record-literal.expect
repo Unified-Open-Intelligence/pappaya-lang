@@ -1,0 +1,2 @@
+rule: S2
+expect: value 3

@@ -1,0 +1,51 @@
+{
+  "name": "pappaya",
+  "displayName": "Pappaya",
+  "description": "Colouring for Pappaya: strict Pappaya (.papx) and Pappaya English (.pap)",
+  "version": "0.0.0",
+  "publisher": "unified-open-intelligence",
+  "private": true,
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "pappaya",
+        "aliases": [
+          "Pappaya",
+          "pappaya"
+        ],
+        "extensions": [
+          ".papx"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "pappaya-english",
+        "aliases": [
+          "Pappaya English"
+        ],
+        "extensions": [
+          ".pap"
+        ],
+        "configuration": "./language-configuration-english.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pappaya",
+        "scopeName": "source.pappaya",
+        "path": "./syntaxes/pappaya.tmLanguage.json"
+      },
+      {
+        "language": "pappaya-english",
+        "scopeName": "source.pappaya-english",
+        "path": "./syntaxes/pappaya-english.tmLanguage.json"
+      }
+    ]
+  }
+}

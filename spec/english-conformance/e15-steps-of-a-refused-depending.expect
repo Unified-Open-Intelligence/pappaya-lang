@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-steps-of-a-refused-depending.pap, sentence 2 (e15-steps-of-a-refused-depending.pap:2:1): Depending on the cuont:
+message: nothing named `the cuont` exists here: a name is made in an earlier sentence
+control: Depending on the count:

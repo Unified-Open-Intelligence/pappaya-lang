@@ -1,0 +1,88 @@
+struct Settings {
+    port: Int,
+    workers: Int,
+}
+
+enum ConfigError {
+    Unreadable(IoError),
+    NotAWholeNumber(Int, String, String),
+    Missing(String),
+}
+
+function explain(problem: ConfigError) -> String {
+    match problem {
+        ConfigError.Unreadable(io) => {
+            match io {
+                IoError.NotFound(path) => {
+                    return "no file named " + path;
+                }
+                _ => {
+                    return "the settings file cannot be read";
+                }
+            }
+        }
+        ConfigError.NotAWholeNumber(line, name, value) => {
+            return "line " + to_string(line) + ": " + name + " is not a whole number: " + value;
+        }
+        ConfigError.Missing(name) => {
+            return "no setting named " + name;
+        }
+    }
+}
+
+function number_setting(text: String, wanted: String) -> Result[Int, ConfigError] {
+    var line_number = 0;
+    for line in split(text, "\n") {
+        line_number = line_number + 1;
+        let parts = split(line, "=");
+        if len(parts) >= 2 and trim(parts[0]) == wanted {
+            var rest: List[String] = [];
+            var i = 1;
+            while i < len(parts) {
+                push(inout rest, parts[i]);
+                i = i + 1;
+            }
+            let value = trim(join(rest, "="));
+            match parse_int(value) {
+                Some(n) => {
+                    return Ok(n);
+                }
+                None => {
+                    return Err(ConfigError.NotAWholeNumber(line_number, wanted, value));
+                }
+            }
+        }
+    }
+    return Err(ConfigError.Missing(wanted));
+}
+
+function load(fs: Fs, path: String) -> Result[Settings, ConfigError] {
+    match read_file(fs, path) {
+        Err(io) => {
+            return Err(ConfigError.Unreadable(io));
+        }
+        Ok(text) => {
+            let port = number_setting(text, "port")?;
+            let workers = number_setting(text, "workers")?;
+            return Ok(Settings { port: port, workers: workers });
+        }
+    }
+}
+
+function report(fs: Fs, path: String) -> String {
+    match load(fs, path) {
+        Ok(settings) => {
+            return path + ": port " + to_string(settings.port) + ", " + to_string(settings.workers) + " workers";
+        }
+        Err(problem) => {
+            return path + ": " + explain(problem);
+        }
+    }
+}
+
+function main(fs: Fs, out: Stdout) {
+    print(out, report(fs, "settings.txt"));
+    print(out, report(fs, "settings-bad.txt"));
+    print(out, report(fs, "settings-two-equals.txt"));
+    print(out, report(fs, "no-such-settings.txt"));
+}

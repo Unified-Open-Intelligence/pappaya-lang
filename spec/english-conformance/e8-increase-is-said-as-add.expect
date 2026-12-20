@@ -1,0 +1,11 @@
+rule: E8
+expect: accept
+says: Start the total at 1.
+says: Add 6 divided by 2 (the remainder is dropped) to the total.
+says: Say the total.
+strict: function main(out_0: Stdout) {
+strict:     var total = 1;
+strict:     total = total + 6 / 2;
+strict:     print(out_0, to_string(total));
+strict: }
+output: 4

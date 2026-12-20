@@ -1,0 +1,10 @@
+function main(out: Stdout) {
+    var xs = [1];
+    if true {
+        let add_2 = xs[0];
+        push(inout xs, add_2);
+    }
+    let add_1 = xs[0];
+    push(inout xs, add_1);
+    print(out, to_string(len(xs)));
+}

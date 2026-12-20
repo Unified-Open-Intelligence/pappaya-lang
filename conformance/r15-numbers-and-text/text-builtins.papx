@@ -1,0 +1,7 @@
+function main() -> List[String] {
+    var out = split("a,b,,c", ",");
+    push(inout out, join(split_words("  x \t y "), "-"));
+    push(inout out, to_lower(trim("  HeLLo ")));
+    push(inout out, substring("ABC", 1, 2));
+    return out;
+}

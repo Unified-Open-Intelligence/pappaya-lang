@@ -1,0 +1,10 @@
+function main(args: List[String], out: Stdout) {
+    print(out, "one");
+    write(out, "two");
+    print(out, "");
+    var waiting = len(args) > 0;
+    while waiting {
+        waiting = len(args) > 0;
+    }
+    write(out, "three");
+}

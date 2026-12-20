@@ -1,0 +1,17 @@
+function main(input: Stdin) -> Result[Int, IoError] {
+    match read_line(input)? {
+        Some(line) => {
+            match parse_int(line) {
+                Some(count) => {
+                    return Ok(1000 * count * (count + 1) / 2);
+                }
+                None => {
+                    return Ok(-1);
+                }
+            }
+        }
+        None => {
+            return Ok(0);
+        }
+    }
+}

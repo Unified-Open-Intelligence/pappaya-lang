@@ -1,0 +1,14 @@
+version = 4
+
+[[package]]
+name = "freshness-empty"
+version = "0.1.0"
+dependencies = [
+ "hey",
+]
+
+[[package]]
+name = "hey"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2222222222222222222222222222222222222222222222222222222222222222"

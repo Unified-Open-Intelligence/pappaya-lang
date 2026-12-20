@@ -1,0 +1,23 @@
+version = 4
+
+[[package]]
+version = "0.1.0-alpha.1"
+name = "version-first"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[[package]]
+name="no-spaces"
+version="0.2.0-beta.2"
+
+[[package]]
+  name   =   "indented"
+  version   =   "0.3.0-rc.3"
+
+[[package]]
+source = "registry+https://github.com/rust-lang/crates.io-index"
+name = 'literal'
+version = '0.4.0-pre.4'
+
+[[package]]
+name = "stable"
+version = "1.0.0+build-5"

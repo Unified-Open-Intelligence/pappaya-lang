@@ -1,0 +1,2 @@
+rule: S1
+expect: value "https://uoi.ai /* not a comment */"

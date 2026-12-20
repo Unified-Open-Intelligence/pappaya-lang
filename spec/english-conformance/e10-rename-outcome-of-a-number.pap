@@ -1,0 +1,3 @@
+Depending on the outcome of renaming the file 5 to "b.txt":
+1. If it is success with anything, say "renamed".
+2. If it is failure with anything, say "not renamed".

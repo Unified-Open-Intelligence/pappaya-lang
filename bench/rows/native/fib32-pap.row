@@ -1,0 +1,4 @@
+program: bench/programs/fib32.pap
+input: none
+command: {binary}
+unit: ms

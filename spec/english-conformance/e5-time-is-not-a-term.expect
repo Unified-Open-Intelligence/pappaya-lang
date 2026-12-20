@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-time-is-not-a-term.pap, sentence 1 (e5-time-is-not-a-term.pap:1:1): Let the opening be 5 pm.
+message: in `5 pm` a number has words after it: a time, a date or a unit is not a kind of exact English yet
+control: Let the opening be "5 pm".

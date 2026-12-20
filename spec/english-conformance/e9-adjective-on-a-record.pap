@@ -1,0 +1,4 @@
+Each patient has: name (text) and age (number).
+Each patient is young when the age of it is less than 6.
+Let the p be a new patient with name "Ann" and age 4.
+If the p is young, say "needs a parent".

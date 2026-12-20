@@ -1,0 +1,8 @@
+rule: E9
+expect: refuse
+diagnostic: G0001 (E11) at e9-choice-with-extra-words.pap, sentence 1 (e9-choice-with-extra-words.pap:1:1): Each color is one of these except red: red or blue.
+message: these options cannot be read: each option is a plain name, with what it holds in brackets
+shape: Each K is one of: O1, O2 or O3.
+shape: Each K has: F1 (K1), F2 (K2) and F3 (K3).
+shape: Each K is W when C.
+control: Each color is one of: red or blue.

@@ -1,0 +1,20 @@
+rule: E10
+expect: accept
+says: Depending on the contents of the file "nope.txt":
+says: 1. If it is success with text, say text.
+says: 2. If it is failure with problem:
+says: 2.1. Depending on problem:
+says: 2.1.1. If it is missing with path, say "missing: " followed by path.
+says: 2.1.2. Otherwise, say "other".
+strict: function main(out_0: Stdout, fs_0: Fs) {
+strict:     match read_file(fs_0, "nope.txt") {
+strict:         Ok(text) => { print(out_0, text); }
+strict:         Err(problem) => {
+strict:             match problem {
+strict:                 IoError.NotFound(path) => { print(out_0, "missing: " + path); }
+strict:                 _ => { print(out_0, "other"); }
+strict:             }
+strict:         }
+strict:     }
+strict: }
+output: missing: nope.txt

@@ -1,0 +1,12 @@
+rule: E11
+expect: accept
+says: To print out using line (text):
+says: 1. Say the line.
+says: Print out using "a".
+strict: function print_out(out_0: Stdout, line: String) {
+strict:     print(out_0, line);
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     print_out(out_0, "a");
+strict: }
+output: a

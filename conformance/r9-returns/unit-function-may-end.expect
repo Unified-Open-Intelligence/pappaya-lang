@@ -1,0 +1,2 @@
+rule: R9
+expect: value ()

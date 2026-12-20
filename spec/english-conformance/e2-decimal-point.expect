@@ -1,0 +1,9 @@
+rule: E2
+expect: accept
+says: Let the rate be 1.5.
+says: Say "ok".
+strict: function main(out_0: Stdout) {
+strict:     let rate = 1.5;
+strict:     print(out_0, "ok");
+strict: }
+output: ok

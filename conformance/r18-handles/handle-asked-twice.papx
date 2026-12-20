@@ -1,0 +1,2 @@
+function main(out: Stdout, again: Stdout) {
+}

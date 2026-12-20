@@ -1,0 +1,4 @@
+program: bench/programs/hello.pap
+input: none
+command: pappaya check {program}
+unit: ms

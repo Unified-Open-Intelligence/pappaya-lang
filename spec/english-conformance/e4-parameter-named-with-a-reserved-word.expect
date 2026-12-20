@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-parameter-named-with-a-reserved-word.pap, sentence 1 (e4-parameter-named-with-a-reserved-word.pap:1:1): To draw using is (number):
+message: `is` cannot name a parameter: a name is plain words of letters and digits, each beginning with a letter, or one lower name in quotes
+control: To draw using width (number):

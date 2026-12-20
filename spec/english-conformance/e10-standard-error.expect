@@ -1,0 +1,10 @@
+rule: E10
+expect: accept
+says: Say "oops" on standard error.
+says: Say "ok".
+strict: function main(out_0: Stdout, err_0: Stderr) {
+strict:     print(err_0, "oops");
+strict:     print(out_0, "ok");
+strict: }
+output: ok
+error: oops

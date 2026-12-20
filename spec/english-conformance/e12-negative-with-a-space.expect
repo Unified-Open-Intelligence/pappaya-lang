@@ -1,0 +1,4 @@
+rule: E12
+expect: accept
+says: Say the negative of 3.
+output: -3

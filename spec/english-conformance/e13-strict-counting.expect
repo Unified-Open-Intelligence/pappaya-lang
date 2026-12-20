@@ -1,0 +1,5 @@
+rule: E13
+expect: accept
+says: For each n from 1 to 2 (both ends included and worked out once), say n.
+output: 1
+output: 2

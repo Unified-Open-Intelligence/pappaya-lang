@@ -1,0 +1,1 @@
+[Roots.Two(2.0, 1.0), Roots.One(-1.0), Roots.NoRealRoots(-1.0, 2.0), Roots.NotQuadratic, Roots.Two(3.0, 0.5), Roots.Two(-1e16, -1e-16), Roots.Two(-50000001.0, -50000000.0), Roots.Two(-9.332636185032189e-302, 9.332636185032189e-302)]

@@ -1,0 +1,104 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at main.pap, sentence 2 (main.pap:2:1): 1. Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at helpers.pap, sentence 1 (helpers.pap:1:1): Each number is b1 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+control: The missing is 1.
+diagnostic: G0005 (E4) at helpers.pap, sentence 2 (helpers.pap:2:1): Each number is b2 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 3 (helpers.pap:3:1): Each number is b3 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 4 (helpers.pap:4:1): Each number is b4 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 5 (helpers.pap:5:1): Each number is b5 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 6 (helpers.pap:6:1): Each number is b6 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 7 (helpers.pap:7:1): Each number is b7 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 8 (helpers.pap:8:1): Each number is b8 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 9 (helpers.pap:9:1): Each number is b9 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 10 (helpers.pap:10:1): Each number is b10 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 11 (helpers.pap:11:1): Each number is b11 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 12 (helpers.pap:12:1): Each number is b12 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 13 (helpers.pap:13:1): Each number is b13 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 14 (helpers.pap:14:1): Each number is b14 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 15 (helpers.pap:15:1): Each number is b15 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 16 (helpers.pap:16:1): Each number is b16 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 17 (helpers.pap:17:1): Each number is b17 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 18 (helpers.pap:18:1): Each number is b18 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 19 (helpers.pap:19:1): Each number is b19 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 20 (helpers.pap:20:1): Each number is b20 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 21 (helpers.pap:21:1): Each number is b21 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 22 (helpers.pap:22:1): Each number is b22 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 23 (helpers.pap:23:1): Each number is b23 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 24 (helpers.pap:24:1): Each number is b24 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 25 (helpers.pap:25:1): Each number is b25 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 26 (helpers.pap:26:1): Each number is b26 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 27 (helpers.pap:27:1): Each number is b27 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 28 (helpers.pap:28:1): Each number is b28 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 29 (helpers.pap:29:1): Each number is b29 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 30 (helpers.pap:30:1): Each number is b30 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 31 (helpers.pap:31:1): Each number is b31 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 32 (helpers.pap:32:1): Each number is b32 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 33 (helpers.pap:33:1): Each number is b33 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 34 (helpers.pap:34:1): Each number is b34 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 35 (helpers.pap:35:1): Each number is b35 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 36 (helpers.pap:36:1): Each number is b36 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 37 (helpers.pap:37:1): Each number is b37 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 38 (helpers.pap:38:1): Each number is b38 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 39 (helpers.pap:39:1): Each number is b39 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 40 (helpers.pap:40:1): Each number is b40 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 41 (helpers.pap:41:1): Each number is b41 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 42 (helpers.pap:42:1): Each number is b42 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 43 (helpers.pap:43:1): Each number is b43 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 44 (helpers.pap:44:1): Each number is b44 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 45 (helpers.pap:45:1): Each number is b45 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 46 (helpers.pap:46:1): Each number is b46 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 47 (helpers.pap:47:1): Each number is b47 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 48 (helpers.pap:48:1): Each number is b48 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+diagnostic: G0005 (E4) at helpers.pap, sentence 49 (helpers.pap:49:1): Each number is b49 when it is more than the missing.
+message: an adjective sees only its own value and the program's constants, and `the missing` is neither
+stop: reading stopped after 50 refusals

@@ -1,0 +1,7 @@
+To fallback, giving number:
+1. Say "fallback ran".
+2. Give back 7.
+Let the first be the number written in "42", or the result of fallback if there is none.
+Let the second be the number written in "x", or the result of fallback if there is none.
+Say the first.
+Say the second.

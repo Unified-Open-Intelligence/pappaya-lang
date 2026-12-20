@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-adjective-note-contradicts.pap, sentence 1 (e11-adjective-note-contradicts.pap:1:1): Each number is big when it is more than 50 (50 is included).
+message: this sentence has more than one meaning
+reading: Each number is big when it is more than 50 (50 is not included).
+reading: Each number is big when it is at least 50 (50 is included).
+control: Each number is big when it is more than 50 (50 is not included).

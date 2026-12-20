@@ -1,0 +1,10 @@
+function mark(out: Stdout) -> Int {
+    print(out, "mark");
+    return 0;
+}
+
+function main(out: Stdout) -> List[List[Int]] {
+    var xs = [[0]];
+    xs[0][mark(out)] = 2;
+    return xs;
+}

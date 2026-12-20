@@ -1,0 +1,2 @@
+rule: R6
+expect: error E0201

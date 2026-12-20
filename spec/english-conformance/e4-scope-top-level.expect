@@ -1,0 +1,13 @@
+rule: E4
+expect: accept
+says: # One
+says: Let the x be 1.
+says: # Two
+says: Say the x.
+unmapped: Let the x be 1.
+unmapped: Say the x.
+strict: function main(out_0: Stdout) {
+strict:     let x = 1;
+strict:     print(out_0, to_string(x));
+strict: }
+output: 1

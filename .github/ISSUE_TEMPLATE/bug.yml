@@ -1,0 +1,44 @@
+name: Bug report
+description: Pappaya does something its specification or documentation says it should not.
+title: "bug: "
+body:
+  - type: markdown
+    attributes:
+      value: For a possible security problem, stop and [report it privately](https://pappaya.org/about#report). Remove credentials, personal data and private paths.
+  - type: textarea
+    id: program
+    attributes:
+      label: Smallest example or steps
+      description: Provide a minimal program with invented input, or the steps that trigger a browser, documentation or installation problem.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: What happened
+      description: Paste a redacted command, output and exit status when available. For a browser problem, include the page and what you saw.
+      render: console
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+      description: Give the expected result. Include a relevant rule or guide page if known.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Version or page
+      description: Give the CLI version, a source revision if known, or the public page address. Remove private query parameters.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Give the operating system and browser version or processor. Include the Rust version only for a build problem.
+    validations:
+      required: true

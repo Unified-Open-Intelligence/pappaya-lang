@@ -1,0 +1,9 @@
+function skip_one(input: Stdin) -> Result[Unit, IoError] {
+    read_line(input)?;
+    return Ok(());
+}
+
+function main(input: Stdin) -> Result[Option[String], IoError] {
+    skip_one(input)?;
+    return read_line(input);
+}

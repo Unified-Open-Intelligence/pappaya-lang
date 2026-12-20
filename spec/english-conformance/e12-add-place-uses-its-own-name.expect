@@ -1,0 +1,7 @@
+rule: E12
+expect: accept
+says: Start the xs at a list of (a list of 0).
+says: Let the 'add_1' be the item at position 0 in (the item at position 0 in the xs (counting from 0)) (counting from 0).
+says: Add the 'add_1' to the item at position the 'add_1' in the xs (counting from 0).
+says: Say the number of items in (the item at position 0 in the xs (counting from 0)).
+output: 2

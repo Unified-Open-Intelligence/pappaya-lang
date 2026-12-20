@@ -1,0 +1,2 @@
+rule: R17
+expect: value ["plain", "a\nb", "say \"hi\"", "back\\slash", "tab\t"]

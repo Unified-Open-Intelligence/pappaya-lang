@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-case-with-a-range.pap, sentence 3 (e11-case-with-a-range.pap:3:1): 1. If it is more than 2, say "big".
+message: `more than 2` is not a case exact English reads: a case is one number, text, true or false or option, no value, some N, success with N, failure with N or anything, and a range or any other condition is tested with if, not with a depending on
+control: If it is 3, say "big".

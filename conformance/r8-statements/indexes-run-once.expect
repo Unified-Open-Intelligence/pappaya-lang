@@ -1,0 +1,2 @@
+rule: R8
+expect: value 65

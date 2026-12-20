@@ -1,0 +1,66 @@
+function slice(xs: List[Int], start: Int, stop: Int) -> List[Int] {
+    var part: List[Int] = [];
+    var i = start;
+    while i < stop {
+        push(inout part, xs[i]);
+        i = i + 1;
+    }
+    return part;
+}
+
+function merge(left: List[Int], right: List[Int]) -> List[Int] {
+    var merged: List[Int] = [];
+    var i = 0;
+    var j = 0;
+    while i < len(left) and j < len(right) {
+        if left[i] <= right[j] {
+            push(inout merged, left[i]);
+            i = i + 1;
+        } else {
+            push(inout merged, right[j]);
+            j = j + 1;
+        }
+    }
+    while i < len(left) {
+        push(inout merged, left[i]);
+        i = i + 1;
+    }
+    while j < len(right) {
+        push(inout merged, right[j]);
+        j = j + 1;
+    }
+    return merged;
+}
+
+function merge_sort(xs: List[Int]) -> List[Int] {
+    if len(xs) <= 1 {
+        return xs;
+    }
+    let middle = len(xs) / 2;
+    return merge(merge_sort(slice(xs, 0, middle)), merge_sort(slice(xs, middle, len(xs))));
+}
+
+function insertion_sort_words(words: List[String]) -> List[String] {
+    var sorted = words;
+    var i = 1;
+    while i < len(sorted) {
+        let item = sorted[i];
+        var j = i - 1;
+        while j >= 0 and sorted[j] > item {
+            sorted[j + 1] = sorted[j];
+            j = j - 1;
+        }
+        sorted[j + 1] = item;
+        i = i + 1;
+    }
+    return sorted;
+}
+
+function main() -> List[String] {
+    let numbers = merge_sort([38, 27, 43, 3, 9, 82, 10, 3]);
+    var shown: List[String] = [];
+    for n in numbers {
+        push(inout shown, to_string(n));
+    }
+    return [join(shown, " "), join(insertion_sort_words(["pear", "apple", "fig", "Banana"]), " ")];
+}

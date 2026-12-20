@@ -1,0 +1,5 @@
+enum Switch { True, Off }
+function main(out: Stdout) {
+    let s = Switch.True;
+    if s == Switch.True { print(out, "on"); }
+}

@@ -1,0 +1,4 @@
+rule: R18
+expect: exit 0
+stdout: out one out two\n
+stderr: err one\nerr two

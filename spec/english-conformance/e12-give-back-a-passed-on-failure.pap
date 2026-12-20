@@ -1,0 +1,3 @@
+The program gives back nothing or failure of text.
+Say "checking".
+Give back the success of (failure with "row 3 has no number").

@@ -1,0 +1,6 @@
+function first(o: Option[Int]) -> Result[Int, String] {
+    let n = o?;
+    return Ok(n);
+}
+
+function main() {}

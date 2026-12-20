@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the big be whether 5 is more than 3 (3 is not included).
+says: If the big is true, say "yes".
+strict: function main(out_0: Stdout) {
+strict:     let big = 5 > 3;
+strict:     if big { print(out_0, "yes"); }
+strict: }
+output: yes

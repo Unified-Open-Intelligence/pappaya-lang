@@ -1,0 +1,9 @@
+rule: E5
+expect: accept
+says: Let the x be 0.00001.
+says: Say "ok".
+strict: function main(out_0: Stdout) {
+strict:     let x = 0.00001;
+strict:     print(out_0, "ok");
+strict: }
+output: ok

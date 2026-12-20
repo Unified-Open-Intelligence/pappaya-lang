@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-reserved-phrase-head.pap, sentence 1 (e4-reserved-phrase-head.pap:1:1): Let the rest be 1.
+message: `the rest` uses `rest`, a reserved word: exact English keeps it for its own forms, so a name in words cannot hold it
+control: Let the tail be 1.

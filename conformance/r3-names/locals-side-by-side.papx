@@ -1,0 +1,35 @@
+function keep(sink xs: List[Int]) -> Int {
+    return len(xs);
+}
+
+function main() -> Int {
+    var total = 0;
+    if total == 0 {
+        var a = 5;
+        a = a + 1;
+        total = total + a;
+    } else {
+        let b = "seven";
+        total = total + len(b);
+    }
+    for x in [1, 2] {
+        total = total + x;
+    }
+    let s = "abc";
+    match Some([1, 2, 3]) {
+        Some(v) => {
+            total = total + keep(sink v);
+        }
+        None => {}
+    }
+    let w = [4];
+    if total > 0 {
+        let moved = w;
+        total = total + keep(sink moved);
+    } else {
+        var kept = 0;
+        kept = kept + 1;
+        total = total + kept;
+    }
+    return total + len(s);
+}

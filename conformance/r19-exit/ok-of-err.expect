@@ -1,0 +1,3 @@
+rule: R19
+expect: exit 0
+stdout: Err("inner")\n

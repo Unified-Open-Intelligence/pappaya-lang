@@ -1,0 +1,4 @@
+rule: R18
+args: a.csv -v 3
+expect: exit 0
+stdout: a.csv,-v,3\n

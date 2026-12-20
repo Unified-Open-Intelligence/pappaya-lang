@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0005 (E4) at e4-quoted-local-said-without-quotes.pap, sentence 2 (e4-quoted-local-said-without-quotes.pap:2:1): Say the fee.
+message: nothing named `the fee` exists here: a name is made in an earlier sentence
+control: Say 'fee'.

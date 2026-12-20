@@ -1,0 +1,6 @@
+rule: E12
+expect: accept
+says: Each box has: 'rest' (number).
+says: Let the input be a new box with 'rest' 3.
+says: Say the 'rest' of the input.
+output: 3

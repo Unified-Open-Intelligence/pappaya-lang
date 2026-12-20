@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind-in-call.pap, sentence 3 (e5-empty-list-of-another-kind-in-call.pap:3:1): Consume using (an empty list of texts).
+message: an empty list of texts is given where a list of numbers is wanted
+control: Consume using (an empty list of numbers).

@@ -1,0 +1,14 @@
+function main() -> List[String] {
+    var out: List[String] = [];
+    for x in [0.0, -0.0, 0.0 / 0.0] {
+        match x {
+            0.0 => {
+                push(inout out, "zero");
+            }
+            _ => {
+                push(inout out, "other");
+            }
+        }
+    }
+    return out;
+}

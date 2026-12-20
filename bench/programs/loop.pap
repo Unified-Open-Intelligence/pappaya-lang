@@ -1,0 +1,7 @@
+The program gives back number.
+Start the total at 0.
+Start the step at 0.
+While the step is less than 20000000 (20000000 is not included):
+1. Add the remainder of the step divided by 7 to the total.
+2. Add 1 to the step.
+Give back the total.

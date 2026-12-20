@@ -1,0 +1,6 @@
+program: bench/programs/add.pap
+input: 200000 lines, each its line number
+command: {binary}
+unit: ns per operation
+operations per line: 1000
+check: the sum of the line numbers, 1000 times

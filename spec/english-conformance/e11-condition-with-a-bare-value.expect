@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-condition-with-a-bare-value.pap, sentence 2 (e11-condition-with-a-bare-value.pap:2:1): If the x is 5 or 6, say "eq".
+message: `6` is not a condition: a condition compares with is, are, contains, starts with or more than, or tests an adjective, and each side of and and or is a whole condition
+control: If the x is 5 or the x is 6, say "eq".

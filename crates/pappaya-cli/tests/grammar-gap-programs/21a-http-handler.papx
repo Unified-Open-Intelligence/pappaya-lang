@@ -1,0 +1,57 @@
+enum Method {
+    Get,
+    Post,
+    Other(String),
+}
+
+struct Request {
+    method: Method,
+    path: String,
+    body: String,
+}
+
+struct Response {
+    status: Int,
+    body: String,
+}
+
+function handle(request: Request, inout visits: Int) -> Response {
+    match request.method {
+        Method.Get => {
+            let parts = split(request.path, "/");
+            if request.path == "/" {
+                visits = visits + 1;
+                return Response { status: 200, body: "hello, visitor " + to_string(visits) };
+            }
+            if len(parts) == 3 and parts[1] == "greet" {
+                return Response { status: 200, body: "hello, " + parts[2] };
+            }
+            return Response { status: 404, body: "no page at " + request.path };
+        }
+        Method.Post => {
+            if request.path == "/echo" {
+                return Response { status: 200, body: request.body };
+            }
+            return Response { status: 404, body: "no page at " + request.path };
+        }
+        Method.Other(name) => {
+            return Response { status: 405, body: name + " is not allowed" };
+        }
+    }
+}
+
+function main(out: Stdout) {
+    let requests = [
+        Request { method: Method.Get, path: "/", body: "" },
+        Request { method: Method.Get, path: "/", body: "" },
+        Request { method: Method.Get, path: "/greet/ada", body: "" },
+        Request { method: Method.Post, path: "/echo", body: "ping" },
+        Request { method: Method.Get, path: "/missing", body: "" },
+        Request { method: Method.Other("DELETE"), path: "/", body: "" },
+    ];
+    var visits = 0;
+    for request in requests {
+        let response = handle(request, inout visits);
+        print(out, to_string(response.status) + " " + response.body);
+    }
+}

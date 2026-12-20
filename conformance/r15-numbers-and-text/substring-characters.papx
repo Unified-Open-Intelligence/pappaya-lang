@@ -1,0 +1,3 @@
+function main() -> String {
+    return substring("héllo", 1, 3);
+}

@@ -1,0 +1,10 @@
+function check(n: Int) -> Result[Int, String] {
+    if n > 3 { return Err("big"); }
+    return Ok(n);
+}
+function main(out: Stdout) -> Result[Unit, String] {
+    check(5);
+    check(1)?;
+    print(out, "done");
+    return Ok(());
+}

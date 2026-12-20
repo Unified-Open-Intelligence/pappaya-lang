@@ -1,0 +1,4 @@
+Start the firsts at an empty list of texts.
+For each word in the arguments:
+1. If word is not "", add the part of word from 0 to 1 (1 is not included) to the firsts.
+Say the result of join using the firsts and "".

@@ -1,0 +1,9 @@
+struct Box {}
+struct Boxe {}
+struct Number { n: Int }
+function main(out: Stdout) {
+    let ns: List[Number] = [];
+    let bs: List[Box] = [];
+    let cs: List[Boxe] = [];
+    print(out, "ok");
+}

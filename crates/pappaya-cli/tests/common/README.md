@@ -1,0 +1,7 @@
+# pappaya-cli/tests/common
+
+Shared by the test files in `tests` through `mod common;`: `build.rs`, `call_depth.rs`, `chapter_one.rs`, `cli.rs`, `closed_stdout.rs`, `conformance.rs`, `diagnostics_json.rs`, `edition_policy.rs`, `english.rs`, `float_table.rs`, `fmt.rs`, `freshness.rs`, `front_door.rs`, `grammar_gaps.rs`, `inlined_aborts.rs`, `native.rs`, `new_names.rs`, `old_forms.rs`, `rename.rs`, `report.rs`, `report_writes.rs`, `rewrite.rs`, `rule_registry.rs`, `safety.rs` and `visibility.rs`. Cargo does not build a subfolder as a test of its own. Every other helper has a folder of its own beside this one, so a test file takes only the helpers it calls and carries no unused code.
+
+| File | What it holds |
+|---|---|
+| `mod.rs` | `Scratch`: a fresh directory under the system temp folder, claimed by `Workspace::create_in` from `src/conformance.rs`, so it is named after the process and an attempt number, is always an absolute path (tests behave the same when `TMPDIR` is relative, such as `.`), and never takes over a folder that is already there. `dir()` gives its path; `file(name, text)` writes a file into it, making any subfolder; and `inside(name)` gives the path `file` writes to, which is none unless the name is a plain relative path (no root, no `..`, not empty), so a case's `file:` name can never write outside the folder. The directory is removed when `Scratch` is dropped. `text(bytes)` reads command output as text, bad bytes replaced. |

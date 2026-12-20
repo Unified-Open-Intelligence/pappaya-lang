@@ -1,0 +1,4 @@
+Each patient has: name (text) and age (number).
+Start the p at a new patient with name "Ann" and age 4.
+Add 1 to the age of the p.
+Say the name of the p followed by " is " followed by the age of the p as text.

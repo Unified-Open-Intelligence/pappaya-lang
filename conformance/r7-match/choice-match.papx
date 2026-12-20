@@ -1,0 +1,16 @@
+enum Reply { Spoken(String), Silent }
+
+function describe(reply: Reply) -> String {
+    match reply {
+        Reply.Spoken(text) => {
+            return "said: " + text;
+        }
+        Reply.Silent => {
+            return "nothing";
+        }
+    }
+}
+
+function main() -> List[String] {
+    return [describe(Reply.Spoken("hi")), describe(Reply.Silent)];
+}

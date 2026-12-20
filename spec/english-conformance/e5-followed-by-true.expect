@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-followed-by-true.pap, sentence 1 (e5-followed-by-true.pap:1:1): Say "a" followed by true.
+message: followed by joins two texts, but here one side is true or false
+control: Say "a" followed by "true".

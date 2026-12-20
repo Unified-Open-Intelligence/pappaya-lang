@@ -1,0 +1,2 @@
+struct InvoiceNumber {}
+function main(out: Stdout) { print(out, "a"); }

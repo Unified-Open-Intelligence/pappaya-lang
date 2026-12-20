@@ -1,0 +1,4 @@
+program: examples/csv-total.papx
+input: none
+command: pappaya build {program} -o {binary}
+unit: bytes

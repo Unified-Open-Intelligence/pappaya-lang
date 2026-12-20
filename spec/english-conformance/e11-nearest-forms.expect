@@ -1,0 +1,6 @@
+rule: E11
+expect: refuse
+diagnostic: G0001 (E11) at e11-nearest-forms.pap, sentence 1 (e11-nearest-forms.pap:1:1): Set the x.
+message: no form of exact English fits this sentence
+shape: Set PL to V.
+control: Start the x at 1.

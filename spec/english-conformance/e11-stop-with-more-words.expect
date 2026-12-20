@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-stop-with-more-words.pap, sentence 2 (e11-stop-with-more-words.pap:2:5): 1. Stop now.
+message: `now` comes after the end of the form Stop, which takes nothing more
+control: Stop.

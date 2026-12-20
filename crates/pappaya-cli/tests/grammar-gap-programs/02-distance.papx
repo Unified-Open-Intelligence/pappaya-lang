@@ -1,0 +1,154 @@
+struct Point {
+    x: Float,
+    y: Float,
+    z: Float,
+}
+
+let Pi = 3.141592653589793;
+
+function absolute(x: Float) -> Float {
+    if x < 0.0 {
+        return -x;
+    }
+    return x;
+}
+
+function square_root(x: Float) -> Float {
+    if x != x or x < 0.0 {
+        return 0.0 / 0.0;
+    }
+    if x == 0.0 or x == 1.0 / 0.0 {
+        return x;
+    }
+    var guess = x;
+    var next = (guess + x / guess) / 2.0;
+    while absolute(next - guess) > 0.000000000001 * next {
+        guess = next;
+        next = (guess + x / guess) / 2.0;
+    }
+    return next;
+}
+
+let TwoTo64 = 18446744073709551616.0;
+
+function exponent_of(x: Float) -> Int {
+    var v = absolute(x);
+    if v != v or v == 0.0 or v == 1.0 / 0.0 {
+        return 0;
+    }
+    var e = 0;
+    while v >= TwoTo64 {
+        v = v / TwoTo64;
+        e = e + 64;
+    }
+    while v >= 2.0 {
+        v = v / 2.0;
+        e = e + 1;
+    }
+    while v < 1.0 / TwoTo64 {
+        v = v * TwoTo64;
+        e = e - 64;
+    }
+    while v < 1.0 {
+        v = v * 2.0;
+        e = e - 1;
+    }
+    return e;
+}
+
+function power_of_two(n: Int) -> Float {
+    var value = 1.0;
+    var left = n;
+    while left >= 64 {
+        value = value * TwoTo64;
+        left = left - 64;
+    }
+    while left > 0 {
+        value = value * 2.0;
+        left = left - 1;
+    }
+    while left <= -64 {
+        value = value / TwoTo64;
+        left = left + 64;
+    }
+    while left < 0 {
+        value = value / 2.0;
+        left = left + 1;
+    }
+    return value;
+}
+
+function split_halves(x: Float) -> List[Float] {
+    let scaled = 134217729.0 * x;
+    let high = scaled - (scaled - x);
+    return [high, x - high];
+}
+
+function square_error(x: Float) -> Float {
+    let halves = split_halves(x);
+    return ((halves[0] * halves[0] - x * x) + 2.0 * halves[0] * halves[1]) + halves[1] * halves[1];
+}
+
+function sum_error(a: Float, b: Float) -> Float {
+    let sum = a + b;
+    let b_part = sum - a;
+    return (a - (sum - b_part)) + (b - b_part);
+}
+
+function residual(root: Float, high: Float, low: Float) -> Float {
+    return (root * root - high) + (square_error(root) - low);
+}
+
+function distance_root(x: Float, y: Float, z: Float) -> Float {
+    let partial = x * x + y * y;
+    let high = partial + z * z;
+    let low = square_error(x) + square_error(y) + square_error(z) + sum_error(x * x, y * y) + sum_error(partial, z * z);
+    let root = square_root(high);
+    return root - residual(root, high, low) / (2.0 * root);
+}
+
+function distance(a: Point, b: Point) -> Float {
+    let dx = b.x - a.x;
+    let dy = b.y - a.y;
+    let dz = b.z - a.z;
+    if dx != dx or dy != dy or dz != dz {
+        return dx + dy + dz;
+    }
+    var largest = absolute(dx);
+    if absolute(dy) > largest {
+        largest = absolute(dy);
+    }
+    if absolute(dz) > largest {
+        largest = absolute(dz);
+    }
+    if largest == 0.0 or largest == 1.0 / 0.0 {
+        return largest;
+    }
+    if (dx == 0.0 and dy == 0.0) or (dx == 0.0 and dz == 0.0) or (dy == 0.0 and dz == 0.0) {
+        return largest;
+    }
+    let scale = power_of_two(exponent_of(largest));
+    let x = dx / scale;
+    let y = dy / scale;
+    let z = dz / scale;
+    return scale * distance_root(x, y, z);
+}
+
+function circle_area(radius: Float) -> Float {
+    return Pi * radius * radius;
+}
+
+function main() -> List[Float] {
+    let origin = Point { x: 0.0, y: 0.0, z: 0.0 };
+    return [
+        square_root(2.0),
+        distance(origin, Point { x: 3.0, y: 4.0, z: 0.0 }),
+        distance(Point { x: 1.0, y: 2.0, z: 3.0 }, Point { x: 4.0, y: 6.0, z: 15.0 }),
+        circle_area(2.0),
+        square_root(-1.0),
+        square_root(1.0 / 0.0),
+        distance(origin, Point { x: 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, y: 0.0, z: 0.0 }),
+        distance(origin, Point { x: 1.0 / 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0, y: 0.0, z: 0.0 }),
+        distance(origin, Point { x: power_of_two(-1074), y: 0.0, z: 0.0 }),
+    ];
+}

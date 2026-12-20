@@ -1,0 +1,6 @@
+program: bench/programs/two-thousand-lines.papx
+input: none
+command: pappaya build {program} --emit-rust {work}/rust -o {work}/program --allow-other-rustc
+unit: ms
+environment: RUSTC=/usr/bin/false
+status: 69

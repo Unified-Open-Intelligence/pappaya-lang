@@ -1,0 +1,12 @@
+function take(sink xs: List[Int]) -> Int {
+    return len(xs);
+}
+
+function main() {
+    var x = [1];
+    var i = 0;
+    while i < 2 {
+        let n = take(sink x);
+        i = i + 1;
+    }
+}

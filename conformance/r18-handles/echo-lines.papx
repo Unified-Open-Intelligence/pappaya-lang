@@ -1,0 +1,16 @@
+function main(input: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    var line = read_line(input)?;
+    var done = false;
+    while not done {
+        match line {
+            Some(text) => {
+                print(out, "> " + text);
+                line = read_line(input)?;
+            }
+            None => {
+                done = true;
+            }
+        }
+    }
+    return Ok(());
+}

@@ -1,0 +1,2 @@
+rule: R10
+expect: value [Ok(2), Err(FetchProblem.Offline)]

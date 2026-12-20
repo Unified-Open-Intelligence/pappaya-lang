@@ -1,0 +1,7 @@
+rule: E13
+expect: accept
+says: The program gives back nothing or failure of text.
+says: Let the r (number or failure of text) be success with 4.
+says: Let the n be the success of the r plus the success of the r.
+says: Say the n.
+output: 8

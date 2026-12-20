@@ -1,0 +1,6 @@
+rule: E4
+expect: accept
+says: Each choice is one of: 'Choice.None' or red.
+strict: enum Choice { None, Red }
+strict: function main() {
+strict: }

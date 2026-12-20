@@ -1,0 +1,9 @@
+rule: E5
+expect: accept
+strict: function main(out_0: Stdout) {
+strict:     let m: List[List[String]] = [[]];
+strict:     print(out_0, to_string(len(m)));
+strict: }
+says: Let the m (list of lists of texts) be a list of (an empty list).
+says: Say the number of items in the m.
+output: 1

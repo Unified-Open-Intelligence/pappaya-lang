@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-readings-past-the-limit-in-a-case.pap, sentence 4 (e11-readings-past-the-limit-in-a-case.pap:5:1): 1. If it is small, let the v be whether (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false).
+message: this case has more than one meaning
+control: If it is small, let the v be whether ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false).

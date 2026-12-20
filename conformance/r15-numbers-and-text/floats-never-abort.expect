@@ -1,0 +1,2 @@
+rule: R15
+expect: value [inf, -inf, NaN]

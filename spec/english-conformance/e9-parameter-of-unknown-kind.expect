@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0003 (E5) at e9-parameter-of-unknown-kind.pap, sentence 1 (e9-parameter-of-unknown-kind.pap:1:1): To greet using n (typo):
+message: `typo` is not a kind exact English knows, and changed or taken follow a parameter's kind only when the procedure changes or takes the value
+control: To greet using n (number):

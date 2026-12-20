@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-list-of-some-empty-list-in-a-for-each-keeps-no-kind.pap, sentence 1 (e5-list-of-some-empty-list-in-a-for-each-keeps-no-kind.pap:1:1): For each item in a list of (some (an empty list of numbers)), say "x".
+message: nothing here keeps the kind of an empty list of numbers: only a name made with it or a place that wants a declared kind keeps it
+control: For each item in a list of (some (a list of 1)), say "x".

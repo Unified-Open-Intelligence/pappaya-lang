@@ -1,0 +1,13 @@
+rule: E10
+expect: accept
+says: Write "hello" to the file "note.txt".
+says: Read the file "note.txt" and call it the note.
+says: Say the note.
+strict: function main(out_0: Stdout, fs_0: Fs) -> Result[Unit, IoError] {
+strict:     write_file(fs_0, "note.txt", "hello")?;
+strict:     let note = read_file(fs_0, "note.txt")?;
+strict:     print(out_0, note);
+strict:     return Ok(());
+strict: }
+output: hello
+written: note.txt hello

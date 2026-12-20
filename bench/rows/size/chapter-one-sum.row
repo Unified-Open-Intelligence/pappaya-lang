@@ -1,0 +1,4 @@
+program: crates/pappaya-cli/tests/chapter-one/sum.pap
+input: none
+command: pappaya build {program} -o {binary}
+unit: bytes

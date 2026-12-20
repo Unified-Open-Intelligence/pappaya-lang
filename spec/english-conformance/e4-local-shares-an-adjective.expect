@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-local-shares-an-adjective.pap, sentence 2 (e4-local-shares-an-adjective.pap:2:1): Let the big be 1.
+message: big already names a constant, an option or an adjective, so it cannot name this too
+control: Let the width be 1.

@@ -1,0 +1,7 @@
+rule: E6
+expect: refuse
+diagnostic: G0002 (E11) at e6-note-contradicts-after-or-more.pap, sentence 2 (e6-note-contradicts-after-or-more.pap:2:1): If the n is 8 or more (8 is not included), say "ok".
+message: this sentence has more than one meaning
+reading: If the n is at least 8 (8 is included), say "ok".
+reading: If the n is more than 8 (8 is not included), say "ok".
+control: If the n is 8 or more (8 is included), say "ok".

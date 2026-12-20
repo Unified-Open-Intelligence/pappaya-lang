@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0005 (E4) at e8-inline-statement-diagnosed.pap, sentence 1 (e8-inline-statement-diagnosed.pap:1:1): If true, say midnight.
+message: nothing named `midnight` exists here: a name is made in an earlier sentence
+control: If true, say "midnight".

@@ -1,0 +1,7 @@
+rule: E6
+expect: refuse
+diagnostic: G0002 (E11) at e6-and-or-mixed.pap, sentence 2 (e6-and-or-mixed.pap:2:1): If the n is 1 and the n is 2 or the n is 3, say "x".
+message: this sentence has more than one meaning
+reading: If (the n is 1 and the n is 2) or the n is 3, say "x".
+reading: If the n is 1 and (the n is 2 or the n is 3), say "x".
+control: If (the n is 1 and the n is 2) or the n is 3, say "x".

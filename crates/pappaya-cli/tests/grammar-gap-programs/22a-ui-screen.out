@@ -1,0 +1,9 @@
+<main>
+  <h1>Today</h1>
+  <ul>
+    <li><label><input type="checkbox" checked> Buy milk</label></li>
+    <li><label><input type="checkbox"> Fix &lt;script&gt; bug</label></li>
+    <li><label><input type="checkbox"> Call Ada &amp; Grace</label></li>
+  </ul>
+  <p>2 of 3 left</p>
+</main>

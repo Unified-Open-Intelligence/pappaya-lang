@@ -1,0 +1,10 @@
+rule: E7
+expect: accept
+says: The program gives back decimal.
+says: Let the d be 7.0 divided by 2.0.
+says: Give back the d.
+strict: function main() -> Float {
+strict:     let d = 7.0 / 2.0;
+strict:     return d;
+strict: }
+output: 3.5

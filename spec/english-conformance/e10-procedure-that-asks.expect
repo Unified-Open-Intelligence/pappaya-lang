@@ -1,0 +1,24 @@
+rule: E10
+input: Ann
+expect: accept
+says: To fetch name, giving text:
+says: 1. Ask "Name?" and call the answer the name.
+says: 2. Give back the name.
+says: Say the result of fetch name (stopping on failure).
+strict: function fetch_name(in_0: Stdin, out_0: Stdout) -> Result[String, IoError] {
+strict:     print(out_0, "Name?");
+strict:     let name = answer_0(in_0)?;
+strict:     return Ok(name);
+strict: }
+strict: function answer_0(in_0: Stdin) -> Result[String, IoError] {
+strict:     match read_line(in_0)? {
+strict:         Some(line_0) => { return Ok(line_0); }
+strict:         None => { return Err(IoError.Failed("standard input")); }
+strict:     }
+strict: }
+strict: function main(in_0: Stdin, out_0: Stdout) -> Result[Unit, IoError] {
+strict:     print(out_0, fetch_name(in_0, out_0)?);
+strict:     return Ok(());
+strict: }
+output: Name?
+output: Ann

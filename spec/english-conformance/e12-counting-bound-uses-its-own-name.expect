@@ -1,0 +1,11 @@
+rule: E12
+expect: accept
+says: Start the 'next_1' at 1.
+says: Let the 'last_1' be the 'next_1'.
+says: Start the 'going_1' at whether the 'next_1' is at most the 'last_1' (the 'last_1' is included).
+says: While the 'going_1' is true:
+says: 1. Let the n be the 'next_1'.
+says: 2. Say the n.
+says: 3. If the 'next_1' is the 'last_1', set the 'going_1' to false.
+says: 3. Otherwise, add 1 to the 'next_1'.
+output: 1

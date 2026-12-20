@@ -1,0 +1,7 @@
+rule: E13
+expect: accept
+says: Let the l be the success of (the next line of the input).
+says: Depending on the l:
+says: 1. If it is some t, say t.
+says: 2. If it is no value, say "end".
+output: end

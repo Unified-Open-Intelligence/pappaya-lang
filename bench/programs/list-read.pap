@@ -1,0 +1,22 @@
+To 'read_numbers', giving list of numbers:
+1. Start the numbers (list of numbers) at an empty list.
+2. Start the reading at true.
+3. While the reading is true:
+3.1. Depending on the success of (the next line of the input):
+3.1.1. If it is some line:
+3.1.1.1. Depending on the number written in line:
+3.1.1.1.1. If it is some number, add number to the numbers.
+3.1.1.1.2. If it is no value, add 0 to the numbers.
+3.1.2. If it is no value, set the reading to false.
+4. Give back the numbers.
+The program gives back number or failure of io error.
+Let the numbers be the result of 'read_numbers' (stopping on failure).
+Start the sum at 0.
+Start the round at 0.
+While the round is less than 1000 (1000 is not included):
+1. Start the index at 0.
+2. While the index is less than the number of items in the numbers (the number of items in the numbers is not included):
+2.1. Add the item at position the index in the numbers to the sum.
+2.2. Add 1 to the index.
+3. Add 1 to the round.
+Give back the sum.

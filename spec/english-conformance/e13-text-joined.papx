@@ -1,0 +1,5 @@
+function main(out: Stdout) {
+    var s = "a";
+    s = s + "b";
+    print(out, s);
+}

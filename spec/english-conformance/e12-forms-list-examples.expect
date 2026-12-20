@@ -1,0 +1,79 @@
+rule: E12
+expect: accept
+strict: enum Size { Small, Medium, Large }
+strict: enum Reply { Spoken(String), Silent }
+strict: struct Patient { name: String, age: Int }
+strict: function is_big(it: Int) -> Bool {
+strict:     return (it > 50);
+strict: }
+strict: function main(out_0: Stdout, err_0: Stderr, fs_0: Fs) -> Result[Unit, IoError] {
+strict:     let width = 1200;
+strict:     if (not is_big(width)) {
+strict:         print(out_0, "a small width");
+strict:     }
+strict:     let patient = Patient { name: "Ann", age: 4 };
+strict:     print(out_0, to_string(patient.age));
+strict:     var count = 0;
+strict:     count = (count + 1);
+strict:     var names: List[String] = [];
+strict:     push(inout names, "a");
+strict:     let table: List[List[String]] = [names];
+strict:     let outcomes: List[Result[Int, String]] = [Ok(1)];
+strict:     let r = Reply.Spoken("hi");
+strict:     match r {
+strict:         Reply.Spoken(t) => {
+strict:             print(out_0, t);
+strict:         }
+strict:         Reply.Silent => {
+strict:             print(out_0, "quiet");
+strict:         }
+strict:     }
+strict:     if (not starts_with("abc", "x")) {
+strict:         print(out_0, "no x");
+strict:     }
+strict:     if (not is_digit("a")) {
+strict:         print(out_0, "not a digit");
+strict:     }
+strict:     let gap = "\t";
+strict:     write(err_0, "careful");
+strict:     print(out_0, "back\\slash");
+strict:     write_file(fs_0, "a.txt", "hi")?;
+strict:     let note = read_file(fs_0, "a.txt")?;
+strict:     print(out_0, note);
+strict:     return Ok(());
+strict: }
+says: Each size is one of: small, medium or large.
+says: Each reply is one of: spoken (text) or silent.
+says: Each patient has: name (text) and age (number).
+says: Each number is big when it is more than 50 (50 is not included).
+says: Let the width be 1200.
+says: If the width is not big, say "a small width".
+says: Let the patient be a new patient with name "Ann" and age 4.
+says: Say the age of the patient.
+says: Start the count at 0.
+says: Add 1 to the count.
+says: Start the names (list of texts) at an empty list.
+says: Add "a" to the names.
+says: Let the table (list of lists of texts) be a list of the names.
+says: Let the outcomes (list of (number or failure of text)) be a list of (success with 1).
+says: Let the r be spoken with "hi".
+says: Depending on the r:
+says: 1. If it is spoken with t, say t.
+says: 2. If it is silent, say "quiet".
+says: If "abc" does not start with "x", say "no x".
+says: If "a" is not a digit, say "not a digit".
+says: Let the gap be "\t".
+says: Say "careful" on standard error without a line end.
+says: Say "back\\slash".
+says: Write "hi" to the file "a.txt".
+says: Read the file "a.txt" and call it the note.
+says: Say the note.
+output: 4
+output: hi
+output: no x
+output: not a digit
+output: back\slash
+output: hi
+error: careful
+no line end: error
+written: a.txt hi

@@ -1,0 +1,4 @@
+To count down using n (number):
+1. Say the n.
+2. If the n is more than 0, count down using the n minus 1.
+Count down using 2.

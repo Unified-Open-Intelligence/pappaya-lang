@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-adjective-with-two-meanings.pap, sentence 1 (e11-adjective-with-two-meanings.pap:1:1): Each number is odd when it is more than 1 and it is less than 5 or it is 9.
+message: this sentence has more than one meaning
+reading: Each number is odd when (it is more than 1 and it is less than 5) or it is 9.
+reading: Each number is odd when it is more than 1 and (it is less than 5 or it is 9).
+control: Each number is odd when (it is more than 1 and it is less than 5) or it is 9.

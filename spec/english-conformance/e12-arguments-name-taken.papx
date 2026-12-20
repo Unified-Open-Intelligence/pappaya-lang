@@ -1,0 +1,4 @@
+function main(arguments: List[String], out: Stdout) {
+    let args_0 = 1;
+    print(out, to_string(len(arguments) + args_0));
+}

@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-procedure-named-quoted-main.pap, sentence 1 (e4-procedure-named-quoted-main.pap:1:1): To 'main':
+message: 'main' names the program's own main, made from its statements, so it names no other procedure
+control: To 'main_':

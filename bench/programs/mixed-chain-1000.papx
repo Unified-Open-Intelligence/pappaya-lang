@@ -1,0 +1,1013 @@
+struct T0 { x: Option[T1] }
+struct T1 { x: Result[T2, Int] }
+struct T2 { x: List[T3] }
+enum T3 { Next(T4), Stop }
+struct T4 { x: T5 }
+struct T5 { x: Option[Result[List[T6], Int]] }
+struct T6 { x: Option[T7] }
+struct T7 { x: Result[T8, Int] }
+struct T8 { x: List[T9] }
+enum T9 { Next(T10), Stop }
+struct T10 { x: T11 }
+struct T11 { x: Option[Result[List[T12], Int]] }
+struct T12 { x: Option[T13] }
+struct T13 { x: Result[T14, Int] }
+struct T14 { x: List[T15] }
+enum T15 { Next(T16), Stop }
+struct T16 { x: T17 }
+struct T17 { x: Option[Result[List[T18], Int]] }
+struct T18 { x: Option[T19] }
+struct T19 { x: Result[T20, Int] }
+struct T20 { x: List[T21] }
+enum T21 { Next(T22), Stop }
+struct T22 { x: T23 }
+struct T23 { x: Option[Result[List[T24], Int]] }
+struct T24 { x: Option[T25] }
+struct T25 { x: Result[T26, Int] }
+struct T26 { x: List[T27] }
+enum T27 { Next(T28), Stop }
+struct T28 { x: T29 }
+struct T29 { x: Option[Result[List[T30], Int]] }
+struct T30 { x: Option[T31] }
+struct T31 { x: Result[T32, Int] }
+struct T32 { x: List[T33] }
+enum T33 { Next(T34), Stop }
+struct T34 { x: T35 }
+struct T35 { x: Option[Result[List[T36], Int]] }
+struct T36 { x: Option[T37] }
+struct T37 { x: Result[T38, Int] }
+struct T38 { x: List[T39] }
+enum T39 { Next(T40), Stop }
+struct T40 { x: T41 }
+struct T41 { x: Option[Result[List[T42], Int]] }
+struct T42 { x: Option[T43] }
+struct T43 { x: Result[T44, Int] }
+struct T44 { x: List[T45] }
+enum T45 { Next(T46), Stop }
+struct T46 { x: T47 }
+struct T47 { x: Option[Result[List[T48], Int]] }
+struct T48 { x: Option[T49] }
+struct T49 { x: Result[T50, Int] }
+struct T50 { x: List[T51] }
+enum T51 { Next(T52), Stop }
+struct T52 { x: T53 }
+struct T53 { x: Option[Result[List[T54], Int]] }
+struct T54 { x: Option[T55] }
+struct T55 { x: Result[T56, Int] }
+struct T56 { x: List[T57] }
+enum T57 { Next(T58), Stop }
+struct T58 { x: T59 }
+struct T59 { x: Option[Result[List[T60], Int]] }
+struct T60 { x: Option[T61] }
+struct T61 { x: Result[T62, Int] }
+struct T62 { x: List[T63] }
+enum T63 { Next(T64), Stop }
+struct T64 { x: T65 }
+struct T65 { x: Option[Result[List[T66], Int]] }
+struct T66 { x: Option[T67] }
+struct T67 { x: Result[T68, Int] }
+struct T68 { x: List[T69] }
+enum T69 { Next(T70), Stop }
+struct T70 { x: T71 }
+struct T71 { x: Option[Result[List[T72], Int]] }
+struct T72 { x: Option[T73] }
+struct T73 { x: Result[T74, Int] }
+struct T74 { x: List[T75] }
+enum T75 { Next(T76), Stop }
+struct T76 { x: T77 }
+struct T77 { x: Option[Result[List[T78], Int]] }
+struct T78 { x: Option[T79] }
+struct T79 { x: Result[T80, Int] }
+struct T80 { x: List[T81] }
+enum T81 { Next(T82), Stop }
+struct T82 { x: T83 }
+struct T83 { x: Option[Result[List[T84], Int]] }
+struct T84 { x: Option[T85] }
+struct T85 { x: Result[T86, Int] }
+struct T86 { x: List[T87] }
+enum T87 { Next(T88), Stop }
+struct T88 { x: T89 }
+struct T89 { x: Option[Result[List[T90], Int]] }
+struct T90 { x: Option[T91] }
+struct T91 { x: Result[T92, Int] }
+struct T92 { x: List[T93] }
+enum T93 { Next(T94), Stop }
+struct T94 { x: T95 }
+struct T95 { x: Option[Result[List[T96], Int]] }
+struct T96 { x: Option[T97] }
+struct T97 { x: Result[T98, Int] }
+struct T98 { x: List[T99] }
+enum T99 { Next(T100), Stop }
+struct T100 { x: T101 }
+struct T101 { x: Option[Result[List[T102], Int]] }
+struct T102 { x: Option[T103] }
+struct T103 { x: Result[T104, Int] }
+struct T104 { x: List[T105] }
+enum T105 { Next(T106), Stop }
+struct T106 { x: T107 }
+struct T107 { x: Option[Result[List[T108], Int]] }
+struct T108 { x: Option[T109] }
+struct T109 { x: Result[T110, Int] }
+struct T110 { x: List[T111] }
+enum T111 { Next(T112), Stop }
+struct T112 { x: T113 }
+struct T113 { x: Option[Result[List[T114], Int]] }
+struct T114 { x: Option[T115] }
+struct T115 { x: Result[T116, Int] }
+struct T116 { x: List[T117] }
+enum T117 { Next(T118), Stop }
+struct T118 { x: T119 }
+struct T119 { x: Option[Result[List[T120], Int]] }
+struct T120 { x: Option[T121] }
+struct T121 { x: Result[T122, Int] }
+struct T122 { x: List[T123] }
+enum T123 { Next(T124), Stop }
+struct T124 { x: T125 }
+struct T125 { x: Option[Result[List[T126], Int]] }
+struct T126 { x: Option[T127] }
+struct T127 { x: Result[T128, Int] }
+struct T128 { x: List[T129] }
+enum T129 { Next(T130), Stop }
+struct T130 { x: T131 }
+struct T131 { x: Option[Result[List[T132], Int]] }
+struct T132 { x: Option[T133] }
+struct T133 { x: Result[T134, Int] }
+struct T134 { x: List[T135] }
+enum T135 { Next(T136), Stop }
+struct T136 { x: T137 }
+struct T137 { x: Option[Result[List[T138], Int]] }
+struct T138 { x: Option[T139] }
+struct T139 { x: Result[T140, Int] }
+struct T140 { x: List[T141] }
+enum T141 { Next(T142), Stop }
+struct T142 { x: T143 }
+struct T143 { x: Option[Result[List[T144], Int]] }
+struct T144 { x: Option[T145] }
+struct T145 { x: Result[T146, Int] }
+struct T146 { x: List[T147] }
+enum T147 { Next(T148), Stop }
+struct T148 { x: T149 }
+struct T149 { x: Option[Result[List[T150], Int]] }
+struct T150 { x: Option[T151] }
+struct T151 { x: Result[T152, Int] }
+struct T152 { x: List[T153] }
+enum T153 { Next(T154), Stop }
+struct T154 { x: T155 }
+struct T155 { x: Option[Result[List[T156], Int]] }
+struct T156 { x: Option[T157] }
+struct T157 { x: Result[T158, Int] }
+struct T158 { x: List[T159] }
+enum T159 { Next(T160), Stop }
+struct T160 { x: T161 }
+struct T161 { x: Option[Result[List[T162], Int]] }
+struct T162 { x: Option[T163] }
+struct T163 { x: Result[T164, Int] }
+struct T164 { x: List[T165] }
+enum T165 { Next(T166), Stop }
+struct T166 { x: T167 }
+struct T167 { x: Option[Result[List[T168], Int]] }
+struct T168 { x: Option[T169] }
+struct T169 { x: Result[T170, Int] }
+struct T170 { x: List[T171] }
+enum T171 { Next(T172), Stop }
+struct T172 { x: T173 }
+struct T173 { x: Option[Result[List[T174], Int]] }
+struct T174 { x: Option[T175] }
+struct T175 { x: Result[T176, Int] }
+struct T176 { x: List[T177] }
+enum T177 { Next(T178), Stop }
+struct T178 { x: T179 }
+struct T179 { x: Option[Result[List[T180], Int]] }
+struct T180 { x: Option[T181] }
+struct T181 { x: Result[T182, Int] }
+struct T182 { x: List[T183] }
+enum T183 { Next(T184), Stop }
+struct T184 { x: T185 }
+struct T185 { x: Option[Result[List[T186], Int]] }
+struct T186 { x: Option[T187] }
+struct T187 { x: Result[T188, Int] }
+struct T188 { x: List[T189] }
+enum T189 { Next(T190), Stop }
+struct T190 { x: T191 }
+struct T191 { x: Option[Result[List[T192], Int]] }
+struct T192 { x: Option[T193] }
+struct T193 { x: Result[T194, Int] }
+struct T194 { x: List[T195] }
+enum T195 { Next(T196), Stop }
+struct T196 { x: T197 }
+struct T197 { x: Option[Result[List[T198], Int]] }
+struct T198 { x: Option[T199] }
+struct T199 { x: Result[T200, Int] }
+struct T200 { x: List[T201] }
+enum T201 { Next(T202), Stop }
+struct T202 { x: T203 }
+struct T203 { x: Option[Result[List[T204], Int]] }
+struct T204 { x: Option[T205] }
+struct T205 { x: Result[T206, Int] }
+struct T206 { x: List[T207] }
+enum T207 { Next(T208), Stop }
+struct T208 { x: T209 }
+struct T209 { x: Option[Result[List[T210], Int]] }
+struct T210 { x: Option[T211] }
+struct T211 { x: Result[T212, Int] }
+struct T212 { x: List[T213] }
+enum T213 { Next(T214), Stop }
+struct T214 { x: T215 }
+struct T215 { x: Option[Result[List[T216], Int]] }
+struct T216 { x: Option[T217] }
+struct T217 { x: Result[T218, Int] }
+struct T218 { x: List[T219] }
+enum T219 { Next(T220), Stop }
+struct T220 { x: T221 }
+struct T221 { x: Option[Result[List[T222], Int]] }
+struct T222 { x: Option[T223] }
+struct T223 { x: Result[T224, Int] }
+struct T224 { x: List[T225] }
+enum T225 { Next(T226), Stop }
+struct T226 { x: T227 }
+struct T227 { x: Option[Result[List[T228], Int]] }
+struct T228 { x: Option[T229] }
+struct T229 { x: Result[T230, Int] }
+struct T230 { x: List[T231] }
+enum T231 { Next(T232), Stop }
+struct T232 { x: T233 }
+struct T233 { x: Option[Result[List[T234], Int]] }
+struct T234 { x: Option[T235] }
+struct T235 { x: Result[T236, Int] }
+struct T236 { x: List[T237] }
+enum T237 { Next(T238), Stop }
+struct T238 { x: T239 }
+struct T239 { x: Option[Result[List[T240], Int]] }
+struct T240 { x: Option[T241] }
+struct T241 { x: Result[T242, Int] }
+struct T242 { x: List[T243] }
+enum T243 { Next(T244), Stop }
+struct T244 { x: T245 }
+struct T245 { x: Option[Result[List[T246], Int]] }
+struct T246 { x: Option[T247] }
+struct T247 { x: Result[T248, Int] }
+struct T248 { x: List[T249] }
+enum T249 { Next(T250), Stop }
+struct T250 { x: T251 }
+struct T251 { x: Option[Result[List[T252], Int]] }
+struct T252 { x: Option[T253] }
+struct T253 { x: Result[T254, Int] }
+struct T254 { x: List[T255] }
+enum T255 { Next(T256), Stop }
+struct T256 { x: T257 }
+struct T257 { x: Option[Result[List[T258], Int]] }
+struct T258 { x: Option[T259] }
+struct T259 { x: Result[T260, Int] }
+struct T260 { x: List[T261] }
+enum T261 { Next(T262), Stop }
+struct T262 { x: T263 }
+struct T263 { x: Option[Result[List[T264], Int]] }
+struct T264 { x: Option[T265] }
+struct T265 { x: Result[T266, Int] }
+struct T266 { x: List[T267] }
+enum T267 { Next(T268), Stop }
+struct T268 { x: T269 }
+struct T269 { x: Option[Result[List[T270], Int]] }
+struct T270 { x: Option[T271] }
+struct T271 { x: Result[T272, Int] }
+struct T272 { x: List[T273] }
+enum T273 { Next(T274), Stop }
+struct T274 { x: T275 }
+struct T275 { x: Option[Result[List[T276], Int]] }
+struct T276 { x: Option[T277] }
+struct T277 { x: Result[T278, Int] }
+struct T278 { x: List[T279] }
+enum T279 { Next(T280), Stop }
+struct T280 { x: T281 }
+struct T281 { x: Option[Result[List[T282], Int]] }
+struct T282 { x: Option[T283] }
+struct T283 { x: Result[T284, Int] }
+struct T284 { x: List[T285] }
+enum T285 { Next(T286), Stop }
+struct T286 { x: T287 }
+struct T287 { x: Option[Result[List[T288], Int]] }
+struct T288 { x: Option[T289] }
+struct T289 { x: Result[T290, Int] }
+struct T290 { x: List[T291] }
+enum T291 { Next(T292), Stop }
+struct T292 { x: T293 }
+struct T293 { x: Option[Result[List[T294], Int]] }
+struct T294 { x: Option[T295] }
+struct T295 { x: Result[T296, Int] }
+struct T296 { x: List[T297] }
+enum T297 { Next(T298), Stop }
+struct T298 { x: T299 }
+struct T299 { x: Option[Result[List[T300], Int]] }
+struct T300 { x: Option[T301] }
+struct T301 { x: Result[T302, Int] }
+struct T302 { x: List[T303] }
+enum T303 { Next(T304), Stop }
+struct T304 { x: T305 }
+struct T305 { x: Option[Result[List[T306], Int]] }
+struct T306 { x: Option[T307] }
+struct T307 { x: Result[T308, Int] }
+struct T308 { x: List[T309] }
+enum T309 { Next(T310), Stop }
+struct T310 { x: T311 }
+struct T311 { x: Option[Result[List[T312], Int]] }
+struct T312 { x: Option[T313] }
+struct T313 { x: Result[T314, Int] }
+struct T314 { x: List[T315] }
+enum T315 { Next(T316), Stop }
+struct T316 { x: T317 }
+struct T317 { x: Option[Result[List[T318], Int]] }
+struct T318 { x: Option[T319] }
+struct T319 { x: Result[T320, Int] }
+struct T320 { x: List[T321] }
+enum T321 { Next(T322), Stop }
+struct T322 { x: T323 }
+struct T323 { x: Option[Result[List[T324], Int]] }
+struct T324 { x: Option[T325] }
+struct T325 { x: Result[T326, Int] }
+struct T326 { x: List[T327] }
+enum T327 { Next(T328), Stop }
+struct T328 { x: T329 }
+struct T329 { x: Option[Result[List[T330], Int]] }
+struct T330 { x: Option[T331] }
+struct T331 { x: Result[T332, Int] }
+struct T332 { x: List[T333] }
+enum T333 { Next(T334), Stop }
+struct T334 { x: T335 }
+struct T335 { x: Option[Result[List[T336], Int]] }
+struct T336 { x: Option[T337] }
+struct T337 { x: Result[T338, Int] }
+struct T338 { x: List[T339] }
+enum T339 { Next(T340), Stop }
+struct T340 { x: T341 }
+struct T341 { x: Option[Result[List[T342], Int]] }
+struct T342 { x: Option[T343] }
+struct T343 { x: Result[T344, Int] }
+struct T344 { x: List[T345] }
+enum T345 { Next(T346), Stop }
+struct T346 { x: T347 }
+struct T347 { x: Option[Result[List[T348], Int]] }
+struct T348 { x: Option[T349] }
+struct T349 { x: Result[T350, Int] }
+struct T350 { x: List[T351] }
+enum T351 { Next(T352), Stop }
+struct T352 { x: T353 }
+struct T353 { x: Option[Result[List[T354], Int]] }
+struct T354 { x: Option[T355] }
+struct T355 { x: Result[T356, Int] }
+struct T356 { x: List[T357] }
+enum T357 { Next(T358), Stop }
+struct T358 { x: T359 }
+struct T359 { x: Option[Result[List[T360], Int]] }
+struct T360 { x: Option[T361] }
+struct T361 { x: Result[T362, Int] }
+struct T362 { x: List[T363] }
+enum T363 { Next(T364), Stop }
+struct T364 { x: T365 }
+struct T365 { x: Option[Result[List[T366], Int]] }
+struct T366 { x: Option[T367] }
+struct T367 { x: Result[T368, Int] }
+struct T368 { x: List[T369] }
+enum T369 { Next(T370), Stop }
+struct T370 { x: T371 }
+struct T371 { x: Option[Result[List[T372], Int]] }
+struct T372 { x: Option[T373] }
+struct T373 { x: Result[T374, Int] }
+struct T374 { x: List[T375] }
+enum T375 { Next(T376), Stop }
+struct T376 { x: T377 }
+struct T377 { x: Option[Result[List[T378], Int]] }
+struct T378 { x: Option[T379] }
+struct T379 { x: Result[T380, Int] }
+struct T380 { x: List[T381] }
+enum T381 { Next(T382), Stop }
+struct T382 { x: T383 }
+struct T383 { x: Option[Result[List[T384], Int]] }
+struct T384 { x: Option[T385] }
+struct T385 { x: Result[T386, Int] }
+struct T386 { x: List[T387] }
+enum T387 { Next(T388), Stop }
+struct T388 { x: T389 }
+struct T389 { x: Option[Result[List[T390], Int]] }
+struct T390 { x: Option[T391] }
+struct T391 { x: Result[T392, Int] }
+struct T392 { x: List[T393] }
+enum T393 { Next(T394), Stop }
+struct T394 { x: T395 }
+struct T395 { x: Option[Result[List[T396], Int]] }
+struct T396 { x: Option[T397] }
+struct T397 { x: Result[T398, Int] }
+struct T398 { x: List[T399] }
+enum T399 { Next(T400), Stop }
+struct T400 { x: T401 }
+struct T401 { x: Option[Result[List[T402], Int]] }
+struct T402 { x: Option[T403] }
+struct T403 { x: Result[T404, Int] }
+struct T404 { x: List[T405] }
+enum T405 { Next(T406), Stop }
+struct T406 { x: T407 }
+struct T407 { x: Option[Result[List[T408], Int]] }
+struct T408 { x: Option[T409] }
+struct T409 { x: Result[T410, Int] }
+struct T410 { x: List[T411] }
+enum T411 { Next(T412), Stop }
+struct T412 { x: T413 }
+struct T413 { x: Option[Result[List[T414], Int]] }
+struct T414 { x: Option[T415] }
+struct T415 { x: Result[T416, Int] }
+struct T416 { x: List[T417] }
+enum T417 { Next(T418), Stop }
+struct T418 { x: T419 }
+struct T419 { x: Option[Result[List[T420], Int]] }
+struct T420 { x: Option[T421] }
+struct T421 { x: Result[T422, Int] }
+struct T422 { x: List[T423] }
+enum T423 { Next(T424), Stop }
+struct T424 { x: T425 }
+struct T425 { x: Option[Result[List[T426], Int]] }
+struct T426 { x: Option[T427] }
+struct T427 { x: Result[T428, Int] }
+struct T428 { x: List[T429] }
+enum T429 { Next(T430), Stop }
+struct T430 { x: T431 }
+struct T431 { x: Option[Result[List[T432], Int]] }
+struct T432 { x: Option[T433] }
+struct T433 { x: Result[T434, Int] }
+struct T434 { x: List[T435] }
+enum T435 { Next(T436), Stop }
+struct T436 { x: T437 }
+struct T437 { x: Option[Result[List[T438], Int]] }
+struct T438 { x: Option[T439] }
+struct T439 { x: Result[T440, Int] }
+struct T440 { x: List[T441] }
+enum T441 { Next(T442), Stop }
+struct T442 { x: T443 }
+struct T443 { x: Option[Result[List[T444], Int]] }
+struct T444 { x: Option[T445] }
+struct T445 { x: Result[T446, Int] }
+struct T446 { x: List[T447] }
+enum T447 { Next(T448), Stop }
+struct T448 { x: T449 }
+struct T449 { x: Option[Result[List[T450], Int]] }
+struct T450 { x: Option[T451] }
+struct T451 { x: Result[T452, Int] }
+struct T452 { x: List[T453] }
+enum T453 { Next(T454), Stop }
+struct T454 { x: T455 }
+struct T455 { x: Option[Result[List[T456], Int]] }
+struct T456 { x: Option[T457] }
+struct T457 { x: Result[T458, Int] }
+struct T458 { x: List[T459] }
+enum T459 { Next(T460), Stop }
+struct T460 { x: T461 }
+struct T461 { x: Option[Result[List[T462], Int]] }
+struct T462 { x: Option[T463] }
+struct T463 { x: Result[T464, Int] }
+struct T464 { x: List[T465] }
+enum T465 { Next(T466), Stop }
+struct T466 { x: T467 }
+struct T467 { x: Option[Result[List[T468], Int]] }
+struct T468 { x: Option[T469] }
+struct T469 { x: Result[T470, Int] }
+struct T470 { x: List[T471] }
+enum T471 { Next(T472), Stop }
+struct T472 { x: T473 }
+struct T473 { x: Option[Result[List[T474], Int]] }
+struct T474 { x: Option[T475] }
+struct T475 { x: Result[T476, Int] }
+struct T476 { x: List[T477] }
+enum T477 { Next(T478), Stop }
+struct T478 { x: T479 }
+struct T479 { x: Option[Result[List[T480], Int]] }
+struct T480 { x: Option[T481] }
+struct T481 { x: Result[T482, Int] }
+struct T482 { x: List[T483] }
+enum T483 { Next(T484), Stop }
+struct T484 { x: T485 }
+struct T485 { x: Option[Result[List[T486], Int]] }
+struct T486 { x: Option[T487] }
+struct T487 { x: Result[T488, Int] }
+struct T488 { x: List[T489] }
+enum T489 { Next(T490), Stop }
+struct T490 { x: T491 }
+struct T491 { x: Option[Result[List[T492], Int]] }
+struct T492 { x: Option[T493] }
+struct T493 { x: Result[T494, Int] }
+struct T494 { x: List[T495] }
+enum T495 { Next(T496), Stop }
+struct T496 { x: T497 }
+struct T497 { x: Option[Result[List[T498], Int]] }
+struct T498 { x: Option[T499] }
+struct T499 { x: Result[T500, Int] }
+struct T500 { x: List[T501] }
+enum T501 { Next(T502), Stop }
+struct T502 { x: T503 }
+struct T503 { x: Option[Result[List[T504], Int]] }
+struct T504 { x: Option[T505] }
+struct T505 { x: Result[T506, Int] }
+struct T506 { x: List[T507] }
+enum T507 { Next(T508), Stop }
+struct T508 { x: T509 }
+struct T509 { x: Option[Result[List[T510], Int]] }
+struct T510 { x: Option[T511] }
+struct T511 { x: Result[T512, Int] }
+struct T512 { x: List[T513] }
+enum T513 { Next(T514), Stop }
+struct T514 { x: T515 }
+struct T515 { x: Option[Result[List[T516], Int]] }
+struct T516 { x: Option[T517] }
+struct T517 { x: Result[T518, Int] }
+struct T518 { x: List[T519] }
+enum T519 { Next(T520), Stop }
+struct T520 { x: T521 }
+struct T521 { x: Option[Result[List[T522], Int]] }
+struct T522 { x: Option[T523] }
+struct T523 { x: Result[T524, Int] }
+struct T524 { x: List[T525] }
+enum T525 { Next(T526), Stop }
+struct T526 { x: T527 }
+struct T527 { x: Option[Result[List[T528], Int]] }
+struct T528 { x: Option[T529] }
+struct T529 { x: Result[T530, Int] }
+struct T530 { x: List[T531] }
+enum T531 { Next(T532), Stop }
+struct T532 { x: T533 }
+struct T533 { x: Option[Result[List[T534], Int]] }
+struct T534 { x: Option[T535] }
+struct T535 { x: Result[T536, Int] }
+struct T536 { x: List[T537] }
+enum T537 { Next(T538), Stop }
+struct T538 { x: T539 }
+struct T539 { x: Option[Result[List[T540], Int]] }
+struct T540 { x: Option[T541] }
+struct T541 { x: Result[T542, Int] }
+struct T542 { x: List[T543] }
+enum T543 { Next(T544), Stop }
+struct T544 { x: T545 }
+struct T545 { x: Option[Result[List[T546], Int]] }
+struct T546 { x: Option[T547] }
+struct T547 { x: Result[T548, Int] }
+struct T548 { x: List[T549] }
+enum T549 { Next(T550), Stop }
+struct T550 { x: T551 }
+struct T551 { x: Option[Result[List[T552], Int]] }
+struct T552 { x: Option[T553] }
+struct T553 { x: Result[T554, Int] }
+struct T554 { x: List[T555] }
+enum T555 { Next(T556), Stop }
+struct T556 { x: T557 }
+struct T557 { x: Option[Result[List[T558], Int]] }
+struct T558 { x: Option[T559] }
+struct T559 { x: Result[T560, Int] }
+struct T560 { x: List[T561] }
+enum T561 { Next(T562), Stop }
+struct T562 { x: T563 }
+struct T563 { x: Option[Result[List[T564], Int]] }
+struct T564 { x: Option[T565] }
+struct T565 { x: Result[T566, Int] }
+struct T566 { x: List[T567] }
+enum T567 { Next(T568), Stop }
+struct T568 { x: T569 }
+struct T569 { x: Option[Result[List[T570], Int]] }
+struct T570 { x: Option[T571] }
+struct T571 { x: Result[T572, Int] }
+struct T572 { x: List[T573] }
+enum T573 { Next(T574), Stop }
+struct T574 { x: T575 }
+struct T575 { x: Option[Result[List[T576], Int]] }
+struct T576 { x: Option[T577] }
+struct T577 { x: Result[T578, Int] }
+struct T578 { x: List[T579] }
+enum T579 { Next(T580), Stop }
+struct T580 { x: T581 }
+struct T581 { x: Option[Result[List[T582], Int]] }
+struct T582 { x: Option[T583] }
+struct T583 { x: Result[T584, Int] }
+struct T584 { x: List[T585] }
+enum T585 { Next(T586), Stop }
+struct T586 { x: T587 }
+struct T587 { x: Option[Result[List[T588], Int]] }
+struct T588 { x: Option[T589] }
+struct T589 { x: Result[T590, Int] }
+struct T590 { x: List[T591] }
+enum T591 { Next(T592), Stop }
+struct T592 { x: T593 }
+struct T593 { x: Option[Result[List[T594], Int]] }
+struct T594 { x: Option[T595] }
+struct T595 { x: Result[T596, Int] }
+struct T596 { x: List[T597] }
+enum T597 { Next(T598), Stop }
+struct T598 { x: T599 }
+struct T599 { x: Option[Result[List[T600], Int]] }
+struct T600 { x: Option[T601] }
+struct T601 { x: Result[T602, Int] }
+struct T602 { x: List[T603] }
+enum T603 { Next(T604), Stop }
+struct T604 { x: T605 }
+struct T605 { x: Option[Result[List[T606], Int]] }
+struct T606 { x: Option[T607] }
+struct T607 { x: Result[T608, Int] }
+struct T608 { x: List[T609] }
+enum T609 { Next(T610), Stop }
+struct T610 { x: T611 }
+struct T611 { x: Option[Result[List[T612], Int]] }
+struct T612 { x: Option[T613] }
+struct T613 { x: Result[T614, Int] }
+struct T614 { x: List[T615] }
+enum T615 { Next(T616), Stop }
+struct T616 { x: T617 }
+struct T617 { x: Option[Result[List[T618], Int]] }
+struct T618 { x: Option[T619] }
+struct T619 { x: Result[T620, Int] }
+struct T620 { x: List[T621] }
+enum T621 { Next(T622), Stop }
+struct T622 { x: T623 }
+struct T623 { x: Option[Result[List[T624], Int]] }
+struct T624 { x: Option[T625] }
+struct T625 { x: Result[T626, Int] }
+struct T626 { x: List[T627] }
+enum T627 { Next(T628), Stop }
+struct T628 { x: T629 }
+struct T629 { x: Option[Result[List[T630], Int]] }
+struct T630 { x: Option[T631] }
+struct T631 { x: Result[T632, Int] }
+struct T632 { x: List[T633] }
+enum T633 { Next(T634), Stop }
+struct T634 { x: T635 }
+struct T635 { x: Option[Result[List[T636], Int]] }
+struct T636 { x: Option[T637] }
+struct T637 { x: Result[T638, Int] }
+struct T638 { x: List[T639] }
+enum T639 { Next(T640), Stop }
+struct T640 { x: T641 }
+struct T641 { x: Option[Result[List[T642], Int]] }
+struct T642 { x: Option[T643] }
+struct T643 { x: Result[T644, Int] }
+struct T644 { x: List[T645] }
+enum T645 { Next(T646), Stop }
+struct T646 { x: T647 }
+struct T647 { x: Option[Result[List[T648], Int]] }
+struct T648 { x: Option[T649] }
+struct T649 { x: Result[T650, Int] }
+struct T650 { x: List[T651] }
+enum T651 { Next(T652), Stop }
+struct T652 { x: T653 }
+struct T653 { x: Option[Result[List[T654], Int]] }
+struct T654 { x: Option[T655] }
+struct T655 { x: Result[T656, Int] }
+struct T656 { x: List[T657] }
+enum T657 { Next(T658), Stop }
+struct T658 { x: T659 }
+struct T659 { x: Option[Result[List[T660], Int]] }
+struct T660 { x: Option[T661] }
+struct T661 { x: Result[T662, Int] }
+struct T662 { x: List[T663] }
+enum T663 { Next(T664), Stop }
+struct T664 { x: T665 }
+struct T665 { x: Option[Result[List[T666], Int]] }
+struct T666 { x: Option[T667] }
+struct T667 { x: Result[T668, Int] }
+struct T668 { x: List[T669] }
+enum T669 { Next(T670), Stop }
+struct T670 { x: T671 }
+struct T671 { x: Option[Result[List[T672], Int]] }
+struct T672 { x: Option[T673] }
+struct T673 { x: Result[T674, Int] }
+struct T674 { x: List[T675] }
+enum T675 { Next(T676), Stop }
+struct T676 { x: T677 }
+struct T677 { x: Option[Result[List[T678], Int]] }
+struct T678 { x: Option[T679] }
+struct T679 { x: Result[T680, Int] }
+struct T680 { x: List[T681] }
+enum T681 { Next(T682), Stop }
+struct T682 { x: T683 }
+struct T683 { x: Option[Result[List[T684], Int]] }
+struct T684 { x: Option[T685] }
+struct T685 { x: Result[T686, Int] }
+struct T686 { x: List[T687] }
+enum T687 { Next(T688), Stop }
+struct T688 { x: T689 }
+struct T689 { x: Option[Result[List[T690], Int]] }
+struct T690 { x: Option[T691] }
+struct T691 { x: Result[T692, Int] }
+struct T692 { x: List[T693] }
+enum T693 { Next(T694), Stop }
+struct T694 { x: T695 }
+struct T695 { x: Option[Result[List[T696], Int]] }
+struct T696 { x: Option[T697] }
+struct T697 { x: Result[T698, Int] }
+struct T698 { x: List[T699] }
+enum T699 { Next(T700), Stop }
+struct T700 { x: T701 }
+struct T701 { x: Option[Result[List[T702], Int]] }
+struct T702 { x: Option[T703] }
+struct T703 { x: Result[T704, Int] }
+struct T704 { x: List[T705] }
+enum T705 { Next(T706), Stop }
+struct T706 { x: T707 }
+struct T707 { x: Option[Result[List[T708], Int]] }
+struct T708 { x: Option[T709] }
+struct T709 { x: Result[T710, Int] }
+struct T710 { x: List[T711] }
+enum T711 { Next(T712), Stop }
+struct T712 { x: T713 }
+struct T713 { x: Option[Result[List[T714], Int]] }
+struct T714 { x: Option[T715] }
+struct T715 { x: Result[T716, Int] }
+struct T716 { x: List[T717] }
+enum T717 { Next(T718), Stop }
+struct T718 { x: T719 }
+struct T719 { x: Option[Result[List[T720], Int]] }
+struct T720 { x: Option[T721] }
+struct T721 { x: Result[T722, Int] }
+struct T722 { x: List[T723] }
+enum T723 { Next(T724), Stop }
+struct T724 { x: T725 }
+struct T725 { x: Option[Result[List[T726], Int]] }
+struct T726 { x: Option[T727] }
+struct T727 { x: Result[T728, Int] }
+struct T728 { x: List[T729] }
+enum T729 { Next(T730), Stop }
+struct T730 { x: T731 }
+struct T731 { x: Option[Result[List[T732], Int]] }
+struct T732 { x: Option[T733] }
+struct T733 { x: Result[T734, Int] }
+struct T734 { x: List[T735] }
+enum T735 { Next(T736), Stop }
+struct T736 { x: T737 }
+struct T737 { x: Option[Result[List[T738], Int]] }
+struct T738 { x: Option[T739] }
+struct T739 { x: Result[T740, Int] }
+struct T740 { x: List[T741] }
+enum T741 { Next(T742), Stop }
+struct T742 { x: T743 }
+struct T743 { x: Option[Result[List[T744], Int]] }
+struct T744 { x: Option[T745] }
+struct T745 { x: Result[T746, Int] }
+struct T746 { x: List[T747] }
+enum T747 { Next(T748), Stop }
+struct T748 { x: T749 }
+struct T749 { x: Option[Result[List[T750], Int]] }
+struct T750 { x: Option[T751] }
+struct T751 { x: Result[T752, Int] }
+struct T752 { x: List[T753] }
+enum T753 { Next(T754), Stop }
+struct T754 { x: T755 }
+struct T755 { x: Option[Result[List[T756], Int]] }
+struct T756 { x: Option[T757] }
+struct T757 { x: Result[T758, Int] }
+struct T758 { x: List[T759] }
+enum T759 { Next(T760), Stop }
+struct T760 { x: T761 }
+struct T761 { x: Option[Result[List[T762], Int]] }
+struct T762 { x: Option[T763] }
+struct T763 { x: Result[T764, Int] }
+struct T764 { x: List[T765] }
+enum T765 { Next(T766), Stop }
+struct T766 { x: T767 }
+struct T767 { x: Option[Result[List[T768], Int]] }
+struct T768 { x: Option[T769] }
+struct T769 { x: Result[T770, Int] }
+struct T770 { x: List[T771] }
+enum T771 { Next(T772), Stop }
+struct T772 { x: T773 }
+struct T773 { x: Option[Result[List[T774], Int]] }
+struct T774 { x: Option[T775] }
+struct T775 { x: Result[T776, Int] }
+struct T776 { x: List[T777] }
+enum T777 { Next(T778), Stop }
+struct T778 { x: T779 }
+struct T779 { x: Option[Result[List[T780], Int]] }
+struct T780 { x: Option[T781] }
+struct T781 { x: Result[T782, Int] }
+struct T782 { x: List[T783] }
+enum T783 { Next(T784), Stop }
+struct T784 { x: T785 }
+struct T785 { x: Option[Result[List[T786], Int]] }
+struct T786 { x: Option[T787] }
+struct T787 { x: Result[T788, Int] }
+struct T788 { x: List[T789] }
+enum T789 { Next(T790), Stop }
+struct T790 { x: T791 }
+struct T791 { x: Option[Result[List[T792], Int]] }
+struct T792 { x: Option[T793] }
+struct T793 { x: Result[T794, Int] }
+struct T794 { x: List[T795] }
+enum T795 { Next(T796), Stop }
+struct T796 { x: T797 }
+struct T797 { x: Option[Result[List[T798], Int]] }
+struct T798 { x: Option[T799] }
+struct T799 { x: Result[T800, Int] }
+struct T800 { x: List[T801] }
+enum T801 { Next(T802), Stop }
+struct T802 { x: T803 }
+struct T803 { x: Option[Result[List[T804], Int]] }
+struct T804 { x: Option[T805] }
+struct T805 { x: Result[T806, Int] }
+struct T806 { x: List[T807] }
+enum T807 { Next(T808), Stop }
+struct T808 { x: T809 }
+struct T809 { x: Option[Result[List[T810], Int]] }
+struct T810 { x: Option[T811] }
+struct T811 { x: Result[T812, Int] }
+struct T812 { x: List[T813] }
+enum T813 { Next(T814), Stop }
+struct T814 { x: T815 }
+struct T815 { x: Option[Result[List[T816], Int]] }
+struct T816 { x: Option[T817] }
+struct T817 { x: Result[T818, Int] }
+struct T818 { x: List[T819] }
+enum T819 { Next(T820), Stop }
+struct T820 { x: T821 }
+struct T821 { x: Option[Result[List[T822], Int]] }
+struct T822 { x: Option[T823] }
+struct T823 { x: Result[T824, Int] }
+struct T824 { x: List[T825] }
+enum T825 { Next(T826), Stop }
+struct T826 { x: T827 }
+struct T827 { x: Option[Result[List[T828], Int]] }
+struct T828 { x: Option[T829] }
+struct T829 { x: Result[T830, Int] }
+struct T830 { x: List[T831] }
+enum T831 { Next(T832), Stop }
+struct T832 { x: T833 }
+struct T833 { x: Option[Result[List[T834], Int]] }
+struct T834 { x: Option[T835] }
+struct T835 { x: Result[T836, Int] }
+struct T836 { x: List[T837] }
+enum T837 { Next(T838), Stop }
+struct T838 { x: T839 }
+struct T839 { x: Option[Result[List[T840], Int]] }
+struct T840 { x: Option[T841] }
+struct T841 { x: Result[T842, Int] }
+struct T842 { x: List[T843] }
+enum T843 { Next(T844), Stop }
+struct T844 { x: T845 }
+struct T845 { x: Option[Result[List[T846], Int]] }
+struct T846 { x: Option[T847] }
+struct T847 { x: Result[T848, Int] }
+struct T848 { x: List[T849] }
+enum T849 { Next(T850), Stop }
+struct T850 { x: T851 }
+struct T851 { x: Option[Result[List[T852], Int]] }
+struct T852 { x: Option[T853] }
+struct T853 { x: Result[T854, Int] }
+struct T854 { x: List[T855] }
+enum T855 { Next(T856), Stop }
+struct T856 { x: T857 }
+struct T857 { x: Option[Result[List[T858], Int]] }
+struct T858 { x: Option[T859] }
+struct T859 { x: Result[T860, Int] }
+struct T860 { x: List[T861] }
+enum T861 { Next(T862), Stop }
+struct T862 { x: T863 }
+struct T863 { x: Option[Result[List[T864], Int]] }
+struct T864 { x: Option[T865] }
+struct T865 { x: Result[T866, Int] }
+struct T866 { x: List[T867] }
+enum T867 { Next(T868), Stop }
+struct T868 { x: T869 }
+struct T869 { x: Option[Result[List[T870], Int]] }
+struct T870 { x: Option[T871] }
+struct T871 { x: Result[T872, Int] }
+struct T872 { x: List[T873] }
+enum T873 { Next(T874), Stop }
+struct T874 { x: T875 }
+struct T875 { x: Option[Result[List[T876], Int]] }
+struct T876 { x: Option[T877] }
+struct T877 { x: Result[T878, Int] }
+struct T878 { x: List[T879] }
+enum T879 { Next(T880), Stop }
+struct T880 { x: T881 }
+struct T881 { x: Option[Result[List[T882], Int]] }
+struct T882 { x: Option[T883] }
+struct T883 { x: Result[T884, Int] }
+struct T884 { x: List[T885] }
+enum T885 { Next(T886), Stop }
+struct T886 { x: T887 }
+struct T887 { x: Option[Result[List[T888], Int]] }
+struct T888 { x: Option[T889] }
+struct T889 { x: Result[T890, Int] }
+struct T890 { x: List[T891] }
+enum T891 { Next(T892), Stop }
+struct T892 { x: T893 }
+struct T893 { x: Option[Result[List[T894], Int]] }
+struct T894 { x: Option[T895] }
+struct T895 { x: Result[T896, Int] }
+struct T896 { x: List[T897] }
+enum T897 { Next(T898), Stop }
+struct T898 { x: T899 }
+struct T899 { x: Option[Result[List[T900], Int]] }
+struct T900 { x: Option[T901] }
+struct T901 { x: Result[T902, Int] }
+struct T902 { x: List[T903] }
+enum T903 { Next(T904), Stop }
+struct T904 { x: T905 }
+struct T905 { x: Option[Result[List[T906], Int]] }
+struct T906 { x: Option[T907] }
+struct T907 { x: Result[T908, Int] }
+struct T908 { x: List[T909] }
+enum T909 { Next(T910), Stop }
+struct T910 { x: T911 }
+struct T911 { x: Option[Result[List[T912], Int]] }
+struct T912 { x: Option[T913] }
+struct T913 { x: Result[T914, Int] }
+struct T914 { x: List[T915] }
+enum T915 { Next(T916), Stop }
+struct T916 { x: T917 }
+struct T917 { x: Option[Result[List[T918], Int]] }
+struct T918 { x: Option[T919] }
+struct T919 { x: Result[T920, Int] }
+struct T920 { x: List[T921] }
+enum T921 { Next(T922), Stop }
+struct T922 { x: T923 }
+struct T923 { x: Option[Result[List[T924], Int]] }
+struct T924 { x: Option[T925] }
+struct T925 { x: Result[T926, Int] }
+struct T926 { x: List[T927] }
+enum T927 { Next(T928), Stop }
+struct T928 { x: T929 }
+struct T929 { x: Option[Result[List[T930], Int]] }
+struct T930 { x: Option[T931] }
+struct T931 { x: Result[T932, Int] }
+struct T932 { x: List[T933] }
+enum T933 { Next(T934), Stop }
+struct T934 { x: T935 }
+struct T935 { x: Option[Result[List[T936], Int]] }
+struct T936 { x: Option[T937] }
+struct T937 { x: Result[T938, Int] }
+struct T938 { x: List[T939] }
+enum T939 { Next(T940), Stop }
+struct T940 { x: T941 }
+struct T941 { x: Option[Result[List[T942], Int]] }
+struct T942 { x: Option[T943] }
+struct T943 { x: Result[T944, Int] }
+struct T944 { x: List[T945] }
+enum T945 { Next(T946), Stop }
+struct T946 { x: T947 }
+struct T947 { x: Option[Result[List[T948], Int]] }
+struct T948 { x: Option[T949] }
+struct T949 { x: Result[T950, Int] }
+struct T950 { x: List[T951] }
+enum T951 { Next(T952), Stop }
+struct T952 { x: T953 }
+struct T953 { x: Option[Result[List[T954], Int]] }
+struct T954 { x: Option[T955] }
+struct T955 { x: Result[T956, Int] }
+struct T956 { x: List[T957] }
+enum T957 { Next(T958), Stop }
+struct T958 { x: T959 }
+struct T959 { x: Option[Result[List[T960], Int]] }
+struct T960 { x: Option[T961] }
+struct T961 { x: Result[T962, Int] }
+struct T962 { x: List[T963] }
+enum T963 { Next(T964), Stop }
+struct T964 { x: T965 }
+struct T965 { x: Option[Result[List[T966], Int]] }
+struct T966 { x: Option[T967] }
+struct T967 { x: Result[T968, Int] }
+struct T968 { x: List[T969] }
+enum T969 { Next(T970), Stop }
+struct T970 { x: T971 }
+struct T971 { x: Option[Result[List[T972], Int]] }
+struct T972 { x: Option[T973] }
+struct T973 { x: Result[T974, Int] }
+struct T974 { x: List[T975] }
+enum T975 { Next(T976), Stop }
+struct T976 { x: T977 }
+struct T977 { x: Option[Result[List[T978], Int]] }
+struct T978 { x: Option[T979] }
+struct T979 { x: Result[T980, Int] }
+struct T980 { x: List[T981] }
+enum T981 { Next(T982), Stop }
+struct T982 { x: T983 }
+struct T983 { x: Option[Result[List[T984], Int]] }
+struct T984 { x: Option[T985] }
+struct T985 { x: Result[T986, Int] }
+struct T986 { x: List[T987] }
+enum T987 { Next(T988), Stop }
+struct T988 { x: T989 }
+struct T989 { x: Option[Result[List[T990], Int]] }
+struct T990 { x: Option[T991] }
+struct T991 { x: Result[T992, Int] }
+struct T992 { x: List[T993] }
+enum T993 { Next(T994), Stop }
+struct T994 { x: T995 }
+struct T995 { x: Option[Result[List[T996], Int]] }
+struct T996 { x: Option[T997] }
+struct T997 { x: Result[T998, Int] }
+struct T998 { x: List[T999] }
+enum T999 { Next(T1000), Stop }
+struct T1000 { n: Int }
+
+function same(a: T0) -> Bool {
+    return a == a;
+}
+
+function main(out: Stdout) {
+    let head = T0 { x: None };
+    if same(head) {
+        print(out, "head");
+    }
+    print(out, "built");
+}

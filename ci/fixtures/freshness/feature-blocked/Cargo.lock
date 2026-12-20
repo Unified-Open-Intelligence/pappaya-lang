@@ -1,0 +1,14 @@
+version = 4
+
+[[package]]
+name = "freshness-feature"
+version = "0.1.0"
+dependencies = [
+ "hex",
+]
+
+[[package]]
+name = "hex"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "023b39be39e3a2da62a94feb433e91e8bcd37676fbc8bea371daf52b7a769a3e"

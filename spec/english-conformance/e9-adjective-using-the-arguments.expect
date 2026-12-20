@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0005 (E4) at e9-adjective-using-the-arguments.pap, sentence 1 (e9-adjective-using-the-arguments.pap:1:1): Each number is hot when it is the number of items in the arguments.
+message: an adjective's condition may use only it, constants, options and other adjectives, not the arguments
+control: Each number is hot when it is the number of items in (a list of 1).

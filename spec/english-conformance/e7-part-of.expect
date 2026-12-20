@@ -1,0 +1,9 @@
+rule: E7
+expect: accept
+says: Let the word be "pappaya".
+says: Say the part of the word from 0 to 3 (3 is not included).
+strict: function main(out_0: Stdout) {
+strict:     let word = "pappaya";
+strict:     print(out_0, substring(word, 0, 3));
+strict: }
+output: pap

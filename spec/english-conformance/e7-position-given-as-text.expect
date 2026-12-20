@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0116 (R1) at e7-position-given-as-text.pap, sentence 1 (e7-position-given-as-text.pap:1:1): Say the item at position "a" in (a list of 1).
+message: a position is a whole number, but this is text
+control: Say the item at position 0 in (a list of 1).

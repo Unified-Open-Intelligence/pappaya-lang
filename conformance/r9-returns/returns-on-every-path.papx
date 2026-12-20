@@ -1,0 +1,11 @@
+function pick(b: Bool) -> Int {
+    if b {
+        return 1;
+    } else {
+        return 2;
+    }
+}
+
+function main() -> List[Int] {
+    return [pick(true), pick(false)];
+}

@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-parameter-with-an-unknown-kind.pap, sentence 1 (e11-parameter-with-an-unknown-kind.pap:1:1): To show using a1 (number) and b1 (nubmer):
+message: `nubmer` is not a kind exact English knows, and changed or taken follow a parameter's kind only when the procedure changes or takes the value
+control: To show using a1 (number) and b1 (number):

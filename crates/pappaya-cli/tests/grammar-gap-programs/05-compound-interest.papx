@@ -1,0 +1,53 @@
+let BasisPointsPerYear = 450;
+
+function money(cents: Int) -> String {
+    var sign = "";
+    var whole = cents / 100;
+    var part = cents % 100;
+    if cents < 0 {
+        sign = "-";
+        whole = -whole;
+        part = -part;
+    }
+    var pad = "";
+    if part < 10 {
+        pad = "0";
+    }
+    return sign + "$" + to_string(whole) + "." + pad + to_string(part);
+}
+
+function divide_half_even(numerator: Int, denominator: Int) -> Int {
+    let quotient = numerator / denominator;
+    let rest = abs(numerator % denominator);
+    let gap = abs(denominator) - rest;
+    if rest > gap or (rest == gap and quotient % 2 != 0) {
+        if (numerator < 0) != (denominator < 0) {
+            return quotient - 1;
+        }
+        return quotient + 1;
+    }
+    return quotient;
+}
+
+function month_interest(balance_cents: Int) -> Int {
+    return divide_half_even(balance_cents * BasisPointsPerYear, 10000 * 12);
+}
+
+function main(out: Stdout) {
+    var balance = 1000000;
+    var month = 0;
+    while month < 120 {
+        balance = balance + month_interest(balance);
+        month = month + 1;
+        if month % 24 == 0 {
+            print(out, "after " + to_string(month / 12) + " years: " + money(balance));
+        }
+    }
+    print(out, "interest earned: " + money(balance - 1000000));
+    print(out, "one month on an overdraft of $10.00: " + money(month_interest(-1000)));
+    print(out, "one month on an overdraft of $4.00: " + money(month_interest(-400)));
+    print(out, "the smallest Int as money: " + money(-9223372036854775808));
+    for pair in [[5, 2], [-5, 2], [7, 2], [-7, 2], [-9223372036854775808, 120000], [1, -3], [5, -2], [-5, -2], [4, -2], [5000000000000000000, 6000000000000000000]] {
+        print(out, to_string(pair[0]) + " / " + to_string(pair[1]) + " to the nearest, ties to even: " + to_string(divide_half_even(pair[0], pair[1])));
+    }
+}

@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: E0115 (R8) at e5-for-each-over-text.pap, sentence 2 (e5-for-each-over-text.pap:2:1): For each c in the name, say c.
+message: for each needs a list, but this is text
+control: For each c in a list of the name, say c.

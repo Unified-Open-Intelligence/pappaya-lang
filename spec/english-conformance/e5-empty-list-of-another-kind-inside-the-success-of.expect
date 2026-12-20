@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind-inside-the-success-of.pap, sentence 2 (e5-empty-list-of-another-kind-inside-the-success-of.pap:2:1): Let the n (optional text) be the success of (success with (the result of get using (an empty list of numbers) and 0)).
+message: an empty list of numbers is given where a list of texts is wanted
+control: Let the n (optional text) be the success of (success with (the result of get using (an empty list of texts) and 0)).

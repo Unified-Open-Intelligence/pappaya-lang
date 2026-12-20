@@ -1,0 +1,5 @@
+To check using n (number), giving number or failure of text:
+1. If the n is 9, give back failure with "nine".
+2. Give back the n.
+Check using 9.
+Say "done".

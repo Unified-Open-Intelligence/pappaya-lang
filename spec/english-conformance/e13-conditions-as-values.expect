@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Let the hit be whether "abc" contains "a".
+says: Let the both be whether 1 is less than 2 (2 is not included) and the hit is true.
+says: If the both is true, say "yes".
+output: yes

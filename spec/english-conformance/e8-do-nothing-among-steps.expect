@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0007 (E3) at e8-do-nothing-among-steps.pap, sentence 4 (e8-do-nothing-among-steps.pap:4:1): 2. Do nothing.
+message: Do nothing is only a whole body, and here it stands beside other statements
+control: Say "b".

@@ -1,0 +1,13 @@
+function parse_age(t: String) -> Result[Int, String] {
+    match parse_int(t) {
+        Some(n) => { return Ok(n); }
+        None => { return Err("not a number: " + t); }
+    }
+}
+function main(out: Stdout) -> Result[Unit, String] {
+    let a = parse_age("7")?;
+    print(out, to_string(a));
+    let b = parse_age("x")?;
+    print(out, to_string(b));
+    return Ok(());
+}

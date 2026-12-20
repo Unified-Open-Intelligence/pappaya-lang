@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0005 (E4) at e11-case-with-an-unknown-option.pap, sentence 5 (e11-case-with-an-unknown-option.pap:5:1): 2. If it is purple, say "p".
+message: `purple` is not an option of any kind the program defines: a case names an option of the value's kind
+control: If it is green, say "p".

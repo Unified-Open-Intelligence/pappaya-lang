@@ -1,0 +1,2 @@
+Let the parts be the result of split using "a,b,c" and ",".
+Say the result of join using the parts and "-".

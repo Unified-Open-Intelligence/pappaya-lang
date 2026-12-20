@@ -1,0 +1,10 @@
+rule: E13
+expect: accept
+says: Let the u be nothing.
+says: Let the x be 4.
+says: Say the negative of the x.
+says: Say the negative of 3.
+says: Say -3.
+output: -4
+output: -3
+output: -3

@@ -1,0 +1,6 @@
+rule: E12
+input: hello
+expect: accept
+says: Work out the success of (the rest of the input).
+says: Work out the outcome of writing "b" to the file "a.txt".
+written: a.txt b

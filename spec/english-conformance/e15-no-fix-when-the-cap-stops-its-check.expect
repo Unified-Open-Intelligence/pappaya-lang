@@ -1,0 +1,107 @@
+rule: E15
+expect: refuse
+diagnostic: G0001 (E11) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 1 (e15-no-fix-when-the-cap-stops-its-check.pap:1:1): Display "hello".
+message: no form of exact English fits this sentence
+shape: Let N be V.
+shape: If C, S.
+shape: Say V.
+control: Let the missing be "hello".
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 2 (e15-no-fix-when-the-cap-stops-its-check.pap:2:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 3 (e15-no-fix-when-the-cap-stops-its-check.pap:3:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 4 (e15-no-fix-when-the-cap-stops-its-check.pap:4:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 5 (e15-no-fix-when-the-cap-stops-its-check.pap:5:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 6 (e15-no-fix-when-the-cap-stops-its-check.pap:6:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 7 (e15-no-fix-when-the-cap-stops-its-check.pap:7:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 8 (e15-no-fix-when-the-cap-stops-its-check.pap:8:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 9 (e15-no-fix-when-the-cap-stops-its-check.pap:9:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 10 (e15-no-fix-when-the-cap-stops-its-check.pap:10:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 11 (e15-no-fix-when-the-cap-stops-its-check.pap:11:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 12 (e15-no-fix-when-the-cap-stops-its-check.pap:12:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 13 (e15-no-fix-when-the-cap-stops-its-check.pap:13:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 14 (e15-no-fix-when-the-cap-stops-its-check.pap:14:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 15 (e15-no-fix-when-the-cap-stops-its-check.pap:15:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 16 (e15-no-fix-when-the-cap-stops-its-check.pap:16:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 17 (e15-no-fix-when-the-cap-stops-its-check.pap:17:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 18 (e15-no-fix-when-the-cap-stops-its-check.pap:18:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 19 (e15-no-fix-when-the-cap-stops-its-check.pap:19:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 20 (e15-no-fix-when-the-cap-stops-its-check.pap:20:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 21 (e15-no-fix-when-the-cap-stops-its-check.pap:21:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 22 (e15-no-fix-when-the-cap-stops-its-check.pap:22:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 23 (e15-no-fix-when-the-cap-stops-its-check.pap:23:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 24 (e15-no-fix-when-the-cap-stops-its-check.pap:24:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 25 (e15-no-fix-when-the-cap-stops-its-check.pap:25:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 26 (e15-no-fix-when-the-cap-stops-its-check.pap:26:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 27 (e15-no-fix-when-the-cap-stops-its-check.pap:27:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 28 (e15-no-fix-when-the-cap-stops-its-check.pap:28:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 29 (e15-no-fix-when-the-cap-stops-its-check.pap:29:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 30 (e15-no-fix-when-the-cap-stops-its-check.pap:30:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 31 (e15-no-fix-when-the-cap-stops-its-check.pap:31:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 32 (e15-no-fix-when-the-cap-stops-its-check.pap:32:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 33 (e15-no-fix-when-the-cap-stops-its-check.pap:33:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 34 (e15-no-fix-when-the-cap-stops-its-check.pap:34:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 35 (e15-no-fix-when-the-cap-stops-its-check.pap:35:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 36 (e15-no-fix-when-the-cap-stops-its-check.pap:36:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 37 (e15-no-fix-when-the-cap-stops-its-check.pap:37:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 38 (e15-no-fix-when-the-cap-stops-its-check.pap:38:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 39 (e15-no-fix-when-the-cap-stops-its-check.pap:39:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 40 (e15-no-fix-when-the-cap-stops-its-check.pap:40:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 41 (e15-no-fix-when-the-cap-stops-its-check.pap:41:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 42 (e15-no-fix-when-the-cap-stops-its-check.pap:42:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 43 (e15-no-fix-when-the-cap-stops-its-check.pap:43:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 44 (e15-no-fix-when-the-cap-stops-its-check.pap:44:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 45 (e15-no-fix-when-the-cap-stops-its-check.pap:45:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 46 (e15-no-fix-when-the-cap-stops-its-check.pap:46:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 47 (e15-no-fix-when-the-cap-stops-its-check.pap:47:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 48 (e15-no-fix-when-the-cap-stops-its-check.pap:48:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 49 (e15-no-fix-when-the-cap-stops-its-check.pap:49:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-no-fix-when-the-cap-stops-its-check.pap, sentence 50 (e15-no-fix-when-the-cap-stops-its-check.pap:50:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+stop: reading stopped after 50 refusals

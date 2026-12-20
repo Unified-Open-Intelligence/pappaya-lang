@@ -1,0 +1,7 @@
+enum Light { Red, Green }
+enum Fruit { Red, Lime }
+function main(out: Stdout) {
+    let l = Light.Red;
+    let f = Fruit.Red;
+    if l == Light.Red and f == Fruit.Red { print(out, "red"); }
+}

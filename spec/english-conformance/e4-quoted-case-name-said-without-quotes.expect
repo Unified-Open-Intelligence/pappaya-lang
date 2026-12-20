@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0005 (E4) at e4-quoted-case-name-said-without-quotes.pap, sentence 3 (e4-quoted-case-name-said-without-quotes.pap:3:1): 1. If it is some 'n', say the n.
+message: nothing named `the n` exists here: a name is made in an earlier sentence
+control: If it is some 'n', say 'n'.

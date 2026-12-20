@@ -1,0 +1,13 @@
+function grow(inout xs: List[Int]) {
+    push(inout xs, 3);
+    xs[0] = 9;
+}
+
+function main() -> List[List[Int]] {
+    var a = [1, 2];
+    let b = a;
+    var c = [a, a];
+    grow(inout a);
+    grow(inout c[1]);
+    return [a, b, c[0], c[1]];
+}

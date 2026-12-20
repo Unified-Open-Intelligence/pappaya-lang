@@ -1,0 +1,9 @@
+function main() -> List[Bool] {
+    let n = 0.0 / 0.0;
+    let one = 1.0;
+    return [
+        n == n, n != n, n < n, n <= n, n > n, n >= n,
+        n == one, n != one, n < one, n <= one, n > one, n >= one,
+        one == n, one != n, one < n, one <= n, one > n, one >= n
+    ];
+}

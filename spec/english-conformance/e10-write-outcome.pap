@@ -1,0 +1,3 @@
+Depending on the outcome of writing "x" to the file "o.txt":
+1. If it is success with anything, say "written".
+2. If it is failure with anything, say "not written".

@@ -1,0 +1,24 @@
+rule: E13
+expect: accept
+says: To check using n (number), giving (number or failure of text) or failure of text:
+says: 1. If the n is less than 0 (0 is not included), give back failure with "negative".
+says: 2. If the n is 0, give back success with (failure with "zero").
+says: 3. Give back success with the n.
+says: To show using r (number or failure of text):
+says: 1. Depending on the r:
+says: 1.1. If it is success with v, say v.
+says: 1.2. If it is failure with e, say e.
+says: The program gives back nothing or failure of text.
+says: Let the 'a' be the result of check using 5 (stopping on failure).
+says: Let the u be the result of show using the 'a'.
+says: Let the b be the result of check using 0 (stopping on failure).
+says: Show using the b.
+says: Let the c be the outcome of check using -1.
+says: Let the w be the outcome of saying "end".
+says: Let the d be the success of the c.
+says: Show using the d.
+output: 5
+output: zero
+output: end
+error: error: negative
+status: 1

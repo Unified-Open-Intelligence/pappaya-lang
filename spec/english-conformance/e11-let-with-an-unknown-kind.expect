@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-let-with-an-unknown-kind.pap, sentence 1 (e11-let-with-an-unknown-kind.pap:1:1): Let the total (nubmer) be 5.
+message: `nubmer` is not a kind exact English knows
+control: Let the total (number) be 5.

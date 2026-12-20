@@ -1,0 +1,2 @@
+The program gives back (number or failure of list of texts) or failure of text.
+Give back success with (failure with (an empty list of texts)).

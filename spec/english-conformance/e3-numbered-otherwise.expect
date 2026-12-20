@@ -1,0 +1,14 @@
+rule: E3
+expect: accept
+says: Let the x be 2.
+says: If the x is more than 0 (0 is not included):
+says: 1. If the x is 1, say "one".
+says: 1. Otherwise, say "more".
+says: Otherwise, say "none".
+strict: function main(out_0: Stdout) {
+strict:     let x = 2;
+strict:     if x > 0 {
+strict:         if x == 1 { print(out_0, "one"); } else { print(out_0, "more"); }
+strict:     } else { print(out_0, "none"); }
+strict: }
+output: more

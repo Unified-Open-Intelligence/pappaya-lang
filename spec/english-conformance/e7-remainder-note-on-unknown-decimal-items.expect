@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0003 (E5) at e7-remainder-note-on-unknown-decimal-items.pap, sentence 1 (e7-remainder-note-on-unknown-decimal-items.pap:1:1): Let the d (decimal) be (the item at position 0 in (an empty list)) divided by (the item at position 0 in (an empty list)) (the remainder is dropped).
+message: the note `(the remainder is dropped)` does not fit here: dividing decimals keeps the fraction
+control: Let the d (decimal) be (the item at position 0 in (an empty list)) divided by (the item at position 0 in (an empty list)).

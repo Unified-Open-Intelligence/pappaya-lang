@@ -1,0 +1,6 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-name-made-in-a-step-is-not-withheld-outside-it.pap, sentence 2 (e15-name-made-in-a-step-is-not-withheld-outside-it.pap:2:1): 1. Let the widget be the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-name-made-in-a-step-is-not-withheld-outside-it.pap, sentence 3 (e15-name-made-in-a-step-is-not-withheld-outside-it.pap:3:1): Say the widget.
+message: nothing named `the widget` exists here: a name is made in an earlier sentence

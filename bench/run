@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+cargo build --locked --release -p pappaya-cli -p pappaya-bench
+exec "${CARGO_TARGET_DIR:-target}/release/pappaya-bench" run "$@"

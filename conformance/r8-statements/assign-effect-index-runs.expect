@@ -1,0 +1,3 @@
+rule: R8
+expect: exit 0
+stdout: mark\n[[2]]\n

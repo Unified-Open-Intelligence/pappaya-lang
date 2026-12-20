@@ -1,0 +1,4 @@
+function main() -> Result[Unit, String] {
+    read_all(Err("stop")?);
+    return Ok(());
+}

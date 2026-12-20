@@ -1,0 +1,7 @@
+function main() {
+    let n = 1;
+    match n {
+        1 => {
+        }
+    }
+}

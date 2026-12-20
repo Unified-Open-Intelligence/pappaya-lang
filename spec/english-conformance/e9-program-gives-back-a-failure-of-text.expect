@@ -1,0 +1,9 @@
+rule: E9
+expect: accept
+says: The program gives back nothing or failure of text.
+says: Give back failure with "no input".
+strict: function main() -> Result[Unit, String] {
+strict:     return Err("no input");
+strict: }
+error: error: no input
+status: 1

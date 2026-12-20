@@ -1,0 +1,10 @@
+rule: E12
+expect: accept
+says: Each size is one of: 'Size.Small' or large.
+says: Each cup is one of: 'Cup.Small' or big.
+says: Let the s be 'Size.Small'.
+says: Let the c be big.
+says: Depending on the s:
+says: 1. If it is 'Size.Small', say "a small size".
+says: 2. If it is large, say "a large size".
+output: a small size

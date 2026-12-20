@@ -1,0 +1,3 @@
+Write "hello" to the file "note.txt".
+Read the file "note.txt" and call it the note.
+Say the note.

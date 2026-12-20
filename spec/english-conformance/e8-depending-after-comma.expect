@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0007 (E3) at e8-depending-after-comma.pap, sentence 4 (e8-depending-after-comma.pap:4:1): If the x is 1, depending on the size: if it is small, say "S"; if it is large, say "L".
+message: Depending on is never the part after a comma
+control: Depending on the size: if it is small, say "S"; if it is large, say "L".

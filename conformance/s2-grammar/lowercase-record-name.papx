@@ -1,0 +1,3 @@
+struct item { n: Int }
+
+function main() {}

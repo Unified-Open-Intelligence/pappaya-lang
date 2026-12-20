@@ -1,0 +1,9 @@
+function fail() -> Result[Int, String] {
+    return Err("value");
+}
+
+function main() -> Result[Int, String] {
+    var xs = [0];
+    xs[1] = fail()?;
+    return Ok(0);
+}

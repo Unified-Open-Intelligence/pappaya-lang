@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-word-local-beside-a-quoted-one.pap, sentence 3 (e4-word-local-beside-a-quoted-one.pap:4:1): Let the fee be 3.
+message: fee already names a constant, an option or an adjective, so it cannot name this too
+control: Let the cost be 3.

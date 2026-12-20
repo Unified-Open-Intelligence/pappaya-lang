@@ -1,0 +1,6 @@
+Depending on the outcome of renaming the file "a.txt" to "b.txt":
+1. If it is success with anything, say "renamed".
+2. If it is failure with problem:
+2.1. Depending on problem:
+2.1.1. If it is failed with path, say path followed by " is taken".
+2.1.2. Otherwise, say "not renamed".

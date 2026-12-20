@@ -1,0 +1,4 @@
+To fetch name, giving text:
+1. Ask "Name?" and call the answer the name.
+2. Give back the name.
+Say the result of fetch name (stopping on failure).

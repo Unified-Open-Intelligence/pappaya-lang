@@ -1,0 +1,14 @@
+function check(n: Int) -> Result[Int, String] {
+    if n == 9 { return Err("nine"); }
+    return Ok(n);
+}
+function load(fs: Fs, out: Stdout) -> Result[Unit, IoError] {
+    let t = read_file(fs, "a.txt")?;
+    check(9);
+    print(out, t);
+    return Ok(());
+}
+function main(fs: Fs, out: Stdout) -> Result[Unit, IoError] {
+    load(fs, out)?;
+    return Ok(());
+}

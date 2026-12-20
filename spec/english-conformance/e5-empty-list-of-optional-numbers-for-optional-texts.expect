@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-optional-numbers-for-optional-texts.pap, sentence 1 (e5-empty-list-of-optional-numbers-for-optional-texts.pap:1:1): Let the xs (list of optional texts) be an empty list of optional numbers.
+message: an empty list of optional numbers is given where a list of optional texts is wanted
+control: Let the xs (list of optional texts) be an empty list of optional texts.

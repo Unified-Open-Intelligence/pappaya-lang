@@ -1,0 +1,3 @@
+function main() -> Result[Result[Int, Bool], String] {
+    return Ok(Err("x")?);
+}

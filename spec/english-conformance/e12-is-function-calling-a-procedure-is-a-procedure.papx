@@ -1,0 +1,3 @@
+function f() -> Bool { return true; }
+function is_hot(it: Int) -> Bool { return f(); }
+function main(out: Stdout) { if is_hot(3) { print(out, "hot"); } }

@@ -1,0 +1,7 @@
+function swap(inout a: Int, inout b: Int) {
+}
+
+function main() {
+    var a = 1;
+    swap(inout a, inout a);
+}

@@ -1,0 +1,342 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Pappaya",
+  "scopeName": "source.pappaya",
+  "fileTypes": [
+    "papx"
+  ],
+  "patterns": [
+    {
+      "include": "#note-marker"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#definition"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#builtin-function"
+    },
+    {
+      "include": "#call"
+    },
+    {
+      "include": "#name"
+    },
+    {
+      "include": "#member"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "note-marker": {
+      "match": "//.*|/\\*.*|\\*/",
+      "name": "invalid.illegal.note-marker.pappaya"
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"|$",
+      "name": "string.quoted.double.pappaya",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.pappaya"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.pappaya"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\\\\[nt\"\\\\]",
+          "name": "constant.character.escape.pappaya"
+        },
+        {
+          "match": "\\\\.?",
+          "name": "invalid.illegal.escape.pappaya"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "match": "[0-9]+\\.[0-9]+",
+          "name": "constant.numeric.float.pappaya"
+        },
+        {
+          "match": "[0-9]+",
+          "name": "constant.numeric.integer.pappaya"
+        }
+      ]
+    },
+    "definition": {
+      "patterns": [
+        {
+          "match": "(function)[ \\t]+(if|else|while|for|in|match|return|function|struct|enum|let|var|inout|sink|and|or|not|true|false|once|cancellable)(?![A-Za-z0-9_])",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.pappaya"
+            },
+            "2": {
+              "name": "invalid.illegal.reserved.pappaya"
+            }
+          }
+        },
+        {
+          "match": "(function)[ \\t]+([a-z][A-Za-z0-9_]*|_[A-Za-z0-9_]+)",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.pappaya"
+            },
+            "2": {
+              "name": "entity.name.function.definition.pappaya"
+            }
+          }
+        },
+        {
+          "match": "(struct)[ \\t]+([A-Z][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.record.pappaya"
+            },
+            "2": {
+              "name": "entity.name.type.record.pappaya"
+            }
+          }
+        },
+        {
+          "match": "(enum)[ \\t]+([A-Z][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.choice.pappaya"
+            },
+            "2": {
+              "name": "entity.name.type.choice.pappaya"
+            }
+          }
+        },
+        {
+          "match": "(let)[ \\t]+([A-Z][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.constant.pappaya"
+            },
+            "2": {
+              "name": "constant.other.definition.pappaya"
+            }
+          }
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(if|else|while|for|in|match|return)(?![A-Za-z0-9_])",
+          "name": "keyword.control.pappaya"
+        },
+        {
+          "match": "(function|struct|enum|let|var)(?![A-Za-z0-9_])",
+          "name": "storage.type.pappaya"
+        },
+        {
+          "match": "(inout|sink)(?![A-Za-z0-9_])",
+          "name": "storage.modifier.mode.pappaya"
+        },
+        {
+          "match": "(and|or|not)(?![A-Za-z0-9_])",
+          "name": "keyword.operator.logical.pappaya"
+        },
+        {
+          "match": "(true|false)(?![A-Za-z0-9_])",
+          "name": "constant.language.boolean.pappaya"
+        },
+        {
+          "match": "(once|cancellable)(?![A-Za-z0-9_])",
+          "name": "invalid.illegal.reserved.pappaya"
+        },
+        {
+          "match": "_(?![A-Za-z0-9_])",
+          "name": "variable.language.wildcard.pappaya"
+        }
+      ]
+    },
+    "builtin-function": {
+      "match": "(len|chars|split_words|split|join|contains|starts_with|substring|to_lower|trim|is_digit|parse_int|to_string|push|get|checked_add|checked_sub|checked_mul|min|max|abs|clamp|read_line|read_all|print|write|read_file|write_file)([ \\t]*\\()",
+      "captures": {
+        "1": {
+          "name": "support.function.builtin.pappaya"
+        },
+        "2": {
+          "name": "punctuation.section.parens.pappaya"
+        }
+      }
+    },
+    "call": {
+      "match": "([a-z_][A-Za-z0-9_]*)([ \\t]*\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.pappaya"
+        },
+        "2": {
+          "name": "punctuation.section.parens.pappaya"
+        }
+      }
+    },
+    "name": {
+      "patterns": [
+        {
+          "match": "(Int|Float|Bool|String|Unit|List|Option|Result)(?![A-Za-z0-9_])",
+          "name": "support.type.builtin.pappaya"
+        },
+        {
+          "match": "(Stdin|Stdout|Stderr|Fs)(?![A-Za-z0-9_])",
+          "name": "support.type.handle.pappaya"
+        },
+        {
+          "match": "(IoError)(?![A-Za-z0-9_])",
+          "name": "support.type.builtin.choice.pappaya"
+        },
+        {
+          "match": "(Some|None|Ok|Err)(?![A-Za-z0-9_])",
+          "name": "support.constant.option.pappaya"
+        },
+        {
+          "match": "[A-Z][A-Z0-9_]*[A-Z0-9](?![A-Za-z0-9_])",
+          "name": "constant.other.pappaya"
+        },
+        {
+          "match": "[A-Z][A-Za-z0-9_]*(?![A-Za-z0-9_])",
+          "name": "entity.name.type.pappaya"
+        },
+        {
+          "match": "[a-z_][A-Za-z0-9_]*(?![A-Za-z0-9_])",
+          "name": "variable.other.pappaya"
+        }
+      ]
+    },
+    "member": {
+      "patterns": [
+        {
+          "match": "(\\.)[ \\t]*(?:(if|else|while|for|in|match|return)|(function|struct|enum|let|var)|(inout|sink)|(and|or|not)|(true|false)|(once|cancellable)|(_))(?![A-Za-z0-9_])",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.pappaya"
+            },
+            "2": {
+              "name": "keyword.control.pappaya"
+            },
+            "3": {
+              "name": "storage.type.pappaya"
+            },
+            "4": {
+              "name": "storage.modifier.mode.pappaya"
+            },
+            "5": {
+              "name": "keyword.operator.logical.pappaya"
+            },
+            "6": {
+              "name": "constant.language.boolean.pappaya"
+            },
+            "7": {
+              "name": "invalid.illegal.reserved.pappaya"
+            },
+            "8": {
+              "name": "variable.language.wildcard.pappaya"
+            }
+          }
+        },
+        {
+          "match": "(\\.)[ \\t]*([A-Z][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.pappaya"
+            },
+            "2": {
+              "name": "entity.name.type.option.pappaya"
+            }
+          }
+        },
+        {
+          "match": "(\\.)[ \\t]*([a-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.pappaya"
+            },
+            "2": {
+              "name": "variable.other.member.pappaya"
+            }
+          }
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "->|=>",
+          "name": "keyword.operator.arrow.pappaya"
+        },
+        {
+          "match": "==|!=|<=|>=|<|>",
+          "name": "keyword.operator.comparison.pappaya"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.pappaya"
+        },
+        {
+          "match": "[-+*/%]",
+          "name": "keyword.operator.arithmetic.pappaya"
+        },
+        {
+          "match": "\\?",
+          "name": "keyword.operator.try.pappaya"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": "[{}]",
+          "name": "punctuation.section.braces.pappaya"
+        },
+        {
+          "match": "[()]",
+          "name": "punctuation.section.parens.pappaya"
+        },
+        {
+          "match": "[\\[\\]]",
+          "name": "punctuation.section.brackets.pappaya"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.pappaya"
+        },
+        {
+          "match": ";",
+          "name": "punctuation.terminator.statement.pappaya"
+        },
+        {
+          "match": ":",
+          "name": "punctuation.separator.colon.pappaya"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.pappaya"
+        }
+      ]
+    }
+  }
+}

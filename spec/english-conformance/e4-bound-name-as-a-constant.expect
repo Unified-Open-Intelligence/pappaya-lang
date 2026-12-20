@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-bound-name-as-a-constant.pap, sentence 4 (e4-bound-name-as-a-constant.pap:4:1): 1. If it is some price, say "x".
+message: price already names a constant, an option or an adjective, so it cannot name this too
+control: If it is some cost, say "x".

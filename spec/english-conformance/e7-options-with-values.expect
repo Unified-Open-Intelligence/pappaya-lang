@@ -1,0 +1,16 @@
+rule: E7
+expect: accept
+says: Each reply is one of: spoken (text) or silent.
+says: Let the r be spoken with "hi".
+says: Depending on the r:
+says: 1. If it is spoken with words, say words.
+says: 2. If it is silent, say "...".
+strict: enum Reply { Spoken(String), Silent }
+strict: function main(out_0: Stdout) {
+strict:     let r = Reply.Spoken("hi");
+strict:     match r {
+strict:         Reply.Spoken(words) => { print(out_0, words); }
+strict:         Reply.Silent => { print(out_0, "..."); }
+strict:     }
+strict: }
+output: hi

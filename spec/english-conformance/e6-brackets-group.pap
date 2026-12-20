@@ -1,0 +1,4 @@
+Let the fee be 0.
+Let the above be whether the fee is more than 50.
+Let the below be whether the fee is less than 80.
+If (the above is true and the below is true) or the fee is 0, say "check".

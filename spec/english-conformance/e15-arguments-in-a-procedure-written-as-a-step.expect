@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0007 (E3) at e15-arguments-in-a-procedure-written-as-a-step.pap, sentence 2 (e15-arguments-in-a-procedure-written-as-a-step.pap:2:1): 1. To show:
+message: a definition is never a numbered step, and this one is written as a step
+control: If true:

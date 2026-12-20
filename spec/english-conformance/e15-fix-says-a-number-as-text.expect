@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0009 (E5) at e15-fix-says-a-number-as-text.pap, sentence 2 (e15-fix-says-a-number-as-text.pap:2:1): Say "Total: " followed by the total.
+message: followed by joins two texts, but here one side is a number
+fix: Say "Total: " followed by the total as text.

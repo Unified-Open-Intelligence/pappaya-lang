@@ -1,0 +1,17 @@
+function main(fs: Fs) -> String {
+    match read_file(fs, "gone.csv") {
+        Ok(text) => {
+            return text;
+        }
+        Err(problem) => {
+            match problem {
+                IoError.NotFound(path) => {
+                    return "missing " + path;
+                }
+                _ => {
+                    return "other";
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Each switch is one of: 'Switch.True' or off.
+says: Let the s be 'Switch.True'.
+says: If the s is 'Switch.True', say "on".
+output: on

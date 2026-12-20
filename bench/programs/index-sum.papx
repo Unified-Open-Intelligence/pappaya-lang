@@ -1,0 +1,30 @@
+function count_in(args: List[String]) -> Result[Int, String] {
+    if len(args) != 1 {
+        return Err("usage: index-sum.papx COUNT");
+    }
+    match parse_int(args[0]) {
+        Some(count) => {
+            return Ok(count);
+        }
+        None => {
+            return Err("COUNT must be a whole number");
+        }
+    }
+}
+
+function main(args: List[String]) -> Result[Int, String] {
+    let count = count_in(args)?;
+    var numbers: List[Int] = [];
+    var next = 1;
+    while next <= count {
+        push(inout numbers, next);
+        next = next + 1;
+    }
+    var sum = 0;
+    var index = 0;
+    while index < len(numbers) {
+        sum = sum + numbers[index];
+        index = index + 1;
+    }
+    return Ok(sum);
+}

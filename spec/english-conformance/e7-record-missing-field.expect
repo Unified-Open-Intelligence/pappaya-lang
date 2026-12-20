@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0110 (R1) at e7-record-missing-field.pap, sentence 2 (e7-record-missing-field.pap:2:1): Let the p be a new patient with name "Ann".
+message: a new patient needs a value for every field, and the age has none
+control: Let the p be a new patient with name "Ann" and age 30.

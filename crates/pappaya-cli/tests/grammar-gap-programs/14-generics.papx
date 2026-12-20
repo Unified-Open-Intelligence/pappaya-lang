@@ -1,0 +1,73 @@
+struct IntPair {
+    first: Int,
+    second: Int,
+}
+
+struct TextPair {
+    first: String,
+    second: String,
+}
+
+function largest_int(items: List[Int]) -> Option[Int] {
+    match get(items, 0) {
+        None => {
+            return None;
+        }
+        Some(first) => {
+            var best = first;
+            for item in items {
+                if item > best {
+                    best = item;
+                }
+            }
+            return Some(best);
+        }
+    }
+}
+
+function largest_text(items: List[String]) -> Option[String] {
+    match get(items, 0) {
+        None => {
+            return None;
+        }
+        Some(first) => {
+            var best = first;
+            for item in items {
+                if item > best {
+                    best = item;
+                }
+            }
+            return Some(best);
+        }
+    }
+}
+
+function swap_ints(pair: IntPair) -> IntPair {
+    return IntPair { first: pair.second, second: pair.first };
+}
+
+function swap_texts(pair: TextPair) -> TextPair {
+    return TextPair { first: pair.second, second: pair.first };
+}
+
+function main(out: Stdout) {
+    match largest_int([3, 41, 7]) {
+        Some(n) => {
+            print(out, "largest number: " + to_string(n));
+        }
+        None => {
+            print(out, "no numbers");
+        }
+    }
+    match largest_text(["kiwi", "plum", "apple"]) {
+        Some(word) => {
+            print(out, "largest word: " + word);
+        }
+        None => {
+            print(out, "no words");
+        }
+    }
+    let p = swap_ints(IntPair { first: 1, second: 2 });
+    let q = swap_texts(TextPair { first: "left", second: "right" });
+    print(out, to_string(p.first) + " " + to_string(p.second) + " " + q.first + " " + q.second);
+}

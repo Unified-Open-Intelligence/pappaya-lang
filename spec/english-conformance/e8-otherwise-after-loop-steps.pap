@@ -1,0 +1,4 @@
+Let the ps be a list of 1.
+For each p in the ps:
+1. If p is 1, say "a".
+Otherwise, say "b".

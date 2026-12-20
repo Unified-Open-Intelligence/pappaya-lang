@@ -1,0 +1,3 @@
+function main(out: Stdout) {
+    let again = out;
+}

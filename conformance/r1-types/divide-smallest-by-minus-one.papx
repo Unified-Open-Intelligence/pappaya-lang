@@ -1,0 +1,4 @@
+function main() -> Int {
+    let m = -9223372036854775808;
+    return m / -1;
+}

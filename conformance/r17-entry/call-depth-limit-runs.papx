@@ -1,0 +1,10 @@
+function down(n: Int) -> Int {
+    if n == 0 {
+        return 0;
+    }
+    return down(n - 1) + 1;
+}
+
+function main() -> Int {
+    return down(9998);
+}

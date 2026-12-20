@@ -1,0 +1,42 @@
+Pappaya speed and size baseline
+commit: 0ebe5f88ad908b5641d27dc5ffd4fbfcbc0934eb (clean tree)
+machine: Apple M4 Pro (Mac16,8), 14 cores
+system: macOS 27.2.1 (26B131)
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+hyperfine: hyperfine 2.0.0
+started: 2026-12-14 05:37:36 UTC
+load averages at start: 1.03 1.44 2.19
+load averages at end: 1.41 1.26 1.60
+rules: hyperfine -N, 3 warm-ups, 10 runs; a timed row is not measured above load 2.00, is noisy when (max - min) / median is above 10%, shows no work when t(2N) is under 1.5 times t(N), and is rerun after a 60 s pause at most 3 more times
+
+row build/hello-cold
+attempt 1: load 1.03; median 608.9 ms, min 602.0 ms, max 613.7 ms, standard deviation 3.228 ms, 10 runs; passed
+value: 608.9 ms
+
+row native/add
+attempt 1: load 1.02; 200000 lines: median 35.18 ms, min 34.49 ms, max 38.16 ms, standard deviation 1.090 ms, 10 runs; 400000 lines: median 68.84 ms, min 67.28 ms, max 76.37 ms, standard deviation 3.348 ms, 10 runs; noisy: spread 10.4%
+attempt 2: load 1.23; 200000 lines: median 34.20 ms, min 33.53 ms, max 37.91 ms, standard deviation 1.398 ms, 10 runs; 400000 lines: median 67.43 ms, min 66.18 ms, max 76.89 ms, standard deviation 3.130 ms, 10 runs; noisy: spread 12.8%
+attempt 3: load 1.26; 200000 lines: median 40.69 ms, min 37.08 ms, max 44.96 ms, standard deviation 2.599 ms, 10 runs; 400000 lines: median 68.98 ms, min 66.36 ms, max 75.48 ms, standard deviation 3.533 ms, 10 runs; noisy: spread 19.4%
+attempt 4: load 1.14; 200000 lines: median 35.13 ms, min 33.73 ms, max 40.24 ms, standard deviation 2.675 ms, 10 runs; 400000 lines: median 67.01 ms, min 65.34 ms, max 72.60 ms, standard deviation 2.146 ms, 10 runs; noisy: spread 18.5%
+value: rejected, not to be cited (noisy: spread 18.5%)
+
+row native/csv-total-sales
+attempt 1: load 1.14; median 2.001 ms, min 1.847 ms, max 2.372 ms, standard deviation 0.160 ms, 10 runs; noisy: spread 26.2%
+attempt 2: load 0.84; median 2.032 ms, min 1.843 ms, max 2.613 ms, standard deviation 0.280 ms, 10 runs; noisy: spread 37.9%
+attempt 3: load 1.15; median 2.092 ms, min 1.838 ms, max 2.659 ms, standard deviation 0.290 ms, 10 runs; noisy: spread 39.2%
+attempt 4: load 0.75; median 2.056 ms, min 1.867 ms, max 2.642 ms, standard deviation 0.279 ms, 10 runs; noisy: spread 37.7%
+value: rejected, not to be cited (noisy: spread 37.7%)
+
+row native/fib32
+attempt 1: load 0.75; median 10.95 ms, min 10.74 ms, max 11.95 ms, standard deviation 0.525 ms, 10 runs; noisy: spread 11.0%
+attempt 2: load 1.13; median 12.00 ms, min 11.02 ms, max 13.24 ms, standard deviation 0.770 ms, 10 runs; noisy: spread 18.5%
+attempt 3: load 1.06; median 11.04 ms, min 10.84 ms, max 12.39 ms, standard deviation 0.512 ms, 10 runs; noisy: spread 14.1%
+attempt 4: load 1.04; median 11.22 ms, min 10.90 ms, max 12.65 ms, standard deviation 0.541 ms, 10 runs; noisy: spread 15.6%
+value: rejected, not to be cited (noisy: spread 15.6%)
+
+row native/hello
+attempt 1: load 1.04; median 1.759 ms, min 1.628 ms, max 2.031 ms, standard deviation 0.136 ms, 10 runs; noisy: spread 23.0%
+attempt 2: load 1.38; median 2.019 ms, min 1.812 ms, max 2.701 ms, standard deviation 0.302 ms, 10 runs; noisy: spread 44.0%
+attempt 3: load 1.17; median 2.123 ms, min 1.836 ms, max 2.571 ms, standard deviation 0.252 ms, 10 runs; noisy: spread 34.6%
+attempt 4: load 1.41; median 2.011 ms, min 1.819 ms, max 2.612 ms, standard deviation 0.305 ms, 10 runs; noisy: spread 39.4%
+value: rejected, not to be cited (noisy: spread 39.4%)

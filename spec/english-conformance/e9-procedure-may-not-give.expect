@@ -1,0 +1,4 @@
+rule: E9
+expect: refuse
+diagnostic: E0119 (R9) at e9-procedure-may-not-give.pap, sentence 1 (e9-procedure-may-not-give.pap:1:1): To pick using n (number), giving number:
+message: pick may reach its end without giving back a number

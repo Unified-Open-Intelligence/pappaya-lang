@@ -1,0 +1,25 @@
+rule: E14
+expect: accept
+says: To check using n (number), giving number or failure of text:
+says: 1. If the n is 12, give back failure with "twelve".
+says: 2. Give back the n.
+says: To run, giving nothing or failure of text:
+says: 1. Let the v be the result of check using 12 (stopping on failure).
+says: 2. Say the v.
+says: The program gives back nothing or failure of text.
+says: Work out the result of run (stopping on failure).
+strict: function check(n: Int) -> Result[Int, String] {
+strict:     if n == 12 { return Err("twelve"); }
+strict:     return Ok(n);
+strict: }
+strict: function run(out_0: Stdout) -> Result[Unit, String] {
+strict:     let v = check(12)?;
+strict:     print(out_0, to_string(v));
+strict:     return Ok(());
+strict: }
+strict: function main(out_0: Stdout) -> Result[Unit, String] {
+strict:     run(out_0)?;
+strict:     return Ok(());
+strict: }
+error: error: twelve
+status: 1

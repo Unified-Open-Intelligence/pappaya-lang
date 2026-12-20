@@ -1,0 +1,6 @@
+function main(out: Stdout) {
+    write(out, "a");
+    write(out, "b");
+    let sum = 2 + 3;
+    print(out, to_string(sum));
+}

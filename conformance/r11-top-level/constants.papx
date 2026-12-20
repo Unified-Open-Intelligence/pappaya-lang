@@ -1,0 +1,6 @@
+let GREETING = "hi";
+let LIMIT = 3;
+
+function main() -> List[String] {
+    return [GREETING, to_string(LIMIT)];
+}

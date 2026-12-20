@@ -1,0 +1,3 @@
+function main() -> List[List[String]] {
+    return [split("", ","), split("", ""), split_words(""), split_words("  ")];
+}

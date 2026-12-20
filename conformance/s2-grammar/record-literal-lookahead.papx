@@ -1,0 +1,12 @@
+let LIMIT = 3;
+
+struct P { x: Int }
+
+function main() -> Int {
+    var y = 0;
+    if y < LIMIT {
+        y = 1;
+    }
+    let p = P { x: y };
+    return p.x;
+}

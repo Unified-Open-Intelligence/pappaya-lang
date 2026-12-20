@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-characters-in-list.pap, sentence 2 (e5-characters-in-list.pap:2:1): Say the number of characters in the xs.
+message: a list has items, not characters
+control: Say the number of items in the xs.

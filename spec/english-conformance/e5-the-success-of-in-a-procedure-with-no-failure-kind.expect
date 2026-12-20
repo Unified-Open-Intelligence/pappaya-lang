@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-the-success-of-in-a-procedure-with-no-failure-kind.pap, sentence 2 (e5-the-success-of-in-a-procedure-with-no-failure-kind.pap:2:1): 1. Give back the success of (success with (an empty list of numbers)).
+message: an empty list of numbers is given where a list of texts is wanted
+control: Give back an empty list of texts.

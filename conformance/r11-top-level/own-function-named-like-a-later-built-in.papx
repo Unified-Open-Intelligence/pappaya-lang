@@ -1,0 +1,7 @@
+function twice(n: Int) -> Int {
+    return n + 1;
+}
+
+function main(out: Stdout) {
+    print(out, to_string(twice(3)));
+}

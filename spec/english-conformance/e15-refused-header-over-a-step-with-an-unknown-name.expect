@@ -1,0 +1,7 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-refused-header-over-a-step-with-an-unknown-name.pap, sentence 2 (e15-refused-header-over-a-step-with-an-unknown-name.pap:2:1): 1. Say the missingthing.
+message: nothing named `the missingthing` exists here: a name is made in an earlier sentence
+diagnostic: G0009 (E5) at e15-refused-header-over-a-step-with-an-unknown-name.pap, sentence 1 (e15-refused-header-over-a-step-with-an-unknown-name.pap:1:1): If the number of items in "x" is 1:
+message: a text has characters, not items
+control: For each missingthing in a list of "x":

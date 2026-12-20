@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-parameter-reserved.pap, sentence 1 (e4-quoted-parameter-reserved.pap:1:1): To draw using 'once' (number):
+message: 'once' is a word the language keeps for itself, so it never names a parameter
+control: To draw using 'once_' (number):

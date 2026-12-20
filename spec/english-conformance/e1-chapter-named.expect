@@ -1,0 +1,5 @@
+rule: E1
+expect: refuse
+diagnostic: G0005 (E4) at chapter Prices, sentence 2 (e1-chapter-named.pap:3:1): Say the cost.
+message: nothing named `the cost` exists here: a name is made in an earlier sentence
+control: Say the price.

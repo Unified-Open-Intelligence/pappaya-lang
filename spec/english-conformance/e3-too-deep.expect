@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: P0008 (S3) at e3-too-deep.pap, sentence 50 (e3-too-deep.pap:50:1): 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1, say "deep".
+message: this nests more than 100 levels deep
+control: Say "deep".

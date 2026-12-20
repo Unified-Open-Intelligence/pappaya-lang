@@ -1,0 +1,8 @@
+rule: E12
+expect: accept
+says: If 1 is less than 2 (2 is not included), say "yes".
+says: Otherwise, say "no".
+strict: function main(out_0: Stdout) {
+strict:     if 1 < 2 { print(out_0, "yes"); } else { print(out_0, "no"); }
+strict: }
+output: yes

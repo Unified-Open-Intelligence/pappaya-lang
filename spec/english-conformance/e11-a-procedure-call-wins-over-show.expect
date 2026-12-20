@@ -1,0 +1,14 @@
+rule: E11
+expect: accept
+says: To show total:
+says: 1. Say "the procedure ran".
+says: Let the total be 5.
+says: Show total.
+strict: function show_total(out_0: Stdout) {
+strict:     print(out_0, "the procedure ran");
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     let total = 5;
+strict:     show_total(out_0);
+strict: }
+output: the procedure ran

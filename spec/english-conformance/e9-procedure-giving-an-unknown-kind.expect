@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0003 (E5) at e9-procedure-giving-an-unknown-kind.pap, sentence 1 (e9-procedure-giving-an-unknown-kind.pap:1:1): To make, giving blob:
+message: `blob` is not a kind exact English knows
+control: To make, giving number:

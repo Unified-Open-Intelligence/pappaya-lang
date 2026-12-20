@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-times-text-and-number.pap, sentence 1 (e7-times-text-and-number.pap:1:1): Say "a" times 2.
+message: times needs two numbers or two decimals, but here it has text and a number
+control: Say 1 times 2.

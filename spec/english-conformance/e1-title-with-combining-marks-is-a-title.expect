@@ -1,0 +1,9 @@
+rule: E1
+expect: accept
+says: # हिन्दी
+says: Say 1.
+unmapped: Say 1.
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(1));
+strict: }
+output: 1

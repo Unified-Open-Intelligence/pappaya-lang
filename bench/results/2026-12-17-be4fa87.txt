@@ -1,0 +1,15 @@
+Pappaya speed and size baseline
+commit: be4fa87b3f762658d4db55b2a9357dc01d00d1d9 (clean tree)
+machine: Apple M4 Pro (Mac16,8), 14 cores
+target: aarch64-apple-darwin
+system: macOS 27.2.1 (26B131)
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+hyperfine: hyperfine 2.0.0
+started: 2026-12-17 22:09:59 UTC
+load averages at start: 39.19 76.01 79.37
+load averages at end: 39.98 75.56 79.19
+rules: hyperfine -N; 10 timed runs, taken 2 at a time in 5 batches, each batch after as many warm-ups as fill 1 s at the pace of the faster of 2 untimed runs (at least 3, at most 2000); the two sizes of a row in ns per operation, or in times with no sizes line, are timed in turn; a timed row is not measured above load 2.00, is noisy when (max - min) / median of its 10 timed runs is above 10%, shows no work when t(2N) is under 1.5 times t(N); a row with sizes times them in turn and its value is the largest median of a size over the median of the size before; a row with a timing line is timed once, with exactly its warm-ups and runs and no untimed runs; and a timed row is rerun after a 60 s pause at most 3 more times
+
+row size/chapter-one-sum
+attempt 1: load 39.19; 546040 bytes; passed
+value: 546040 bytes

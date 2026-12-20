@@ -1,0 +1,19 @@
+rule: E5
+expect: accept
+says: To names using xs (list of numbers), giving list of texts:
+says: 1. Give back an empty list.
+says: If (an empty list) are the result of names using (an empty list), say "same".
+says: If the result of names using (an empty list) are (an empty list), say "same again".
+strict: function names(xs: List[Int]) -> List[String] {
+strict:     return [];
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     if ([] == names([])) {
+strict:         print(out_0, "same");
+strict:     }
+strict:     if (names([]) == []) {
+strict:         print(out_0, "same again");
+strict:     }
+strict: }
+output: same
+output: same again

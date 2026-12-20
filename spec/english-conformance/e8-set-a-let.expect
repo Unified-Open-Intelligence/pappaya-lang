@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: E0200 (R4) at e8-set-a-let.pap, sentence 2 (e8-set-a-let.pap:2:1): Set the x to 5.
+message: the x was made with Let, so it cannot change
+control: Let the y be 5.

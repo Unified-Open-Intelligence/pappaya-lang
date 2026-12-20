@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: E0201 (R6) at e9-changed-value-set-by-the-same-sentence.pap, sentence 5 (e9-changed-value-set-by-the-same-sentence.pap:5:1): Set the x to the result of bump using the x.
+message: this call changes the x, so the same sentence cannot also set it
+control: Let the y be the result of bump using the x.

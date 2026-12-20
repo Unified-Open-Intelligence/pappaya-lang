@@ -1,0 +1,12 @@
+rule: E12
+expect: accept
+says: The program gives back nothing or failure of text.
+says: Say "checking".
+says: Give back the success of (failure with "row 3 has no number").
+strict: function main(out_0: Stdout) -> Result[Unit, String] {
+strict:     print(out_0, "checking");
+strict:     return Err("row 3 has no number")?;
+strict: }
+output: checking
+error: error: row 3 has no number
+status: 1

@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-inline-for-each-ending-in-a-colon.pap, sentence 1 (e3-inline-for-each-ending-in-a-colon.pap:1:1): For each item in (a list of 1), say item:
+message: this loop says its step on this line, so it ends with a full stop and owns no numbered steps
+control: For each item in (a list of 1):

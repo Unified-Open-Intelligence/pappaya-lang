@@ -1,0 +1,1 @@
+[Ok([[19, 22], [43, 50]]), Err("cannot multiply 2x2 by 3x1"), Err("every row needs 2 numbers"), Err("a matrix needs at least one row"), Err("a matrix needs at least one column")]

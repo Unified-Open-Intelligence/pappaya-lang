@@ -1,0 +1,3 @@
+rule: R18
+expect: value Ok("")
+platform: unix

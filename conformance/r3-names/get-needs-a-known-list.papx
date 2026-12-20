@@ -1,0 +1,9 @@
+function main() -> Result[Int, String] {
+    match get(Ok([])?, 0) {
+        Some(z) => {
+            return Ok(z + 1);
+        }
+        None => {}
+    }
+    return Ok(7);
+}

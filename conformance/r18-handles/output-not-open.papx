@@ -1,0 +1,5 @@
+function main(out: Stdout, err: Stderr) -> Result[Unit, String] {
+    print(out, "discarded when not open");
+    print(err, "still seen");
+    return Err("done");
+}

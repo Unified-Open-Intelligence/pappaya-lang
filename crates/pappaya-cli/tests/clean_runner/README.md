@@ -1,0 +1,7 @@
+# pappaya-cli/tests/clean_runner
+
+Shared by `clean_folder.rs` and `guide.rs` through `mod clean_runner;`, so a built program is run from a clean folder the same way in both. Cargo does not build a subfolder as a test of its own.
+
+| File | What it holds |
+|---|---|
+| `mod.rs` | `outside(checkout)`, the system's temporary folder, or `/tmp` when that one is inside the checkout (as with `TMPDIR=.`), chosen by canonical path to lie outside it; `spellings(folder)`, a folder's path as given and canonical; `inside(folder, kept_out)`, which names the place in `kept_out` that a folder's canonical path lies inside, if any; and `Clean`, new folders made in one parent: the clean folder, an empty `HOME` and an empty `TMPDIR`. `Clean::new(parent, system_path)` sets the run's `PATH`: the system path given, such as `clean_folder.rs`'s `/usr/bin:/bin`, or with none, as `guide.rs` asks, one more new folder that holds only a link `sh` to `/bin/sh` (Unix only), so the run never searches a host's `/usr/bin` or `/bin`, where `rustc` might be. `Clean::command(program)` starts a program in the clean folder under `/usr/bin/env -i` with only `HOME`, `TMPDIR` and that `PATH` set and no standard input. `Clean::problems(kept_out)` runs `command -v` under that environment and names each way the clean run would prove nothing: `sh`, the control, not found; `rustc` or `pappaya` found; or one of its folders inside a place in `kept_out`. |

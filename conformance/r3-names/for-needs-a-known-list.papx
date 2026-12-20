@@ -1,0 +1,4 @@
+function main() -> Result[Int, String] {
+    for x in Ok([])? {}
+    return Ok(7);
+}

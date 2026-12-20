@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-colon-without-steps.pap, sentence 2 (e3-colon-without-steps.pap:2:1): If the x is 1:
+message: a sentence that ends with a colon owns numbered steps, and this one has none
+control: If the x is 1, say the x.

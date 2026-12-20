@@ -1,0 +1,17 @@
+enum FetchProblem { Offline, NotNumber }
+
+function fetch(ok: Bool) -> Result[Int, FetchProblem] {
+    if ok {
+        return Ok(1);
+    }
+    return Err(FetchProblem.Offline);
+}
+
+function plus_one(ok: Bool) -> Result[Int, FetchProblem] {
+    let n = fetch(ok)?;
+    return Ok(n + 1);
+}
+
+function main() -> List[Result[Int, FetchProblem]] {
+    return [plus_one(true), plus_one(false)];
+}

@@ -1,0 +1,5 @@
+function main(out: Stdout) {
+    let blue_contains_the_green = "a";
+    let red = "a";
+    if contains(red, blue_contains_the_green) { print(out, "yes"); }
+}

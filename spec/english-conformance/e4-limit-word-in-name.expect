@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0004 (E4) at e4-limit-word-in-name.pap, sentence 1 (e4-limit-word-in-name.pap:1:1): Let the most be 5.
+message: `the most` uses `most`, a limit word: exact English keeps it for limits, so a name in words cannot hold it
+control: Let the maximum be 5.

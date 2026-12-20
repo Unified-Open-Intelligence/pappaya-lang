@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0005 (E4) at e11-adjective-using-an-outcome-of-writing.pap, sentence 1 (e11-adjective-using-an-outcome-of-writing.pap:1:1): Each number is big when the outcome of writing "a" to the file "f" is 1.
+message: an adjective's condition may use only it, constants, options and other adjectives, not an outcome of writing
+control: Each number is big when it is 1.

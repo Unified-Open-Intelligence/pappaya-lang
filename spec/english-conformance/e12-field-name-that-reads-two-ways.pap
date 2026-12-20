@@ -1,0 +1,4 @@
+Each fruit is one of: apple or red apple.
+Each box has: tag (fruit) and tag red (fruit).
+Let the parcel be a new box with 'tag' red apple and 'tag_red' apple.
+Say "packed".

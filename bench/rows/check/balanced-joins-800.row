@@ -1,0 +1,6 @@
+program: bench/programs/balanced-joins-800.pap
+input: none
+command: pappaya check {program}
+unit: ms
+status: 3
+bar: under 10

@@ -1,0 +1,147 @@
+rule: E3
+expect: accept
+says: Let the x be 1.
+says: If the x is 1:
+says: 1. If the x is 1:
+says: 1.1. If the x is 1:
+says: 1.1.1. If the x is 1:
+says: 1.1.1.1. If the x is 1:
+says: 1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1:
+says: 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1, say the x.
+strict: function main(out_0: Stdout) {
+strict:     let x = 1;
+strict:     if x == 1 {
+strict:         if x == 1 {
+strict:             if x == 1 {
+strict:                 if x == 1 {
+strict:                     if x == 1 {
+strict:                         if x == 1 {
+strict:                             if x == 1 {
+strict:                                 if x == 1 {
+strict:                                     if x == 1 {
+strict:                                         if x == 1 {
+strict:                                             if x == 1 {
+strict:                                                 if x == 1 {
+strict:                                                     if x == 1 {
+strict:                                                         if x == 1 {
+strict:                                                             if x == 1 {
+strict:                                                                 if x == 1 {
+strict:                                                                     if x == 1 {
+strict:                                                                         if x == 1 {
+strict:                                                                             if x == 1 {
+strict:                                                                                 if x == 1 {
+strict:                                                                                     if x == 1 {
+strict:                                                                                         if x == 1 {
+strict:                                                                                             if x == 1 {
+strict:                                                                                                 if x == 1 {
+strict:                                                                                                     if x == 1 {
+strict:                                                                                                         if x == 1 {
+strict:                                                                                                             if x == 1 {
+strict:                                                                                                                 if x == 1 {
+strict:                                                                                                                     if x == 1 {
+strict:                                                                                                                         if x == 1 {
+strict:                                                                                                                             if x == 1 {
+strict:                                                                                                                                 if x == 1 {
+strict:                                                                                                                                     if x == 1 {
+strict:                                                                                                                                         if x == 1 {
+strict:                                                                                                                                             if x == 1 {
+strict:                                                                                                                                                 if x == 1 {
+strict:                                                                                                                                                     if x == 1 {
+strict:                                                                                                                                                         if x == 1 {
+strict:                                                                                                                                                             if x == 1 {
+strict:                                                                                                                                                                 if x == 1 {
+strict:                                                                                                                                                                     if x == 1 {
+strict:                                                                                                                                                                         if x == 1 {
+strict:                                                                                                                                                                             if x == 1 {
+strict:                                                                                                                                                                                 if x == 1 {
+strict:                                                                                                                                                                                     if x == 1 {
+strict:                                                                                                                                                                                         if x == 1 {
+strict:                                                                                                                                                                                             if x == 1 { print(out_0, to_string(x)); }
+strict:                                                                                                                                                                                         }
+strict:                                                                                                                                                                                     }
+strict:                                                                                                                                                                                 }
+strict:                                                                                                                                                                             }
+strict:                                                                                                                                                                         }
+strict:                                                                                                                                                                     }
+strict:                                                                                                                                                                 }
+strict:                                                                                                                                                             }
+strict:                                                                                                                                                         }
+strict:                                                                                                                                                     }
+strict:                                                                                                                                                 }
+strict:                                                                                                                                             }
+strict:                                                                                                                                         }
+strict:                                                                                                                                     }
+strict:                                                                                                                                 }
+strict:                                                                                                                             }
+strict:                                                                                                                         }
+strict:                                                                                                                     }
+strict:                                                                                                                 }
+strict:                                                                                                             }
+strict:                                                                                                         }
+strict:                                                                                                     }
+strict:                                                                                                 }
+strict:                                                                                             }
+strict:                                                                                         }
+strict:                                                                                     }
+strict:                                                                                 }
+strict:                                                                             }
+strict:                                                                         }
+strict:                                                                     }
+strict:                                                                 }
+strict:                                                             }
+strict:                                                         }
+strict:                                                     }
+strict:                                                 }
+strict:                                             }
+strict:                                         }
+strict:                                     }
+strict:                                 }
+strict:                             }
+strict:                         }
+strict:                     }
+strict:                 }
+strict:             }
+strict:         }
+strict:     }
+strict: }
+output: 1

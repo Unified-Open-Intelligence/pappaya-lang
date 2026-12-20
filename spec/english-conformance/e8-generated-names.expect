@@ -1,0 +1,20 @@
+rule: E8
+expect: accept
+says: Start the xs at a list of 1.
+says: Add the number of items in the xs to the xs.
+says: For each n from 1 to 2 (both ends included and worked out once), say n.
+strict: function main(out_0: Stdout) {
+strict:     var xs = [1];
+strict:     let add_1 = len(xs);
+strict:     push(inout xs, add_1);
+strict:     var next_1 = 1;
+strict:     let last_1 = 2;
+strict:     var going_1 = next_1 <= last_1;
+strict:     while going_1 {
+strict:         let n = next_1;
+strict:         print(out_0, to_string(n));
+strict:         if next_1 == last_1 { going_1 = false; } else { next_1 = next_1 + 1; }
+strict:     }
+strict: }
+output: 1
+output: 2

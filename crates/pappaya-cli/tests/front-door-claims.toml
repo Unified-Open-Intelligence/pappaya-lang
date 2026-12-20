@@ -1,0 +1,96 @@
+editions_mechanism = false
+required = [
+    "Pappaya 0.0.1 is a preview: its syntax, diagnostic codes and say-back may change before 0.1.",
+]
+refuted = [
+    "Today only strict Pappaya is built",
+    "nothing reads that English yet",
+    "It does not compile a program yet.",
+    "The English that compiles is not built yet either.",
+    "Building exact English ... in progress",
+]
+
+commands = [
+    { arguments = ["check", "draft.pap"], status = 0, stdout = "" },
+    { arguments = ["explain", "draft.pap"], status = 0, stdout = '''
+For each score from 49 to 51 (both ends included and worked out once):
+1. If score is more than 50 (50 is not included), say "pass".
+1. Otherwise, say "fail".
+''' },
+    { arguments = ["run", "draft.pap"], status = 0, stdout = "fail\nfail\npass\n" },
+    { arguments = ["check", "pass.pap"], status = 0, stdout = "" },
+    { arguments = ["explain", "pass.pap"], status = 0, stdout = '''
+For each score from 49 to 51 (both ends included and worked out once):
+1. If score is at least 50 (50 is included), say "pass".
+1. Otherwise, say "fail".
+''' },
+    { arguments = ["run", "pass.pap"], status = 0, stdout = "fail\npass\npass\n" },
+    { arguments = ["build", "pass.pap", "-o", "verdict"], status = 0, stdout = "" },
+    { arguments = ["check", "grades.pap"], status = 0, stdout = "" },
+    { arguments = ["run", "grades.pap"], status = 0, stdout = "Ann: merit\nDi: pass\nBo: fail\n" },
+    { arguments = ["check", "grades.papx"], status = 0, stdout = "" },
+    { arguments = ["run", "grades.papx"], status = 0, stdout = "Ann: merit\nDi: pass\nBo: fail\n" },
+    { arguments = ["check", "missing-option.papx"], status = 3, stdout = "" },
+    { arguments = ["build", "grades.papx"], status = 0, stdout = "" },
+    { arguments = ["explain", "grades.papx"], status = 0, stdout = '''
+The pass mark is 50.
+To grade using score (number), giving text:
+1. If the score is at least 70 (70 is included), give back "merit".
+2. If the score is at least the pass mark (the pass mark is included), give back "pass".
+3. Give back "fail".
+To report using line (text):
+1. Let the parts be the result of split words using the line.
+2. If the number of items in the parts is 0, stop.
+3. If the number of items in the parts is not 2, say "skipped: " followed by the line on standard error.
+3. Otherwise:
+3.1. Let the name be the item at position 0 in the parts (counting from 0).
+3.2. Depending on the number written in (the item at position 1 in the parts (counting from 0)):
+3.2.1. If it is some score, say the name followed by ": " followed by the result of grade using score.
+3.2.2. If it is no value, say "not a score: " followed by the line on standard error.
+Depending on the contents of the file "scores.txt":
+1. If it is success with text:
+1.1. For each line in the result of split using text and "\n", report using line.
+2. If it is failure with anything, say "cannot read scores.txt" on standard error.
+''' },
+    { arguments = ["fmt", "grades.papx"], status = 0, stdout = "" },
+    { arguments = ["fmt", "--check", "examples"], status = 1, stdout = { sha256 = "aff2719c6946126207591060cc43cc50efd27e1fcacced1a87da25c625262a6a" } },
+    { arguments = ["fmt", "examples"], status = 0, stdout = "" },
+    { arguments = ["fmt", "--stdin"], status = 0, stdout = "function main(out: Stdout) {\n    print(out, \"Hello.\");\n}\n" },
+    { arguments = ["fmt", "--check", "conformance", "examples", "spec/english-conformance"], status = 3, stdout = { sha256 = "08c471990888152983c9fee254c3b6bd7df9afa60801762a44e3539c70f62ab7" } },
+    { arguments = ["--help"], status = 0, stdout = '''
+The Pappaya language tool
+
+Usage: pappaya <COMMAND>
+
+Commands:
+  check        Check a Pappaya program (a strict `.papx` file, an exact English `.pap` file or a folder holding `main.pap`) and report diagnostics
+  run          Check, then run a Pappaya program (`.papx`, `.pap` or a folder holding `main.pap`); the arguments after it go to the program
+  build        Check a Pappaya program (a strict `.papx` file, an exact English `.pap` file or a folder holding `main.pap`), then build it into one native program with rustc
+  explain      Check a Pappaya program, then say it back in exact English: a `.pap` file with its chapter headings, a folder holding `main.pap` file by file, each under a `File:` line, or a strict `.papx` file without headings. For strict input, exit 3 without printing a program if the English cannot be checked and read back as the same program
+  fmt          Put strict Pappaya files into the one canonical layout, keeping their meaning
+  conformance  Run a conformance suite and report rule coverage
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+''' },
+    { arguments = ["conformance", "conformance"], status = 0, stdout = '''
+PASS {case_count}
+FAIL 0
+UNTESTED: none
+UNTESTED CODES: none
+''' },
+    { arguments = ["check", "example.pap"], status = 0, stdout = "" },
+    { arguments = ["check", "--json", "example.pap"], status = 0, stdout = "{\"refusals\":[]}\n" },
+    { arguments = ["run", "example.pap"], status = 0, stdout = "Hello.\n" },
+    { arguments = ["build", "example.pap"], status = 0, stdout = "" },
+    { arguments = ["check", "example.papx"], status = 0, stdout = "" },
+    { arguments = ["check", "--json", "example.papx"], status = 0, stdout = "{\"diagnostics\":[]}\n" },
+    { arguments = ["run", "example.papx"], status = 0, stdout = "Hello.\n" },
+    { arguments = ["build", "example.papx"], status = 0, stdout = "" },
+    { arguments = ["explain", "example.pap"], status = 0, stdout = "Say \"Hello.\".\n" },
+    { arguments = ["check", "said.pap"], status = 0, stdout = "" },
+    { arguments = ["build", "example.pap", "-o", "NAME"], status = 0, stdout = "" },
+    { arguments = ["build", "shop"], status = 0, stdout = "" },
+]

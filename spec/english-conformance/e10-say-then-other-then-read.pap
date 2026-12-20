@@ -1,0 +1,4 @@
+Say "Age?".
+Let the x be 1.
+Read a line and call it the reply.
+Say the reply.

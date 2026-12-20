@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0005 (E4) at e9-adjective-uses-a-local.pap, sentence 2 (e9-adjective-uses-a-local.pap:2:1): Each number is big when it is more than the limit.
+message: an adjective sees only its own value and the program's constants, and `the limit` is neither
+control: Each number is big when it is more than 5.

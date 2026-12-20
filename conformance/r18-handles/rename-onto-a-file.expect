@@ -1,0 +1,2 @@
+rule: R18
+expect: value Ok("b.txt: kept a, kept b")

@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-call-arguments-that-do-not-read.pap, sentence 3 (e11-call-arguments-that-do-not-read.pap:3:1): Greet using 1 2.
+message: `1 2` is not a value this place takes
+control: Greet using 12.

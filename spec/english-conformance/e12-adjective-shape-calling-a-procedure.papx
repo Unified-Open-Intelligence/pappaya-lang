@@ -1,0 +1,13 @@
+function is_answer(it: Int) -> Result[Int, String] {
+    return Ok(it);
+}
+
+function is_hot(it: Int) -> Bool {
+    return is_answer(it) == Ok(1);
+}
+
+function main(out: Stdout) {
+    if is_hot(1) {
+        print(out, "hot");
+    }
+}

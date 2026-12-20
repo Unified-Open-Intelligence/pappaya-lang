@@ -1,0 +1,19 @@
+name: Hidden actions
+
+on: workflow_dispatch
+
+permissions: {}
+
+jobs:
+  flow:
+    runs-on: ubuntu-24.04
+    steps:
+      - { uses: actions/checkout@v7.0.0 }
+  quoted:
+    runs-on: ubuntu-24.04
+    steps:
+      - "uses": actions/checkout@v7.0.0
+  canonical:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1

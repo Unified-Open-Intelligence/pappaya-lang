@@ -1,0 +1,100 @@
+struct Fibonacci {
+    current: Option[Int],
+    next: Option[Int],
+}
+
+function next_fibonacci(inout state: Fibonacci) -> Option[Int] {
+    let value = state.current;
+    match value {
+        None => {
+            return None;
+        }
+        Some(current) => {
+            match state.next {
+                None => {
+                    state.current = None;
+                }
+                Some(next) => {
+                    state.current = Some(next);
+                    state.next = checked_add(current, next);
+                }
+            }
+            return value;
+        }
+    }
+}
+
+function range(first: Int, last: Int) -> List[Int] {
+    var numbers: List[Int] = [];
+    if first > last {
+        return numbers;
+    }
+    var i = first;
+    push(inout numbers, i);
+    while i < last {
+        i = i + 1;
+        push(inout numbers, i);
+    }
+    return numbers;
+}
+
+function bracketed(numbers: List[Int]) -> String {
+    var words: List[String] = [];
+    for n in numbers {
+        push(inout words, to_string(n));
+    }
+    return "[" + join(words, ", ") + "]";
+}
+
+function main(out: Stdout) {
+    var squares: List[String] = [];
+    for i in range(1, 5) {
+        push(inout squares, to_string(i * i));
+    }
+    print(out, "squares: " + join(squares, " "));
+    print(out, "range(3, 2): " + bracketed(range(3, 2)));
+    print(out, "range at the top: " + bracketed(range(9223372036854775806, 9223372036854775807)));
+    var state = Fibonacci { current: Some(0), next: Some(1) };
+    var below_100: List[String] = [];
+    var going = true;
+    while going {
+        match next_fibonacci(inout state) {
+            Some(value) => {
+                if value < 100 {
+                    push(inout below_100, to_string(value));
+                } else {
+                    going = false;
+                }
+            }
+            None => {
+                going = false;
+            }
+        }
+    }
+    print(out, "fibonacci below 100: " + join(below_100, " "));
+    var every = Fibonacci { current: Some(0), next: Some(1) };
+    var count = 0;
+    var last = 0;
+    var every_value: List[String] = [];
+    var more = true;
+    while more {
+        match next_fibonacci(inout every) {
+            Some(value) => {
+                count = count + 1;
+                last = value;
+                push(inout every_value, to_string(value));
+            }
+            None => {
+                more = false;
+            }
+        }
+    }
+    print(out, to_string(count) + " fibonacci numbers fit in an Int; the last is " + to_string(last));
+    print(out, "every fibonacci number in an Int: " + join(every_value, " "));
+    let words = ["alpha", "beta", "gamma"];
+    var i = 0;
+    for word in words {
+        print(out, to_string(i) + ": " + word);
+        i = i + 1;
+    }
+}

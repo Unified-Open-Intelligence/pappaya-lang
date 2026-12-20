@@ -1,0 +1,5 @@
+rule: E14
+expect: refuse
+diagnostic: G0009 (E5) at e14-outcome-does-not-propagate.pap, sentence 6 (e14-outcome-does-not-propagate.pap:6:1): Save.
+message: this call would drop the procedure's failure unseen
+control: Work out the outcome of save.

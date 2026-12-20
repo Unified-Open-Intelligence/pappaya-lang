@@ -1,0 +1,10 @@
+rule: E13
+expect: accept
+says: To pause:
+says: 1. Do nothing.
+says: Let the x be 1.
+says: If the x is 1, say "one".
+says: Otherwise, do nothing.
+says: While the x is 2, do nothing.
+says: Pause.
+output: one

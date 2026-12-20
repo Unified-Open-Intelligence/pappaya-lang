@@ -1,0 +1,8 @@
+function main(out: Stdout) {
+    let ok = 3 > 2;
+    if ok == true { print(out, "a"); }
+    if ok != true { print(out, "b"); }
+    if not ok { print(out, "c"); }
+    if not (1 == 2) { print(out, "d"); }
+    if 1 != 2 { print(out, "e"); }
+}

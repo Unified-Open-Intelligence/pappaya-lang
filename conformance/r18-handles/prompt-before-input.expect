@@ -1,0 +1,4 @@
+rule: R18
+stdin: Ada\n
+expect: exit 0
+stdout: name? hello Ada\n

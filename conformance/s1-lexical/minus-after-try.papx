@@ -1,0 +1,7 @@
+function five() -> Result[Int, String] {
+    return Ok(5);
+}
+
+function main() -> Result[Int, String] {
+    return Ok(five()?-1);
+}

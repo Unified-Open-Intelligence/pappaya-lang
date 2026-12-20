@@ -1,0 +1,7 @@
+function main() -> Int {
+    let n = 2;
+    let s = "x";
+    var xs: List[Int] = [];
+    push(inout xs, n);
+    return len(xs) + len(s);
+}

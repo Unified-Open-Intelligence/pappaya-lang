@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at chapter Otherwise, sentence 1 (e3-heading-ends-the-steps-of-an-owner.pap:4:1): 2. Say 2.
+message: this numbered line has no sentence ending in a colon to own it

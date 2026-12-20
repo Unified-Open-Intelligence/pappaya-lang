@@ -1,0 +1,6 @@
+rule: E10
+expect: refuse
+diagnostic: G0001 (E11) at e10-rename-as.pap, sentence 1 (e10-rename-as.pap:1:1): Rename the file "a.txt" as "b.txt".
+message: no form of exact English fits this sentence
+shape: Rename the file T to U.
+control: Rename the file "a.txt" to "b.txt".

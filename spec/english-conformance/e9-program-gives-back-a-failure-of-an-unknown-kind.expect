@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0003 (E5) at e9-program-gives-back-a-failure-of-an-unknown-kind.pap, sentence 1 (e9-program-gives-back-a-failure-of-an-unknown-kind.pap:1:1): The program gives back nothing or failure of colour.
+message: `nothing or failure of colour` is not a kind exact English knows
+control: The program gives back nothing or failure of text.

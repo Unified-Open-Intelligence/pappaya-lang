@@ -1,0 +1,12 @@
+function main(input: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    write(out, "name? ");
+    match read_line(input)? {
+        Some(name) => {
+            print(out, "hello " + name);
+        }
+        None => {
+            print(out, "no name");
+        }
+    }
+    return Ok(());
+}

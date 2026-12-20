@@ -1,0 +1,5 @@
+function main(out: Stdout) -> Int {
+    write(out, "partial");
+    let big = 9223372036854775807;
+    return big + 1;
+}

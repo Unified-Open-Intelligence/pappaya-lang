@@ -1,0 +1,3 @@
+function main(fs: Fs) -> Result[Unit, IoError] {
+    return write_file(fs, "sub/notes.txt", "lost");
+}

@@ -1,0 +1,4 @@
+rule: E12
+expect: accept
+says: To 'is_hot', giving true or false:
+says: 1. Give back whether 1 is 1.

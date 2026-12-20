@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-procedure-named-like-a-built-in.pap, sentence 1 (e4-procedure-named-like-a-built-in.pap:1:1): To trim using t (text), giving text:
+message: this procedure's name is a built-in's, so it names no other procedure
+control: To clip using t (text), giving text:

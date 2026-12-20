@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0005 (E4) at e11-unknown-quoted-name.pap, sentence 2 (e11-unknown-quoted-name.pap:2:1): Say 'wordCoun'.
+message: nothing named `'wordCoun'` exists here: a name is made in an earlier sentence
+control: Say 'wordCount'.

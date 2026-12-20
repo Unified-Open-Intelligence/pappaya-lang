@@ -1,0 +1,43 @@
+name: Freshness
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: freshness
+  cancel-in-progress: false
+
+jobs:
+  freshness:
+    name: crates, toolchain and actions on the newest stable release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      CARGO_NET_RETRY: 10
+      RUSTUP_MAX_RETRIES: 10
+    steps:
+      - name: actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the toolchain rust-toolchain.toml pins, whose Cargo resolves the lockfile
+        run: |
+          rustup toolchain install
+          cargo --version
+      - name: Compare the locked crates, toolchain and actions with their newest stable releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          report="$RUNNER_TEMP/freshness.txt"
+          status=0
+          ci/freshness.sh > "$report" || status=$?
+          sed 's/^/| /' "$report"
+          printf '### Dependency freshness at %s\n\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          ci/freshness-report.sh "$status" "$report" >> "$GITHUB_STEP_SUMMARY"

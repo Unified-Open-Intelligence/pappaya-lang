@@ -1,0 +1,11 @@
+function change(sink xs: List[Int]) -> Int {
+    xs[0] = 7;
+    return xs[0];
+}
+
+function main() -> List[Int] {
+    var a = [1];
+    var b = a;
+    let c = change(sink b);
+    return [a[0], c];
+}

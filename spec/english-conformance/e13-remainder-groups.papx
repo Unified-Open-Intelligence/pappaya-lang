@@ -1,0 +1,4 @@
+function main(out: Stdout) {
+    print(out, to_string((10 / 3) % 2));
+    print(out, to_string((10 % 3) / 2));
+}

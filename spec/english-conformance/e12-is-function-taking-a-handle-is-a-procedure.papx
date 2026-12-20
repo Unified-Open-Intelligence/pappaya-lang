@@ -1,0 +1,1 @@
+function is_hot(it: Fs) -> Bool { return 1 == 1; } function main() {}

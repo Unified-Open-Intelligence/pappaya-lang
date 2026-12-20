@@ -1,0 +1,4 @@
+function main() -> Result[Result[Int, String], String] {
+    let inner: Result[Int, String] = Err("inner");
+    return Ok(inner);
+}

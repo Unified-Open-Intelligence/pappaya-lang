@@ -1,0 +1,7 @@
+rule: E10
+expect: accept
+says: Say "hello".
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, "hello");
+strict: }
+output: hello

@@ -1,0 +1,7 @@
+rule: E15
+expect: refuse
+diagnostic: G0009 (E5) at e15-two-wrong-kinds-in-a-write-in-column-order.pap, sentence 1 (e15-two-wrong-kinds-in-a-write-in-column-order.pap:1:1): Write the number of items in 1 to the file the number of characters in 2.
+message: only a list has items, and this is a number
+control: Write "1" to the file "2".
+diagnostic: G0009 (E5) at e15-two-wrong-kinds-in-a-write-in-column-order.pap, sentence 1 (e15-two-wrong-kinds-in-a-write-in-column-order.pap:1:1): Write the number of items in 1 to the file the number of characters in 2.
+message: only a text has characters, and this is a number

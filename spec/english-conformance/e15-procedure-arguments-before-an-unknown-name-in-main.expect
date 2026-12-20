@@ -1,0 +1,6 @@
+rule: E15
+expect: refuse
+diagnostic: G0007 (E3) at e15-procedure-arguments-before-an-unknown-name-in-main.pap, sentence 3 (e15-procedure-arguments-before-an-unknown-name-in-main.pap:3:1): 1. Say the number of items in the arguments.
+message: the arguments can be used only in the program's own statements
+diagnostic: G0005 (E4) at e15-procedure-arguments-before-an-unknown-name-in-main.pap, sentence 1 (e15-procedure-arguments-before-an-unknown-name-in-main.pap:1:1): Say the missingthing.
+message: nothing named `the missingthing` exists here: a name is made in an earlier sentence

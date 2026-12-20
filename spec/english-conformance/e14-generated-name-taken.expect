@@ -1,0 +1,20 @@
+rule: E14
+expect: accept
+says: Let the 'next_1' be 5.
+says: For each n from 1 to 2 (both ends included and worked out once), say n.
+says: Say the 'next_1'.
+strict: function main(out_0: Stdout) {
+strict:     let next_1 = 5;
+strict:     var next_2 = 1;
+strict:     let last_2 = 2;
+strict:     var going_2 = next_2 <= last_2;
+strict:     while going_2 {
+strict:         let n = next_2;
+strict:         print(out_0, to_string(n));
+strict:         if next_2 == last_2 { going_2 = false; } else { next_2 = next_2 + 1; }
+strict:     }
+strict:     print(out_0, to_string(next_1));
+strict: }
+output: 1
+output: 2
+output: 5

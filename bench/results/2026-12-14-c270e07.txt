@@ -1,0 +1,26 @@
+Pappaya speed and size baseline
+commit: c270e07240607cd97b6dcf5a96270985ce18fcfb (clean tree)
+machine: Apple M4 Pro (Mac16,8), 14 cores
+system: macOS 27.2.1 (26B131)
+rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+hyperfine: hyperfine 2.0.0
+started: 2026-12-14 12:38:55 UTC
+load averages at start: 0.97 1.35 1.43
+load averages at end: 1.05 1.36 1.44
+rules: hyperfine -N, as many warm-ups as fill 1 s at the pace of the faster of 2 untimed runs (at least 3, at most 2000), then 10 timed runs; a timed row is not measured above load 2.00, is noisy when (max - min) / median is above 10%, shows no work when t(2N) is under 1.5 times t(N), and is rerun after a 60 s pause at most 3 more times
+
+row native/add
+attempt 1: load 0.97; 200000 lines: median 63.53 ms, min 62.86 ms, max 64.18 ms, standard deviation 0.365 ms, 10 runs after 16 warm-ups; 400000 lines: median 107.1 ms, min 104.7 ms, max 112.5 ms, standard deviation 2.229 ms, 10 runs after 9 warm-ups; passed
+value: 0.21771771000000004 ns per operation
+
+row native/csv-total-sales
+attempt 1: load 1.05; median 1.347 ms, min 1.320 ms, max 1.435 ms, standard deviation 0.042 ms, 10 runs after 464 warm-ups; passed
+value: 1.3466254999999998 ms
+
+row native/fib32
+attempt 1: load 1.05; median 11.34 ms, min 10.73 ms, max 11.80 ms, standard deviation 0.348 ms, 10 runs after 62 warm-ups; passed
+value: 11.3445625 ms
+
+row native/hello
+attempt 1: load 1.05; median 1.311 ms, min 1.294 ms, max 1.348 ms, standard deviation 0.016 ms, 10 runs after 568 warm-ups; passed
+value: 1.3113540000000001 ms

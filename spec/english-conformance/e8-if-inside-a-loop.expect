@@ -1,0 +1,12 @@
+rule: E8
+expect: accept
+says: Let the ps be a list of 2.
+says: For each p in the ps:
+says: 1. If p is 2, say "two".
+strict: function main(out_0: Stdout) {
+strict:     let ps = [2];
+strict:     for p in ps {
+strict:         if p == 2 { print(out_0, "two"); }
+strict:     }
+strict: }
+output: two

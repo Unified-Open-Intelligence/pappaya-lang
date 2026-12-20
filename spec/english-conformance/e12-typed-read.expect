@@ -1,0 +1,6 @@
+rule: E12
+input: hello
+expect: accept
+says: Let the t (text) be the success of (the rest of the input).
+says: Say the t without a line end.
+output: hello

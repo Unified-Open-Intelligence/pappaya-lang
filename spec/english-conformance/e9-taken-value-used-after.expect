@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: E0203 (R5) at e9-taken-value-used-after.pap, sentence 5 (e9-taken-value-used-after.pap:5:1): Say the number of items in the ys.
+message: the ys was given to a procedure that takes it, so it has no value now
+control: Say the number of items in (a list of 1 and 2).

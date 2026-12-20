@@ -1,0 +1,6 @@
+struct Patient { name: String, age: Int }
+function is_young(it: Patient) -> Bool { return it.age < 6; }
+function main(out: Stdout) {
+    let p = Patient { name: "Ann", age: 4 };
+    if is_young(p) { print(out, "young"); } else { print(out, "old"); }
+}

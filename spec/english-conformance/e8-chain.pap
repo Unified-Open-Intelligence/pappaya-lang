@@ -1,0 +1,2 @@
+Let the n be 2.
+If the n is 1, say "one". Otherwise, if the n is 2, say "two". Otherwise, say "many".

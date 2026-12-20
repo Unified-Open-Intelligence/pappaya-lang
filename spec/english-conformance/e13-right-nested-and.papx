@@ -1,0 +1,7 @@
+function main(out: Stdout) {
+    let a = true;
+    let b = true;
+    let c = false;
+    if a and (b and c) { print(out, "x"); } else { print(out, "y"); }
+    if (a and b) and c { print(out, "x"); } else { print(out, "z"); }
+}

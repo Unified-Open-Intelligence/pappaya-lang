@@ -1,0 +1,6 @@
+rule: E12
+argument: x
+expect: accept
+says: Let the 'args_0' be 1.
+says: Say the number of items in the arguments plus the 'args_0'.
+output: 2

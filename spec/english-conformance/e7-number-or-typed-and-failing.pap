@@ -1,0 +1,7 @@
+To fallback, giving number or failure of text:
+1. Give back failure with "no number".
+The program gives back nothing or failure of text.
+Let the p (number) be the number written in "5", or the result of fallback (stopping on failure) if there is none.
+Say the p.
+Let the q be the number written in "x", or the result of fallback (stopping on failure) if there is none.
+Say the q.

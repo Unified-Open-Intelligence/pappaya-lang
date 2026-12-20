@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0005 (E4) at e9-adjective-using-a-procedure-result.pap, sentence 3 (e9-adjective-using-a-procedure-result.pap:4:1): Each number is hot when the result of f is true.
+message: an adjective's condition may use only it, constants, options and other adjectives, not a procedure's result
+control: Each number is hot when it is more than 0.

@@ -1,0 +1,12 @@
+rule: E4
+expect: accept
+says: To draw using '_count' (number):
+says: 1. Say the '_count'.
+says: Draw using 2.
+strict: function draw(out_0: Stdout, _count: Int) {
+strict:     print(out_0, to_string(_count));
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     draw(out_0, 2);
+strict: }
+output: 2

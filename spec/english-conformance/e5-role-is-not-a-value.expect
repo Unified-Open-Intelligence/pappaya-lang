@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-role-is-not-a-value.pap, sentence 1 (e5-role-is-not-a-value.pap:1:1): The manager is a role.
+message: a constant is one term: a number, a decimal, a text, true or false
+control: The manager is "a role".

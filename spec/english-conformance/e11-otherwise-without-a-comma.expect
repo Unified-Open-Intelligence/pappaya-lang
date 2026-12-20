@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-otherwise-without-a-comma.pap, sentence 3 (e11-otherwise-without-a-comma.pap:3:1): Otherwise say "other".
+message: a comma comes before the step, and this sentence has none
+control: Otherwise, say "other".

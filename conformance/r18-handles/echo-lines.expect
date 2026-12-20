@@ -1,0 +1,4 @@
+rule: R18
+stdin: one\r\ntwo\nthree
+expect: exit 0
+stdout: > one\n> two\n> three\n

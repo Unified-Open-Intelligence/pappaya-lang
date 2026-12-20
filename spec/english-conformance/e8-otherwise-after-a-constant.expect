@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0007 (E3) at e8-otherwise-after-a-constant.pap, sentence 3 (e8-otherwise-after-a-constant.pap:3:1): Otherwise, say "second".
+message: an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level
+control: If true is false, say "second".

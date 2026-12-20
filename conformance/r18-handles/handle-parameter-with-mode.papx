@@ -1,0 +1,6 @@
+function say(inout out: Stdout) {
+    print(out, "hi");
+}
+
+function main() {
+}

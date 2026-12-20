@@ -1,0 +1,7 @@
+program: examples/csv-total.papx
+input: bench/inputs/sales-2.5mb.csv
+input sha256: 949746fdc88d78eb053a8ceaa1cd0bed7fd9f809264e36b895e1469635453118
+command: pappaya run {program} {input} cents
+unit: ms
+bar: under 1000
+timing: 3 warm-ups, 10 runs

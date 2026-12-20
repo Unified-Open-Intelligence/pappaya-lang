@@ -1,0 +1,14 @@
+rule: E4
+expect: accept
+says: Let the x be 1.
+says: If the x is 1:
+says: 1. Let the y be 2.
+says: 2. Say the y.
+strict: function main(out_0: Stdout) {
+strict:     let x = 1;
+strict:     if x == 1 {
+strict:         let y = 2;
+strict:         print(out_0, to_string(y));
+strict:     }
+strict: }
+output: 2

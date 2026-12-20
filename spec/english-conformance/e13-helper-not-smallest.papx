@@ -1,0 +1,12 @@
+function answer_1(in_0: Stdin) -> Result[String, IoError] {
+    match read_line(in_0)? {
+        Some(line_1) => { return Ok(line_1); }
+        None => { return Err(IoError.Failed("standard input")); }
+    }
+}
+function main(in_0: Stdin, out_0: Stdout) -> Result[Unit, IoError] {
+    print(out_0, "Age?");
+    let reply = answer_1(in_0)?;
+    print(out_0, reply);
+    return Ok(());
+}

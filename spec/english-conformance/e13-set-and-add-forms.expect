@@ -1,0 +1,16 @@
+rule: E13
+expect: accept
+says: Start the t at "a".
+says: Set the t to the t followed by (2 plus 3) as text.
+says: Start the f at 1.5.
+says: Add 1.0 to the f.
+says: Start the n at 4.
+says: Add the n times 2 to the n.
+says: Let the xs be a list of 1 and 2.
+says: Let the ys be a list of 1 and 2.
+says: Let the same be whether the xs are the ys.
+says: Let the ready be whether the same is true and the xs are not (an empty list).
+says: If the ready is true and the f is more than 2.0 (2.0 is not included):
+says: 1. Let the message be the t followed by " " followed by the n as text.
+says: 2. Say the message.
+output: a5 12

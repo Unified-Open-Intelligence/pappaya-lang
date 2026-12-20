@@ -1,0 +1,16 @@
+enum FetchProblem { Offline, NotNumber }
+
+function fetch() -> Result[Int, FetchProblem] {
+    return Err(FetchProblem.Offline);
+}
+
+function main() -> Result[Int, String] {
+    match fetch() {
+        Ok(n) => {
+            return Ok(n);
+        }
+        Err(_) => {
+            return Err("offline");
+        }
+    }
+}

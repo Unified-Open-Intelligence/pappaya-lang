@@ -1,0 +1,7 @@
+To move, giving text or failure of text:
+1. Rename the file "a.txt" to "b.txt".
+2. Give back "moved".
+
+Depending on the outcome of move:
+1. If it is success with t, say t.
+2. If it is failure with anything, say "no".

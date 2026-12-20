@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0003 (E5) at e15-core-kind-is-named.pap, sentence 1 (e15-core-kind-is-named.pap:1:1): Let 'Int' be 1.
+message: 'Int' is the name of a kind built into the core, so it never names a value
+control: Let 'int' be 1.

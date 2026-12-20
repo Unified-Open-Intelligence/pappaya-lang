@@ -1,0 +1,5 @@
+function main(out: Stdout) {
+    let wordCount = 1;
+    let total_ = 2;
+    print(out, to_string(wordCount + total_));
+}

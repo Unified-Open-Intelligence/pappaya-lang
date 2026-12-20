@@ -1,0 +1,4 @@
+struct Logger { out: Stdout }
+
+function main() {
+}

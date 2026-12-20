@@ -1,0 +1,32 @@
+rule: E7
+expect: accept
+says: To fallback, giving number or failure of text:
+says: 1. Give back failure with "no number".
+says: The program gives back nothing or failure of text.
+says: Let the p (number) be the number written in "5", or (the result of fallback (stopping on failure)) if there is none.
+says: Say the p.
+says: Let the q be the number written in "x", or (the result of fallback (stopping on failure)) if there is none.
+says: Say the q.
+strict: function fallback() -> Result[Int, String] {
+strict:     return Err("no number");
+strict: }
+strict: function main(out_0: Stdout) -> Result[Unit, String] {
+strict:     var number_1 = 0;
+strict:     match parse_int("5") {
+strict:         Some(found_1) => { number_1 = found_1; }
+strict:         None => { number_1 = fallback()?; }
+strict:     }
+strict:     let p: Int = number_1;
+strict:     print(out_0, to_string(p));
+strict:     var number_2 = 0;
+strict:     match parse_int("x") {
+strict:         Some(found_2) => { number_2 = found_2; }
+strict:         None => { number_2 = fallback()?; }
+strict:     }
+strict:     let q = number_2;
+strict:     print(out_0, to_string(q));
+strict:     return Ok(());
+strict: }
+output: 5
+error: error: no number
+status: 1

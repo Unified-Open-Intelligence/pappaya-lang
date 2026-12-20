@@ -1,0 +1,9 @@
+rule: E1
+expect: accept
+says: # Greeting
+says: Say "Hello, world".
+unmapped: Say "Hello, world".
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, "Hello, world");
+strict: }
+output: Hello, world

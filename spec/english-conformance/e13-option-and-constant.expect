@@ -1,0 +1,7 @@
+rule: E13
+expect: accept
+says: The 'X' is 1.
+says: Each 'A' is one of: 'A.X' or y.
+says: Let the v be 'A.X'.
+says: If the v is 'A.X', say the 'X'.
+output: 1

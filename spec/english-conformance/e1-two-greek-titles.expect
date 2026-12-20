@@ -1,0 +1,14 @@
+rule: E1
+expect: accept
+says: # Σ
+says: Say 1.
+says: # Ω
+says: Say 2.
+unmapped: Say 1.
+unmapped: Say 2.
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(1));
+strict:     print(out_0, to_string(2));
+strict: }
+output: 1
+output: 2

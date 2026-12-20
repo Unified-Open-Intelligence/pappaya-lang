@@ -1,0 +1,2 @@
+rule: R11
+expect: error E0113

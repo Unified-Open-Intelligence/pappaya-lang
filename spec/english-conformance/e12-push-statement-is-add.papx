@@ -1,0 +1,5 @@
+function main(out: Stdout) {
+    var xs = [5];
+    push(inout xs, 1);
+    print(out, to_string(len(xs)));
+}

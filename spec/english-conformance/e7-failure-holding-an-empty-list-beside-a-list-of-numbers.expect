@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0003 (E5) at e7-failure-holding-an-empty-list-beside-a-list-of-numbers.pap, sentence 1 (e7-failure-holding-an-empty-list-beside-a-list-of-numbers.pap:1:1): Let the v be (failure with (a list of (an empty list of numbers) and (a list of 1))).
+message: nothing here keeps the kind of an empty list of numbers: only a name made with it or a place that wants a declared kind keeps it
+control: Let the v (number or failure of list of lists of numbers) be (failure with (a list of (an empty list of numbers) and (a list of 1))).

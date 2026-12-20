@@ -1,0 +1,19 @@
+rule: E3
+expect: accept
+says: Start the due at 0.
+says: Let the patients be a list of 1, 7 and 9.
+says: If the due is 0:
+says: 1. For each p in the patients:
+says: 1.1. If p is more than 5 (5 is not included), add 1 to the due.
+says: 2. Say the due.
+strict: function main(out_0: Stdout) {
+strict:     var due = 0;
+strict:     let patients = [1, 7, 9];
+strict:     if due == 0 {
+strict:         for p in patients {
+strict:             if p > 5 { due = due + 1; }
+strict:         }
+strict:         print(out_0, to_string(due));
+strict:     }
+strict: }
+output: 2

@@ -1,0 +1,54 @@
+struct Task {
+    title: String,
+    done: Bool,
+}
+
+function escape(text: String) -> String {
+    var safe = "";
+    for c in chars(text) {
+        if c == "<" {
+            safe = safe + "&lt;";
+        } else if c == ">" {
+            safe = safe + "&gt;";
+        } else if c == "&" {
+            safe = safe + "&amp;";
+        } else if c == "\"" {
+            safe = safe + "&quot;";
+        } else {
+            safe = safe + c;
+        }
+    }
+    return safe;
+}
+
+function task_item(task: Task) -> String {
+    var mark = "";
+    if task.done {
+        mark = " checked";
+    }
+    return "    <li><label><input type=\"checkbox\"" + mark + "> " + escape(task.title) + "</label></li>";
+}
+
+function screen(heading: String, tasks: List[Task]) -> String {
+    var lines = ["<main>", "  <h1>" + escape(heading) + "</h1>", "  <ul>"];
+    var left = 0;
+    for task in tasks {
+        push(inout lines, task_item(task));
+        if not task.done {
+            left = left + 1;
+        }
+    }
+    push(inout lines, "  </ul>");
+    push(inout lines, "  <p>" + to_string(left) + " of " + to_string(len(tasks)) + " left</p>");
+    push(inout lines, "</main>");
+    return join(lines, "\n");
+}
+
+function main(out: Stdout) {
+    let tasks = [
+        Task { title: "Buy milk", done: true },
+        Task { title: "Fix <script> bug", done: false },
+        Task { title: "Call Ada & Grace", done: false },
+    ];
+    print(out, screen("Today", tasks));
+}

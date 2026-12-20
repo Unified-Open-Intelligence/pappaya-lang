@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the word be "apple".
+says: If the word is less than "banana" ("banana" is not included), say "first".
+strict: function main(out_0: Stdout) {
+strict:     let word = "apple";
+strict:     if word < "banana" { print(out_0, "first"); }
+strict: }
+output: first

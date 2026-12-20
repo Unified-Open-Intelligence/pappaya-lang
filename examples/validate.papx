@@ -1,0 +1,112 @@
+function describe(problem: IoError) -> String {
+    match problem {
+        IoError.NotFound(path) => {
+            return "cannot find " + path;
+        }
+        IoError.Denied(path) => {
+            return "not allowed to read " + path;
+        }
+        IoError.NotText(path) => {
+            return path + " is not UTF-8 text";
+        }
+        IoError.Failed(path) => {
+            return "cannot read " + path;
+        }
+    }
+}
+
+struct Report {
+    rows: Int,
+    problems: Int,
+}
+
+function problem_in(line: String) -> Option[String] {
+    if contains(line, "\"") {
+        return Some("quoted cells are not supported");
+    }
+    let cells = split(line, ",");
+    if len(cells) != 3 {
+        let found = to_string(len(cells));
+        return Some("expected 3 cells (name, email, age), found " + found);
+    }
+    let name = trim(cells[0]);
+    let email = trim(cells[1]);
+    let age = trim(cells[2]);
+    if name == "" {
+        return Some("the name is empty");
+    }
+    if not contains(email, "@") {
+        return Some("\"" + email + "\" is not an email address");
+    }
+    match parse_int(age) {
+        Some(years) => {
+            if years < 0 or years > 150 {
+                let problem = "age " + age + " is outside 0 to 150";
+                return Some(problem);
+            }
+        }
+        None => {
+            return Some("age \"" + age + "\" is not a whole number");
+        }
+    }
+    return None;
+}
+
+function counted(count: Int, what: String) -> String {
+    if count == 1 {
+        return "1 " + what;
+    }
+    return to_string(count) + " " + what + "s";
+}
+
+function check_rows(rows: List[String], path: String, err: Stderr) -> Report {
+    var report = Report { rows: 0, problems: 0 };
+    var row = 1;
+    while row < len(rows) {
+        let line = trim(rows[row]);
+        if line != "" {
+            report.rows = report.rows + 1;
+            match problem_in(line) {
+                Some(problem) => {
+                    report.problems = report.problems + 1;
+                    print(err, path + ":" + to_string(row + 1) + ": " + problem);
+                }
+                None => {
+                }
+            }
+        }
+        row = row + 1;
+    }
+    return report;
+}
+
+function validate(text: String, path: String, out: Stdout, err: Stderr) -> Result[Unit, String] {
+    let rows = split(text, "\n");
+    let header = trim(rows[0]);
+    if header != "name,email,age" {
+        return Err(path + " must start with the header name,email,age");
+    }
+    let report = check_rows(rows, path, err);
+    let count = counted(report.rows, "row");
+    if report.problems > 0 {
+        let bad = to_string(report.problems) + " of " + count;
+        return Err(path + ": " + bad + " invalid");
+    }
+    print(out, path + ": " + count + ", all valid");
+    return Ok(());
+}
+
+function main(args: List[String], fs: Fs, out: Stdout, err: Stderr) -> Result[Unit, String] {
+    if len(args) != 1 {
+        return Err("usage: validate.papx FILE");
+    }
+    let path = args[0];
+    match read_file(fs, path) {
+        Ok(text) => {
+            return validate(text, path, out, err);
+        }
+        Err(problem) => {
+            return Err(describe(problem));
+        }
+    }
+}

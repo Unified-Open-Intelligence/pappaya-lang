@@ -1,0 +1,6 @@
+function main(input: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    print(out, "first");
+    let answer = read_line(input)?;
+    print(out, "second");
+    return Ok(());
+}

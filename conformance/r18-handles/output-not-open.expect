@@ -1,0 +1,4 @@
+rule: R18
+expect: exit 1
+stdout: discarded when not open\n
+stderr: still seen\nerror: done\n

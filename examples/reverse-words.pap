@@ -1,0 +1,13 @@
+To reverse using line (text), giving text:
+1. Start the reversed at "".
+2. For each word in the result of split words using the line:
+2.1. If the reversed is "", set the reversed to word.
+2.1. Otherwise, set the reversed to word followed by " " followed by the reversed.
+3. Give back the reversed.
+
+Read the rest of the input and call it the text.
+Let the lines be the result of split using the text and "\n".
+Let the last be the number of items in the lines minus 1.
+For each i from 0 to the last:
+1. Let the line be the item at position i in the lines.
+2. If i is not the last or the line is not "", say the result of reverse using the line.

@@ -1,0 +1,14 @@
+rule: E8
+expect: accept
+says: Let the n be 3.
+says: Depending on the n:
+says: 1. Otherwise, say "other".
+says: 2. If it is 3, say "three".
+strict: function main(out_0: Stdout) {
+strict:     let n = 3;
+strict:     match n {
+strict:         _ => { print(out_0, "other"); }
+strict:         3 => { print(out_0, "three"); }
+strict:     }
+strict: }
+output: other

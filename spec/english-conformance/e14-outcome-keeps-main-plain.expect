@@ -1,0 +1,15 @@
+rule: E14
+expect: accept
+says: To fetch:
+says: 1. Read the file "a.txt" and call it the text.
+says: Work out the outcome of fetch.
+says: Say "done".
+strict: function fetch(fs_0: Fs) -> Result[Unit, IoError] {
+strict:     let text = read_file(fs_0, "a.txt")?;
+strict:     return Ok(());
+strict: }
+strict: function main(out_0: Stdout, fs_0: Fs) {
+strict:     fetch(fs_0);
+strict:     print(out_0, "done");
+strict: }
+output: done

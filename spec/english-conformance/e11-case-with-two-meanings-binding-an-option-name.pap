@@ -1,0 +1,6 @@
+Each size is one of: small or big.
+
+Let the s be small.
+Depending on the s:
+1. If it is failure with small, if true and true or false, say 1.
+2. Otherwise, say 2.

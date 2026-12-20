@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0100 (R1) at e10-contents-of-a-number.pap, sentence 1 (e10-contents-of-a-number.pap:1:1): Depending on the contents of the file 5:
+message: this place needs text, but the value here is a number
+control: Depending on the contents of the file "5":

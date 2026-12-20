@@ -1,0 +1,21 @@
+function main(fs: Fs) -> Result[String, IoError] {
+    write_file(fs, "a.txt", "kept a")?;
+    write_file(fs, "b.txt", "kept b")?;
+    match rename_file(fs, "a.txt", "b.txt") {
+        Ok(_) => {
+            return Ok("renamed");
+        }
+        Err(problem) => {
+            match problem {
+                IoError.Failed(path) => {
+                    return Ok(
+                        path + ": " + read_file(fs, "a.txt")? + ", " + read_file(fs, "b.txt")?
+                    );
+                }
+                _ => {
+                    return Err(problem);
+                }
+            }
+        }
+    }
+}

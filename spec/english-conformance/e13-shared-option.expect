@@ -1,0 +1,8 @@
+rule: E13
+expect: accept
+says: Each light is one of: 'Light.Red' or green.
+says: Each fruit is one of: 'Fruit.Red' or lime.
+says: Let the l be 'Light.Red'.
+says: Let the f be 'Fruit.Red'.
+says: If the l is 'Light.Red' and the f is 'Fruit.Red', say "red".
+output: red

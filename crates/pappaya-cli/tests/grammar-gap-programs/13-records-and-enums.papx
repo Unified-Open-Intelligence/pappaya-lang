@@ -1,0 +1,45 @@
+struct Person {
+    name: String,
+    phone: String,
+}
+
+enum Loan {
+    Available,
+    OnLoan(Person, Int),
+    Lost,
+}
+
+struct Book {
+    title: String,
+    loan: Loan,
+}
+
+function status(book: Book, today: Int) -> String {
+    match book.loan {
+        Loan.Available => {
+            return book.title + " is on the shelf";
+        }
+        Loan.OnLoan(who, due) => {
+            if due < today {
+                return book.title + " is overdue; call " + who.name + " on " + who.phone;
+            }
+            return book.title + " is with " + who.name + " until day " + to_string(due);
+        }
+        Loan.Lost => {
+            return book.title + " is lost";
+        }
+    }
+}
+
+function main(out: Stdout) {
+    let ada = Person { name: "Ada", phone: "555-0100" };
+    var books = [
+        Book { title: "Dune", loan: Loan.Available },
+        Book { title: "Emma", loan: Loan.OnLoan(ada, 12) },
+        Book { title: "Ulysses", loan: Loan.Lost },
+    ];
+    books[0].loan = Loan.OnLoan(Person { name: "Grace", phone: "555-0199" }, 20);
+    for book in books {
+        print(out, status(book, 15));
+    }
+}

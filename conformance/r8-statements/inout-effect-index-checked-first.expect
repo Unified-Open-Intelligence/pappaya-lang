@@ -1,0 +1,3 @@
+rule: R8
+expect: abort R0002
+stdout:

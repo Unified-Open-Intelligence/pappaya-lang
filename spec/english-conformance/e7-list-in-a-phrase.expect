@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0003 (E5) at e7-list-in-a-phrase.pap, sentence 1 (e7-list-in-a-phrase.pap:1:1): Say the number of items in a list of 1 and 2.
+message: `the number of items in a list of 1 and 2` does not read as one value
+control: Say the number of items in (a list of 1 and 2).

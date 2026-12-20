@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind.pap, sentence 2 (e5-empty-list-of-another-kind.pap:2:1): Set the xs to an empty list of texts.
+message: an empty list of texts is given where a list of numbers is wanted
+control: Set the xs to an empty list of numbers.

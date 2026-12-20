@@ -1,0 +1,22 @@
+rule: E10
+file: a.txt hi
+file: b.txt old
+expect: accept
+says: Depending on the outcome of renaming the file "a.txt" to "b.txt":
+says: 1. If it is success with anything, say "renamed".
+says: 2. If it is failure with problem:
+says: 2.1. Depending on problem:
+says: 2.1.1. If it is failed with path, say path followed by " is taken".
+says: 2.1.2. Otherwise, say "not renamed".
+strict: function main(out_0: Stdout, fs_0: Fs) {
+strict:     match rename_file(fs_0, "a.txt", "b.txt") {
+strict:         Ok(_) => { print(out_0, "renamed"); }
+strict:         Err(problem) => {
+strict:             match problem {
+strict:                 IoError.Failed(path) => { print(out_0, path + " is taken"); }
+strict:                 _ => { print(out_0, "not renamed"); }
+strict:             }
+strict:         }
+strict:     }
+strict: }
+output: b.txt is taken

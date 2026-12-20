@@ -1,0 +1,7 @@
+rule: E13
+expect: accept
+says: Each box has: xs (list of numbers).
+says: Start the b at a new box with xs (a list of 1 and 2).
+says: Set the item at position 1 in (the xs of the b) (counting from 0) to 5.
+says: Say the item at position 1 in (the xs of the b) (counting from 0).
+output: 5

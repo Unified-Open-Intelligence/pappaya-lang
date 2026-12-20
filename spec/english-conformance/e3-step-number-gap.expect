@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-step-number-gap.pap, sentence 4 (e3-step-number-gap.pap:4:1): 3. Say "b".
+message: steps count up by one from 1 under their owner, and this step stands where 2. belongs

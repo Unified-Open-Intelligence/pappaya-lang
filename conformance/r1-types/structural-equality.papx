@@ -1,0 +1,5 @@
+struct P { x: Int }
+
+function main() -> List[Bool] {
+    return [P { x: 1 } == P { x: 1 }, [1, 2] != [1, 2], "a" < "b", "b" > "B"];
+}

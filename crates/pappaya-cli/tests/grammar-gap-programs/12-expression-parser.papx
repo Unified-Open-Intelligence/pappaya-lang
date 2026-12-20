@@ -1,0 +1,181 @@
+enum Token {
+    Number(Int),
+    Plus,
+    Minus,
+    Times,
+    Divide,
+    Open,
+    Close,
+}
+
+function expects_operand(found: List[Token]) -> Bool {
+    match get(found, len(found) - 1) {
+        Some(last) => {
+            match last {
+                Token.Number(_) => {
+                    return false;
+                }
+                Token.Close => {
+                    return false;
+                }
+                _ => {
+                    return true;
+                }
+            }
+        }
+        None => {
+            return true;
+        }
+    }
+}
+
+function tokens(text: String) -> Result[List[Token], String] {
+    let letters = chars(text);
+    var found: List[Token] = [];
+    var i = 0;
+    while i < len(letters) {
+        let c = letters[i];
+        let signed = c == "-" and i + 1 < len(letters) and is_digit(letters[i + 1]) and expects_operand(found);
+        if is_digit(c) or signed {
+            var digits = "";
+            if signed {
+                digits = "-";
+                i = i + 1;
+            }
+            while i < len(letters) and is_digit(letters[i]) {
+                digits = digits + letters[i];
+                i = i + 1;
+            }
+            match parse_int(digits) {
+                Some(n) => {
+                    push(inout found, Token.Number(n));
+                }
+                None => {
+                    return Err("number too large: " + digits);
+                }
+            }
+        } else {
+            if c == "+" {
+                push(inout found, Token.Plus);
+            } else if c == "-" {
+                push(inout found, Token.Minus);
+            } else if c == "*" {
+                push(inout found, Token.Times);
+            } else if c == "/" {
+                push(inout found, Token.Divide);
+            } else if c == "(" {
+                push(inout found, Token.Open);
+            } else if c == ")" {
+                push(inout found, Token.Close);
+            } else if c != " " {
+                return Err("unexpected " + c + " at " + to_string(i));
+            }
+            i = i + 1;
+        }
+    }
+    return Ok(found);
+}
+
+function fits(result: Option[Int]) -> Result[Int, String] {
+    match result {
+        Some(n) => {
+            return Ok(n);
+        }
+        None => {
+            return Err("the result does not fit in an Int");
+        }
+    }
+}
+
+function primary(items: List[Token], inout at: Int) -> Result[Int, String] {
+    match get(items, at) {
+        Some(token) => {
+            at = at + 1;
+            match token {
+                Token.Number(n) => {
+                    return Ok(n);
+                }
+                Token.Minus => {
+                    let inner = primary(items, inout at)?;
+                    return fits(checked_sub(0, inner));
+                }
+                Token.Open => {
+                    let inside = sum(items, inout at)?;
+                    if get(items, at) != Some(Token.Close) {
+                        return Err("missing )");
+                    }
+                    at = at + 1;
+                    return Ok(inside);
+                }
+                _ => {
+                    return Err("expected a number");
+                }
+            }
+        }
+        None => {
+            return Err("unexpected end");
+        }
+    }
+}
+
+function product(items: List[Token], inout at: Int) -> Result[Int, String] {
+    var value = primary(items, inout at)?;
+    while get(items, at) == Some(Token.Times) or get(items, at) == Some(Token.Divide) {
+        let operator = get(items, at);
+        at = at + 1;
+        let right = primary(items, inout at)?;
+        if operator == Some(Token.Times) {
+            value = fits(checked_mul(value, right))?;
+        } else if right == 0 {
+            return Err("division by zero");
+        } else if right == -1 {
+            value = fits(checked_sub(0, value))?;
+        } else {
+            value = value / right;
+        }
+    }
+    return Ok(value);
+}
+
+function sum(items: List[Token], inout at: Int) -> Result[Int, String] {
+    var value = product(items, inout at)?;
+    while get(items, at) == Some(Token.Plus) or get(items, at) == Some(Token.Minus) {
+        let operator = get(items, at);
+        at = at + 1;
+        let right = product(items, inout at)?;
+        if operator == Some(Token.Plus) {
+            value = fits(checked_add(value, right))?;
+        } else {
+            value = fits(checked_sub(value, right))?;
+        }
+    }
+    return Ok(value);
+}
+
+function evaluate(text: String) -> Result[Int, String] {
+    let items = tokens(text)?;
+    var at = 0;
+    let value = sum(items, inout at)?;
+    if at != len(items) {
+        return Err("extra input after position " + to_string(at));
+    }
+    return Ok(value);
+}
+
+function main() -> List[Result[Int, String]] {
+    return [
+        evaluate("2 * (3 + 4) - 10 / 5"),
+        evaluate("-(8 - 10) * 7"),
+        evaluate("1 / (2 - 2)"),
+        evaluate("3 + x"),
+        evaluate("(1 + 2"),
+        evaluate("-9223372036854775808"),
+        evaluate("9223372036854775807 + 1"),
+        evaluate("-9223372036854775808 - 1"),
+        evaluate("3037000500 * 3037000500"),
+        evaluate("-9223372036854775808 / -1"),
+        evaluate("-(-9223372036854775808)"),
+        evaluate("9223372036854775808"),
+        evaluate("2 - 3 * -4"),
+    ];
+}

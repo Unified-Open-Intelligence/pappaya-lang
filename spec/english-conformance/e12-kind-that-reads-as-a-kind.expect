@@ -1,0 +1,7 @@
+rule: E12
+expect: accept
+says: Each 'OptionalNumber' has: n (number).
+says: Let the o (optional number) be no value.
+says: Let the b be a new 'OptionalNumber' with n 1.
+says: Say the n of the b.
+output: 1

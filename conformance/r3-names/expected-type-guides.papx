@@ -1,0 +1,5 @@
+function main() -> Option[Int] {
+    var o: Option[Int] = None;
+    o = Some(4);
+    return o;
+}

@@ -1,0 +1,9 @@
+rule: E2
+expect: refuse
+diagnostic: G0005 (E4) at e2-title-outside-text.pap, sentence 1 (e2-title-outside-text.pap:1:1): Let the doctor be dr.
+message: nothing named `dr` exists here: a name is made in an earlier sentence
+diagnostic: G0001 (E11) at e2-title-outside-text.pap, sentence 2 (e2-title-outside-text.pap:1:23): cho.
+message: no form of exact English fits this sentence
+shape: Let N be V.
+shape: If C, S.
+shape: Say V.

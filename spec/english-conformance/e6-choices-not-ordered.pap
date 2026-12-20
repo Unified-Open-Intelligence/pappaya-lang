@@ -1,0 +1,3 @@
+Each size is one of: small or large.
+Let the s be small.
+If the s is less than large, say "x".

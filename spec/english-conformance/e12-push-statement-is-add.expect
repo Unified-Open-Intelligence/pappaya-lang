@@ -1,0 +1,6 @@
+rule: E12
+expect: accept
+says: Start the xs at a list of 5.
+says: Add 1 to the xs.
+says: Say the number of items in the xs.
+output: 2

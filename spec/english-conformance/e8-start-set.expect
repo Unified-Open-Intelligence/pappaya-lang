@@ -1,0 +1,11 @@
+rule: E8
+expect: accept
+says: Start the x at 1.
+says: Set the x to 5.
+says: Say the x.
+strict: function main(out_0: Stdout) {
+strict:     var x = 1;
+strict:     x = 5;
+strict:     print(out_0, to_string(x));
+strict: }
+output: 5

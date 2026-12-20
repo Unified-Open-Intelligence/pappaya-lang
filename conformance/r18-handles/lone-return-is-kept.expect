@@ -1,0 +1,4 @@
+rule: R18
+stdin: x\r
+expect: exit 0
+stdout: 2\n

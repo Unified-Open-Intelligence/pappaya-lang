@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: E0200 (R4) at e9-parameter-cannot-change.pap, sentence 2 (e9-parameter-cannot-change.pap:2:1): 1. Add 1 to the n.
+message: the n is a parameter its procedure only reads, so it cannot change
+control: Let the increment be the n plus 1.

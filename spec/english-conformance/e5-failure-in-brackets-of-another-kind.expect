@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-failure-in-brackets-of-another-kind.pap, sentence 2 (e5-failure-in-brackets-of-another-kind.pap:2:1): Give back success with (failure with (an empty list of numbers)).
+message: an empty list of numbers is given where a list of texts is wanted
+control: Give back success with (failure with (an empty list of texts)).

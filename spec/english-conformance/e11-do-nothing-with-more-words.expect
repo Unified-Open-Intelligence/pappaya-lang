@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-do-nothing-with-more-words.pap, sentence 1 (e11-do-nothing-with-more-words.pap:1:1): Do nothing now.
+message: `now` comes after the end of the form Do nothing, which takes nothing more
+control: Do nothing.

@@ -1,0 +1,5 @@
+function main() {
+    for x in [1] {
+        x = 2;
+    }
+}

@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-name-for-a-value.pap, sentence 1 (e4-quoted-name-for-a-value.pap:1:1): Let 'Total' be 1.
+message: 'Total' starts with a capital letter, and a quoted name for a value starts with a small letter or _
+control: Let 'total' be 1.

@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0003 (E5) at e7-part-of-wrong-note.pap, sentence 2 (e7-part-of-wrong-note.pap:2:1): Say the part of the word from 0 to 3 (3 is included).
+message: the note `(3 is included)` does not fit `the part of the word from 0 to 3 (3 is included)`
+control: Say the part of the word from 0 to 3 (3 is not included).

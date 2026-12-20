@@ -1,0 +1,7 @@
+function rename_file(from: String, to: String) -> String {
+    return from + " to " + to;
+}
+
+function main() -> String {
+    return rename_file("a.txt", "b.txt");
+}

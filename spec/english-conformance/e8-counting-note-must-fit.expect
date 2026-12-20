@@ -1,0 +1,8 @@
+rule: E8
+expect: refuse
+diagnostic: G0003 (E5) at e8-counting-note-must-fit.pap, sentence 1 (e8-counting-note-must-fit.pap:1:1): For each n from 1 to 3 (nothing runs because 1 is more than 3), say n.
+message: the note `(nothing runs because 1 is more than 3)` does not fit `3 (nothing runs because 1 is more than 3)`
+diagnostic: G0003 (E5) at e8-counting-note-must-fit.pap, sentence 2 (e8-counting-note-must-fit.pap:2:1): For each n from 3 to 1 (both ends included and worked out once), say n.
+message: the note `(both ends included and worked out once)` does not fit `1 (both ends included and worked out once)`
+diagnostic: G0003 (E5) at e8-counting-note-must-fit.pap, sentence 3 (e8-counting-note-must-fit.pap:3:1): For each n from 3 to 1 (nothing runs because 3 is more than 2), say n.
+message: the note `(nothing runs because 3 is more than 2)` does not fit `1 (nothing runs because 3 is more than 2)`

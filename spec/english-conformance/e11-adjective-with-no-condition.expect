@@ -1,0 +1,8 @@
+rule: E11
+expect: refuse
+diagnostic: G0001 (E11) at e11-adjective-with-no-condition.pap, sentence 1 (e11-adjective-with-no-condition.pap:1:1): Each number is big.
+message: an adjective is a kind, the adjective's words, when, and a condition
+shape: Each K is one of: O1, O2 or O3.
+shape: Each K has: F1 (K1), F2 (K2) and F3 (K3).
+shape: Each K is W when C.
+control: Each number is big when it is more than 5.

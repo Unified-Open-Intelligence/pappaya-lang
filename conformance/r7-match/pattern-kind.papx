@@ -1,0 +1,9 @@
+function main() {
+    let n = 1;
+    match n {
+        Some(x) => {
+        }
+        _ => {
+        }
+    }
+}

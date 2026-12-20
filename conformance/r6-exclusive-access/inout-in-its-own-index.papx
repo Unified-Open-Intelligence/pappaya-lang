@@ -1,0 +1,8 @@
+function bump(inout n: Int) {
+    n = n + 1;
+}
+
+function main() {
+    var xs = [0];
+    bump(inout xs[xs[0]]);
+}

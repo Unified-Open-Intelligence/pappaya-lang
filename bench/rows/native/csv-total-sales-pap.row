@@ -1,0 +1,4 @@
+program: bench/programs/csv-total.pap
+input: examples/data/sales.csv
+command: {binary} {input} cents
+unit: ms

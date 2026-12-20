@@ -1,0 +1,14 @@
+rule: E8
+expect: accept
+says: For each n from 9223372036854775807 to 9223372036854775807 (both ends included and worked out once), say "once".
+strict: function main(out_0: Stdout) {
+strict:     var next_1 = 9223372036854775807;
+strict:     let last_1 = 9223372036854775807;
+strict:     var going_1 = next_1 <= last_1;
+strict:     while going_1 {
+strict:         let n = next_1;
+strict:         print(out_0, "once");
+strict:         if next_1 == last_1 { going_1 = false; } else { next_1 = next_1 + 1; }
+strict:     }
+strict: }
+output: once

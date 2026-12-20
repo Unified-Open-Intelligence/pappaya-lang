@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-greater-than-with-and-and-or.pap, sentence 2 (e11-greater-than-with-and-and-or.pap:2:1): If the total is greater than 3 and the total is 5 or the total is 1, say "x".
+message: this sentence has more than one meaning
+reading: If (the total is greater than 3 and the total is 5) or the total is 1, say "x".
+reading: If the total is greater than 3 and (the total is 5 or the total is 1), say "x".
+control: If (the total is greater than 3 and the total is 5) or the total is 1, say "x".

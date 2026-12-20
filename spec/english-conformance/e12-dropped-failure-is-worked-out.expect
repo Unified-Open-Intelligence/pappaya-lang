@@ -1,0 +1,12 @@
+rule: E12
+file: a.txt hi
+expect: accept
+says: To check using n (number), giving number or failure of text:
+says: 1. If the n is 9, give back failure with "nine".
+says: 2. Give back the n.
+says: To load:
+says: 1. Read the file "a.txt" and call it the t.
+says: 2. Work out the outcome of check using 9.
+says: 3. Say the t.
+says: Work out the result of load (stopping on failure).
+output: hi

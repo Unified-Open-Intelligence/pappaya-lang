@@ -1,0 +1,4 @@
+rule: E13
+expect: accept
+says: Let the u be the outcome of saying "ok".
+output: ok

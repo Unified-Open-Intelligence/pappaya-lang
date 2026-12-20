@@ -1,0 +1,11 @@
+function main(out: Stdout) {
+    var xs = [1, 2, 3];
+    var i = 0;
+    let value = xs[i + 1] + 10;
+    xs[i + 1] = value;
+    var xss: List[List[Int]] = [[1], [2]];
+    let updated = xs[i + 1];
+    push(inout xss[len(xs) - 2], updated);
+    print(out, to_string(xs[1]));
+    print(out, to_string(len(xss[1])));
+}

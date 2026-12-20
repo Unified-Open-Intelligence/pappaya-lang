@@ -1,0 +1,3 @@
+function main() -> List[Float] {
+    return [-0.25, 1.5];
+}

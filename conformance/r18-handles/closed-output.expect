@@ -1,0 +1,4 @@
+rule: R18
+closed: stdout
+expect: abort R0005
+at: 2:5

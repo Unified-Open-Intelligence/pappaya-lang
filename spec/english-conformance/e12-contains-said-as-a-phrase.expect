@@ -1,0 +1,9 @@
+rule: E12
+expect: accept
+says: Let the hit be whether "abc" contains "a".
+says: If the hit is true, say "yes".
+strict: function main(out_0: Stdout) {
+strict:     let hit = contains("abc", "a");
+strict:     if hit { print(out_0, "yes"); }
+strict: }
+output: yes

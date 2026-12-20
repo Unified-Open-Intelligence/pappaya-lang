@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: E0100 (R1) at e8-set-an-item-to-text.pap, sentence 2 (e8-set-an-item-to-text.pap:2:1): Set the item at position 0 in the xs to "a".
+message: this place needs a number, but the value here is text
+control: Set the item at position 0 in the xs to 1.

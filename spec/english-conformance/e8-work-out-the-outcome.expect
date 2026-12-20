@@ -1,0 +1,19 @@
+rule: E8
+expect: accept
+says: To check using n (number), giving nothing or failure of text:
+says: 1. If the n is more than 3 (3 is not included), give back failure with "big".
+says: The program gives back nothing or failure of text.
+says: Work out the outcome of check using 5.
+says: Work out the result of check using 1 (stopping on failure).
+says: Say "done".
+strict: function check(n: Int) -> Result[Unit, String] {
+strict:     if n > 3 { return Err("big"); }
+strict:     return Ok(());
+strict: }
+strict: function main(out_0: Stdout) -> Result[Unit, String] {
+strict:     check(5);
+strict:     check(1)?;
+strict:     print(out_0, "done");
+strict:     return Ok(());
+strict: }
+output: done

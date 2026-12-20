@@ -1,0 +1,5 @@
+rule: E12
+expect: accept
+says: Each 'InvoiceNumber' has no fields.
+says: Say "a".
+output: a

@@ -1,0 +1,4 @@
+function main() -> Result[Int, String] {
+    let n = Err("closed")? % false;
+    return Ok(n);
+}

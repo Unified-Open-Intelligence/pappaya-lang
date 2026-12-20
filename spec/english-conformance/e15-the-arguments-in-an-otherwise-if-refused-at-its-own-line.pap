@@ -1,0 +1,4 @@
+To show:
+1. If true:
+1.1. Say 1.
+1. Otherwise, if the number of items in the arguments is 0, say 2.

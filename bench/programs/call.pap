@@ -1,0 +1,14 @@
+To fib using n (number), giving number:
+1. If the n is less than 2 (2 is not included), give back the n.
+2. Give back the result of fib using (the n minus 1) plus the result of fib using (the n minus 2).
+The program gives back number or failure of io error.
+Start the sum at 0.
+Start the reading at true.
+While the reading is true:
+1. Depending on the success of (the next line of the input):
+1.1. If it is some line:
+1.1.1. Depending on the number written in line:
+1.1.1.1. If it is some n, add the result of fib using n to the sum.
+1.1.1.2. If it is no value, give back -1.
+1.2. If it is no value, set the reading to false.
+Give back the sum.

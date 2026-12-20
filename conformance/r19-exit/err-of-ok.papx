@@ -1,0 +1,3 @@
+function main() -> Result[Int, Result[Int, String]] {
+    return Err(Ok(1));
+}

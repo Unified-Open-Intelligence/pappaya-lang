@@ -1,0 +1,5 @@
+rule: E12
+expect: refuse
+diagnostic: G0003 (E5) at e12-program-result-kind-with-an-article.pap, sentence 1 (e12-program-result-kind-with-an-article.pap:1:1): The program gives back a number.
+message: `a number` is not a kind exact English knows
+control: The program gives back number.

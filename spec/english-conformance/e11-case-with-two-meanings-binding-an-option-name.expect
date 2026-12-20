@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-case-with-two-meanings-binding-an-option-name.pap, sentence 4 (e11-case-with-two-meanings-binding-an-option-name.pap:5:1): 1. If it is failure with small, if true and true or false, say 1.
+message: this case has more than one meaning
+reading: 1. If it is failure with small, if (true and true) or false, say 1.
+reading: 1. If it is failure with small, if true and (true or false), say 1.
+control: If it is small, if (true and true) or false, say 1.

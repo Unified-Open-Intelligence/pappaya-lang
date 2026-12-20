@@ -1,0 +1,13 @@
+rule: E13
+expect: accept
+says: Start the xs at a list of 1, 2 and 3.
+says: Start the i at 0.
+says: Let the value be the item at position (the i plus 1) in the xs (counting from 0) plus 10.
+says: Set the item at position (the i plus 1) in the xs (counting from 0) to the value.
+says: Start the xss (list of lists of numbers) at a list of (a list of 1) and (a list of 2).
+says: Let the updated be the item at position (the i plus 1) in the xs (counting from 0).
+says: Push using (the item at position (the number of items in the xs minus 2) in the xss (counting from 0)) and the updated.
+says: Say the item at position 1 in the xs (counting from 0).
+says: Say the number of items in (the item at position 1 in the xss (counting from 0)).
+output: 12
+output: 2

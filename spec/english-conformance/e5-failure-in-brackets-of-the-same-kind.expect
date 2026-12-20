@@ -1,0 +1,8 @@
+rule: E5
+expect: accept
+says: The program gives back (number or failure of list of texts) or failure of text.
+says: Give back success with (failure with (an empty list)).
+strict: function main() -> Result[Result[Int, List[String]], String] {
+strict:     return Ok(Err([]));
+strict: }
+output: Err([])

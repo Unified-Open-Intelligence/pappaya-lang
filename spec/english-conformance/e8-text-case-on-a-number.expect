@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: E0118 (R7) at e8-text-case-on-a-number.pap, sentence 2 (e8-text-case-on-a-number.pap:2:1): 1. If it is "a", say "x".
+message: this case is text, but the value it depends on is a number
+control: If it is 1, say "x".

@@ -1,0 +1,8 @@
+rule: E12
+expect: accept
+says: Each status is one of: 'Status.Missing' (text) or here.
+says: Let the s be 'Status.Missing' with "x".
+says: Depending on the s:
+says: 1. If it is 'Status.Missing' with x, say x.
+says: 2. If it is here, say "here".
+output: x

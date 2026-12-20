@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0005 (E4) at e4-unknown-name.pap, sentence 1 (e4-unknown-name.pap:1:1): Say the total.
+message: nothing named `the total` exists here: a name is made in an earlier sentence
+control: Say "total".

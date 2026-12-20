@@ -1,0 +1,4 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-underscore.pap, sentence 1 (e4-quoted-underscore.pap:1:1): Let '_' be 1.
+message: '_' is not one name: a quoted name for a value is one word of letters, digits and _, starting with a small letter, or with _ and at least one more of them

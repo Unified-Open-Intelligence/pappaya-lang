@@ -1,0 +1,3 @@
+function main(args: List[String]) -> Int {
+    return len(args);
+}

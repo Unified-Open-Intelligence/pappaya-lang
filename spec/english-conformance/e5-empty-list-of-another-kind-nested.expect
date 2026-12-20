@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind-nested.pap, sentence 1 (e5-empty-list-of-another-kind-nested.pap:1:1): Let the shelves (list of lists of numbers) be a list of (an empty list of texts).
+message: an empty list of texts is given where a list of numbers is wanted
+control: Let the shelves (list of lists of numbers) be a list of (an empty list of numbers).

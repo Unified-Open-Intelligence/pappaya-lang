@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-otherwise-with-two-meanings.pap, sentence 2 (e11-otherwise-with-two-meanings.pap:1:17): Otherwise, if true and true or false, say 2.
+message: this sentence has more than one meaning
+reading: Otherwise, if (true and true) or false, say 2.
+reading: Otherwise, if true and (true or false), say 2.
+control: Otherwise, if (true and true) or false, say 2.

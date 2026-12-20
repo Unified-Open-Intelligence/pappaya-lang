@@ -1,0 +1,12 @@
+rule: E14
+expect: accept
+says: To double using n (number), giving number:
+says: 1. Give back the n times 2.
+says: Say the result of double using 4.
+strict: function double(n: Int) -> Int {
+strict:     return n * 2;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(double(4)));
+strict: }
+output: 8

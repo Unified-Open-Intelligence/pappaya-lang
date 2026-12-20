@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: P0008 (S3) at e3-too-deep-joined.pap, sentence 49 (e3-too-deep-joined.pap:49:1): 1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1. If the x is 1, say "a" followed by "b".
+message: this nests more than 100 levels deep: its 1st "followed by" takes it to level 101
+control: Say "ab".

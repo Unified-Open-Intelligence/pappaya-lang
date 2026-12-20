@@ -1,0 +1,5 @@
+struct A { x: Int }
+
+enum A { B }
+
+function main() {}

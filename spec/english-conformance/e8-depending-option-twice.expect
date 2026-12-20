@@ -1,0 +1,18 @@
+rule: E8
+expect: accept
+says: Each size is one of: small or large.
+says: Let the size be small.
+says: Depending on the size:
+says: 1. If it is small, say "a".
+says: 2. If it is small, say "b".
+says: 3. If it is large, say "c".
+strict: enum Size { Small, Large }
+strict: function main(out_0: Stdout) {
+strict:     let size = Size.Small;
+strict:     match size {
+strict:         Size.Small => { print(out_0, "a"); }
+strict:         Size.Small => { print(out_0, "b"); }
+strict:         Size.Large => { print(out_0, "c"); }
+strict:     }
+strict: }
+output: a

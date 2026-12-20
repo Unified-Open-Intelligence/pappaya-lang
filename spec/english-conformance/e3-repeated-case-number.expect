@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-repeated-case-number.pap, sentence 4 (e3-repeated-case-number.pap:4:1): 1. Otherwise, say 2.
+message: steps count up by one from 1 under their owner, and this step stands where 2. belongs

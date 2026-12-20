@@ -1,0 +1,10 @@
+The program gives back nothing or failure of text.
+
+If the number of items in the arguments is not 1, give back failure with "give one number".
+Let the word be the item at position 0 in the arguments.
+Depending on the number written in the word:
+1. If it is some n:
+1.1. For each i from 1 to 10:
+1.1.1. Let the factors be n as text followed by " x " followed by i as text.
+1.1.2. Say the factors followed by " = " followed by (n times i) as text.
+2. If it is no value, give back failure with ("not a number: " followed by the word).

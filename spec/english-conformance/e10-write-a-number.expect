@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0100 (R1) at e10-write-a-number.pap, sentence 1 (e10-write-a-number.pap:1:1): Write 5 to the file "a.txt".
+message: this place needs text, but the value here is a number
+control: Write 5 as text to the file "a.txt".

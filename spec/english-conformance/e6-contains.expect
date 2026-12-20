@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the reply be "I have a swollen face".
+says: If the reply contains "swollen", say "urgent".
+strict: function main(out_0: Stdout) {
+strict:     let reply = "I have a swollen face";
+strict:     if contains(reply, "swollen") { print(out_0, "urgent"); }
+strict: }
+output: urgent

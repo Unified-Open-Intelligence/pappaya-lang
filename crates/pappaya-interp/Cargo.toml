@@ -1,0 +1,17 @@
+[package]
+name = "pappaya-interp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pappaya-diag = { path = "../pappaya-diag" }
+pappaya-resolved = { path = "../pappaya-resolved" }
+pappaya-rt = { path = "../pappaya-rt" }
+pappaya-syntax = { path = "../pappaya-syntax" }
+
+[dev-dependencies]
+pappaya-check = { path = "../pappaya-check" }
+serde_json.workspace = true

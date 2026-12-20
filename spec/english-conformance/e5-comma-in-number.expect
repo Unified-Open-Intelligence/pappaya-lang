@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-comma-in-number.pap, sentence 1 (e5-comma-in-number.pap:1:1): Let the x be 1,200.
+message: `1,200` is not a number exact English reads: a whole number has no commas
+control: Let the x be 1200.

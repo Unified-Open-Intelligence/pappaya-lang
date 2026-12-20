@@ -1,0 +1,2 @@
+rule: S1
+expect: value [4, -1]

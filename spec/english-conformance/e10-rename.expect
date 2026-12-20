@@ -1,0 +1,15 @@
+rule: E10
+file: a.txt hi
+expect: accept
+says: Rename the file "a.txt" to "b.txt".
+says: Read the file "b.txt" and call it the note.
+says: Say the note.
+strict: function main(out_0: Stdout, fs_0: Fs) -> Result[Unit, IoError] {
+strict:     rename_file(fs_0, "a.txt", "b.txt")?;
+strict:     let note = read_file(fs_0, "b.txt")?;
+strict:     print(out_0, note);
+strict:     return Ok(());
+strict: }
+output: hi
+written: b.txt hi
+gone: a.txt

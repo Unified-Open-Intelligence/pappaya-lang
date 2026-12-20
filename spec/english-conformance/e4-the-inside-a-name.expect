@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-the-inside-a-name.pap, sentence 1 (e4-the-inside-a-name.pap:1:1): Let the blue the green be 1.
+message: `the blue the green` cannot name something new: a new name is "the" and words, none of them a reserved word, a number or a limit word
+control: Let the blue green be 1.

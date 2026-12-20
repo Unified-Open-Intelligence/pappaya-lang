@@ -1,0 +1,23 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 1 (e15-ten-refusals-under-the-cap.pap:1:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+control: Let the missing be 1.
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 2 (e15-ten-refusals-under-the-cap.pap:2:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 3 (e15-ten-refusals-under-the-cap.pap:3:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 4 (e15-ten-refusals-under-the-cap.pap:4:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 5 (e15-ten-refusals-under-the-cap.pap:5:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 6 (e15-ten-refusals-under-the-cap.pap:6:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 7 (e15-ten-refusals-under-the-cap.pap:7:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 8 (e15-ten-refusals-under-the-cap.pap:8:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 9 (e15-ten-refusals-under-the-cap.pap:9:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-ten-refusals-under-the-cap.pap, sentence 10 (e15-ten-refusals-under-the-cap.pap:10:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence

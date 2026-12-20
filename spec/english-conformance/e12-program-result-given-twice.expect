@@ -1,0 +1,5 @@
+rule: E12
+expect: refuse
+diagnostic: G0006 (E4) at e12-program-result-given-twice.pap, sentence 2 (e12-program-result-given-twice.pap:2:1): The program gives back number.
+message: the program's result is already given in an earlier sentence
+control: The answer is 1.

@@ -1,0 +1,67 @@
+function zeros(rows: Int, columns: Int) -> List[List[Int]] {
+    var matrix: List[List[Int]] = [];
+    var r = 0;
+    while r < rows {
+        var row: List[Int] = [];
+        var c = 0;
+        while c < columns {
+            push(inout row, 0);
+            c = c + 1;
+        }
+        push(inout matrix, row);
+        r = r + 1;
+    }
+    return matrix;
+}
+
+function columns_of(m: List[List[Int]]) -> Result[Int, String] {
+    if len(m) == 0 {
+        return Err("a matrix needs at least one row");
+    }
+    let width = len(m[0]);
+    if width == 0 {
+        return Err("a matrix needs at least one column");
+    }
+    for row in m {
+        if len(row) != width {
+            return Err("every row needs " + to_string(width) + " numbers");
+        }
+    }
+    return Ok(width);
+}
+
+function shape(m: List[List[Int]]) -> String {
+    return to_string(len(m)) + "x" + to_string(len(m[0]));
+}
+
+function multiply(a: List[List[Int]], b: List[List[Int]]) -> Result[List[List[Int]], String] {
+    let inner = columns_of(a)?;
+    let columns = columns_of(b)?;
+    if inner != len(b) {
+        return Err("cannot multiply " + shape(a) + " by " + shape(b));
+    }
+    var product = zeros(len(a), columns);
+    var i = 0;
+    while i < len(a) {
+        var j = 0;
+        while j < columns {
+            var sum = 0;
+            var k = 0;
+            while k < inner {
+                sum = sum + a[i][k] * b[k][j];
+                k = k + 1;
+            }
+            product[i][j] = sum;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+    return Ok(product);
+}
+
+function main() -> List[Result[List[List[Int]], String]] {
+    let a = [[1, 2], [3, 4]];
+    let b = [[5, 6], [7, 8]];
+    let c = [[1], [2], [3]];
+    return [multiply(a, b), multiply(a, c), multiply(a, [[1, 2], [3]]), multiply([], b), multiply([[]], [[1]])];
+}

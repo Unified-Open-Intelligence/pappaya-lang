@@ -1,0 +1,7 @@
+function pick(b: Bool) -> Int {
+    if b {
+        return 1;
+    }
+}
+
+function main() {}

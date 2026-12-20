@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0112 (R3) at e7-is-with-an-empty-list-on-its-right-side.pap, sentence 1 (e7-is-with-an-empty-list-on-its-right-side.pap:1:1): If (failure with (a list of 1)) is (failure with (an empty list of numbers)), say "same".
+message: the kind of this value cannot be worked out
+control: If (a list of 1) is (an empty list of numbers), say "same".

@@ -1,0 +1,4 @@
+Each basket has: items (list of numbers).
+Start the b at a new basket with items (an empty list).
+Add 3 to the items of the b.
+Say the number of items in (the items of the b).

@@ -1,0 +1,17 @@
+function name(n: Int) -> String {
+    match n {
+        1 => {
+            return "one";
+        }
+        _ => {
+            return "other";
+        }
+        2 => {
+            return "two";
+        }
+    }
+}
+
+function main() -> List[String] {
+    return [name(1), name(2), name(3)];
+}

@@ -1,0 +1,14 @@
+rule: E12
+expect: accept
+says: Start the 'next_2' at 1.
+says: Let the 'last_2' be 2.
+says: Start the 'going_2' at whether the 'next_2' is at most the 'last_2' (the 'last_2' is included).
+says: While the 'going_2' is true:
+says: 1. Let the n be the 'next_2'.
+says: 2. Say the n.
+says: 3. If the 'next_2' is the 'last_2', set the 'going_2' to false.
+says: 3. Otherwise, add 1 to the 'next_2'.
+says: For each m from 5 to 5 (both ends included and worked out once), say m.
+output: 1
+output: 2
+output: 5

@@ -1,0 +1,4 @@
+program: examples/csv-total.papx
+input: examples/data/sales.csv
+command: {binary} {input} cents
+unit: ms

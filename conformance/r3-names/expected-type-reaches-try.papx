@@ -1,0 +1,4 @@
+function main() -> Result[Int, String] {
+    let n: Int = Ok(7)?;
+    return Ok(n);
+}

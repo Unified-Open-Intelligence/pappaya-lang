@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-name-invalid.pap, sentence 1 (e4-quoted-name-invalid.pap:1:1): Let the 'word count' be 5.
+message: `'word count'` is not a quoted name: the quotes hold one name, spelled as the strict code spells it
+control: Let the 'word_count' be 5.

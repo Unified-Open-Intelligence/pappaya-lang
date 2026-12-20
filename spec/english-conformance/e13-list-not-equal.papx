@@ -1,0 +1,5 @@
+function main(out: Stdout) {
+    let xs = [1, 2];
+    if xs != [1, 2] { print(out, "differ"); } else { print(out, "same"); }
+    if xs == [1, 2] { print(out, "equal"); }
+}

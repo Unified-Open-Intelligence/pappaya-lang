@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-procedure-upper-main.pap, sentence 1 (e4-quoted-procedure-upper-main.pap:1:1): To 'Main':
+message: 'Main' starts with a capital letter, and a quoted name for a procedure starts with a small letter or _
+control: To 'main_':

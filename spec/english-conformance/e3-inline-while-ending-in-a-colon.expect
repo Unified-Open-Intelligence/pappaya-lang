@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-inline-while-ending-in-a-colon.pap, sentence 1 (e3-inline-while-ending-in-a-colon.pap:1:1): While false, say "x":
+message: this loop says its step on this line, so it ends with a full stop and owns no numbered steps
+control: While false:

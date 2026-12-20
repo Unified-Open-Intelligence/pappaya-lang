@@ -1,0 +1,6 @@
+function main() -> Result[Int, String] {
+    match Err("stop")? {
+        _ => {}
+    }
+    return Ok(7);
+}

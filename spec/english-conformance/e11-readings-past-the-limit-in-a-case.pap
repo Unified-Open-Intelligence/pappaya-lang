@@ -1,0 +1,6 @@
+Each size is one of: small or big.
+
+Let the s be small.
+Depending on the s:
+1. If it is small, let the v be whether (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false).
+2. Otherwise, say 2.

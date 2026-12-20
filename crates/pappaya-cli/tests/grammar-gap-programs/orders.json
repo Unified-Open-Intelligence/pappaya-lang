@@ -1,0 +1,5 @@
+{"shop": "corner", "open": true, "closed": false, "note": null,
+ "orders": [{"item": "tea", "cents": 250, "quantity": 2},
+            {"item": "cake \"slice\"", "cents": 400, "quantity": 1},
+            {"item": "scone\twith jam", "cents": 0, "quantity": 3},
+            {"item": "back\\slash\/mint\nnew line", "cents": 100, "quantity": 1}]}

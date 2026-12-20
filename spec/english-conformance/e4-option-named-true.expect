@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-option-named-true.pap, sentence 1 (e4-option-named-true.pap:1:1): Each switch is one of: true or off.
+message: these options cannot be read: each option is a plain name, with what it holds in brackets
+control: Each switch is one of: enabled or off.

@@ -1,0 +1,9 @@
+function main() {
+    let o: Option[Result[Int, Int]] = None;
+    match o {
+        Some(Ok(x)) => {
+        }
+        _ => {
+        }
+    }
+}

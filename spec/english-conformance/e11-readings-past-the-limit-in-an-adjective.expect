@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-readings-past-the-limit-in-an-adjective.pap, sentence 1 (e11-readings-past-the-limit-in-an-adjective.pap:1:1): Each number is odd when (it is 1 and it is 2 or it is 3) and (it is 1 and it is 2 or it is 3) and (it is 1 and it is 2 or it is 3) and (it is 1 and it is 2 or it is 3) and (it is 1 and it is 2 or it is 3) and (it is 1 and it is 2 or it is 3) and (it is 1 and it is 2 or it is 3).
+message: this sentence has more than one meaning
+control: Each number is odd when ((it is 1 and it is 2) or it is 3) and ((it is 1 and it is 2) or it is 3) and ((it is 1 and it is 2) or it is 3) and ((it is 1 and it is 2) or it is 3) and ((it is 1 and it is 2) or it is 3) and ((it is 1 and it is 2) or it is 3) and ((it is 1 and it is 2) or it is 3).

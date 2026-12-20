@@ -1,0 +1,3 @@
+To names using xs (list of numbers), giving list of texts:
+1. Give back an empty list of texts.
+If (the result of names using (an empty list of numbers)) is (an empty list of numbers), say "same".

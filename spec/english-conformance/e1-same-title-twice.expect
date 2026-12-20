@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter Prices (e1-same-title-twice.pap:3:1): # Prices
+message: two chapters are titled Prices

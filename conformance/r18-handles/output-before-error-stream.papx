@@ -1,0 +1,6 @@
+function main(out: Stdout, err: Stderr) {
+    write(out, "out one ");
+    print(err, "err one");
+    print(out, "out two");
+    write(err, "err two");
+}

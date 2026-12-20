@@ -1,0 +1,13 @@
+.DS_Store
+*.swp
+.env
+.env.*
+/target/
+/scratch/
+.claude/settings.local.json
+
+# Throwaway experiment build output (cargo targets, scratch)
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

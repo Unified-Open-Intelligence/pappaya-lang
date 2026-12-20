@@ -1,0 +1,13 @@
+{"version":1,"stage":"check","severity":"error","message":"`x` is declared with `let` and cannot change; declare it with `var`","code":"E0200","rule":"core:R4","file":"program.papx","range":{"start":{"line":3,"column":5},"end":{"line":3,"column":6}},"chapter":null,"sentence":null,"fix":{"message":"declare `x` with `var`","edits":[{"range":{"start":{"line":2,"column":5},"end":{"line":2,"column":8}},"replacement":"var"}]}}
+{"version":1,"stage":"english","severity":"error","message":"this name is already defined","code":"G0006","rule":"english:E4","file":"main.pap","range":{"start":{"line":4,"column":1},"end":{"line":4,"column":10}},"chapter":null,"sentence":3,"fix":null}
+{"version":1,"stage":"english","severity":"error","message":"nothing named `the totl` exists here: a name is made in an earlier sentence","code":"G0005","rule":"english:E4","file":"main.pap","range":{"start":{"line":3,"column":8},"end":{"line":3,"column":16}},"chapter":null,"sentence":3,"fix":{"message":"Say the total.","edits":[{"range":{"start":{"line":3,"column":4},"end":{"line":3,"column":17}},"replacement":"Say the total."}]}}
+{"version":1,"stage":"english","severity":"error","message":"main is missing or takes parameters the host cannot give","code":"E0121","rule":"core:R17","file":"main.pap","range":{"start":{"line":1,"column":1},"end":{"line":1,"column":1}},"chapter":null,"sentence":null,"fix":null}
+{"version":1,"stage":"run","severity":"error","message":"division by zero","code":"R0003","rule":"core:R15","file":"abort.papx","range":{"start":{"line":3,"column":12},"end":{"line":3,"column":17}},"chapter":null,"sentence":null,"fix":null}
+{"version":1,"stage":"host","severity":"error","message":"the system refused the 1,024 MiB stack the program runs on","code":null,"rule":null,"file":null,"range":null,"chapter":null,"sentence":null,"fix":null}
+{"version":1,"stage":"usage","severity":"error","message":"`--json` and `--diagnostics json` cannot be given together","code":null,"rule":null,"file":null,"range":null,"chapter":null,"sentence":null,"fix":null}
+{"version":1,"stage":"toolchain","severity":"error","message":"cannot run rustc: no such file or directory","code":null,"rule":null,"file":null,"range":null,"chapter":null,"sentence":null,"fix":null}
+{"version":1,"stage":"internal","severity":"error","message":"internal error, please report it","code":null,"rule":null,"file":null,"range":null,"chapter":null,"sentence":null,"fix":null}
+{"version":1,"output":"{\"version\":1,\"end\":true,\"count\":0,\"stopped\":false}\n"}
+{"version":1,"output":"no line end"}
+{"version":1,"end":true,"count":1,"stopped":false}
+{"version":1,"end":true,"count":50,"stopped":true}

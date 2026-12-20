@@ -1,0 +1,7 @@
+rule: E13
+expect: accept
+says: To 'is_big' using 'it' (number), giving true or false:
+says: 1. Give back whether the 'it' is more than 50 (50 is not included).
+says: Let the big be 60.
+says: If the result of 'is_big' using the big is true, say "big".
+output: big

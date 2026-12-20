@@ -1,0 +1,10 @@
+function fetch() -> Result[Int, String] {
+    return Ok(1);
+}
+
+function count() -> Result[Int, Int] {
+    let n = fetch()?;
+    return Ok(n);
+}
+
+function main() {}

@@ -1,0 +1,14 @@
+function main() -> Int {
+    let items = [Some(None), Some(Some(1))];
+    let typed: List[Option[Option[Int]]] = items;
+    match typed[1] {
+        Some(inner) => {
+            match inner {
+                Some(n) => { return n + 41; }
+                None => {}
+            }
+        }
+        None => {}
+    }
+    return 0;
+}

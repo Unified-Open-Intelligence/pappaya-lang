@@ -1,0 +1,13 @@
+rule: E10
+expect: accept
+says: Depending on the outcome of writing "x" to the file "o.txt":
+says: 1. If it is success with anything, say "written".
+says: 2. If it is failure with anything, say "not written".
+strict: function main(out_0: Stdout, fs_0: Fs) {
+strict:     match write_file(fs_0, "o.txt", "x") {
+strict:         Ok(_) => { print(out_0, "written"); }
+strict:         Err(_) => { print(out_0, "not written"); }
+strict:     }
+strict: }
+output: written
+written: o.txt x

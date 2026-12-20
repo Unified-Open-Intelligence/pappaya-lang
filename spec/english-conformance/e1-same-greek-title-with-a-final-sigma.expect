@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter ς (e1-same-greek-title-with-a-final-sigma.pap:3:1): # ς
+message: two chapters are titled Σ and ς, and letter case does not count in a title

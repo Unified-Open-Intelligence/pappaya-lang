@@ -1,0 +1,4 @@
+function main(out: Stdout) {
+    print(out, to_string(4));
+    print(out, to_string(4) + "!");
+}

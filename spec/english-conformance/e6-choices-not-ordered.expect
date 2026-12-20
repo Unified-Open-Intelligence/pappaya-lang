@@ -1,0 +1,5 @@
+rule: E6
+expect: refuse
+diagnostic: E0100 (R1) at e6-choices-not-ordered.pap, sentence 3 (e6-choices-not-ordered.pap:3:1): If the s is less than large, say "x".
+message: a comparison needs two numbers, two decimals or two texts, but here it has a size and a size, and choices are compared only with is or is not
+control: If the s is large, say "x".

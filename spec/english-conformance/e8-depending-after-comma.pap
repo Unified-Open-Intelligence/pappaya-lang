@@ -1,0 +1,4 @@
+Each size is one of: small or large.
+Let the size be small.
+Let the x be 1.
+If the x is 1, depending on the size: if it is small, say "S"; if it is large, say "L".

@@ -1,0 +1,6 @@
+struct OptionalNumber { n: Int }
+function main(out: Stdout) {
+    let o: Option[Int] = None;
+    let b = OptionalNumber { n: 1 };
+    print(out, to_string(b.n));
+}

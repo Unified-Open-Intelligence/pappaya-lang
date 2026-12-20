@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0100 (R1) at e10-say-true.pap, sentence 1 (e10-say-true.pap:1:1): Say true.
+message: this place needs text, but the value here is true or false
+control: Say "true".

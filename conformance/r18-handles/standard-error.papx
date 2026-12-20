@@ -1,0 +1,4 @@
+function main(out: Stdout, err: Stderr) {
+    print(out, "to out");
+    print(err, "to err");
+}

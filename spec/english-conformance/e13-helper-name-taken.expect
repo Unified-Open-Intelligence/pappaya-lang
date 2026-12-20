@@ -1,0 +1,11 @@
+rule: E13
+input: hi
+expect: accept
+says: To 'answer_0', giving number:
+says: 1. Give back 42.
+says: Ask "Q?" and call the answer the reply.
+says: Say the reply.
+says: Say the result of 'answer_0'.
+output: Q?
+output: hi
+output: 42

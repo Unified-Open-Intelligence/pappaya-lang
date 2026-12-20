@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0112 (R3) at e7-no-value-needs-a-kind.pap, sentence 1 (e7-no-value-needs-a-kind.pap:1:1): Let the x be no value.
+message: the kind of this value cannot be worked out
+control: Let the x (optional number) be no value.

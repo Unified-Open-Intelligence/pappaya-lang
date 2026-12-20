@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0003 (E5) at e9-field-with-a-mode.pap, sentence 1 (e9-field-with-a-mode.pap:1:1): Each parcel has: weight (number, taken).
+message: these fields cannot be read: each field is a name with its kind in brackets, and changed or taken mark only a procedure's parameters
+control: Each parcel has: weight (number).

@@ -1,0 +1,15 @@
+rule: E7
+expect: accept
+says: Say 7 divided by 0 (the remainder is dropped).
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(7 / 0));
+strict: }
+error: R0003 (R15) at e7-division-by-zero.pap, sentence 1 (e7-division-by-zero.pap:1:1): Say 7 divided by 0 (the remainder is dropped).
+error:   division by zero
+error:
+strict-error: main.papx:2:28: R0003 (R15) division by zero
+strict-error:   |
+strict-error: 2 |     print(out_0, to_string(7 / 0));
+strict-error:   |                            ^^^^^
+strict-error:
+status: 2

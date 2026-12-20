@@ -1,0 +1,4 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-text-over-two-lines.pap, sentence 1 (e5-text-over-two-lines.pap:1:1): Say "first second".
+message: a text ends on the line it starts on, and this one does not

@@ -1,0 +1,50 @@
+function edit_distance(a: String, b: String) -> Int {
+    let x = chars(a);
+    let y = chars(b);
+    var previous: List[Int] = [];
+    var j = 0;
+    while j <= len(y) {
+        push(inout previous, j);
+        j = j + 1;
+    }
+    var i = 1;
+    while i <= len(x) {
+        var current = [i];
+        j = 1;
+        while j <= len(y) {
+            var cost = 1;
+            if x[i - 1] == y[j - 1] {
+                cost = 0;
+            }
+            let best = min(min(previous[j] + 1, current[j - 1] + 1), previous[j - 1] + cost);
+            push(inout current, best);
+            j = j + 1;
+        }
+        previous = current;
+        i = i + 1;
+    }
+    return previous[len(y)];
+}
+
+function ways_to_pay(coins: List[Int], amount: Int) -> Int {
+    var ways = [1];
+    var n = 1;
+    while n <= amount {
+        push(inout ways, 0);
+        n = n + 1;
+    }
+    for coin in coins {
+        var total = coin;
+        while total <= amount {
+            ways[total] = ways[total] + ways[total - coin];
+            total = total + 1;
+        }
+    }
+    return ways[amount];
+}
+
+function main(out: Stdout) {
+    print(out, "kitten to sitting: " + to_string(edit_distance("kitten", "sitting")));
+    print(out, "flaw to lawn: " + to_string(edit_distance("flaw", "lawn")));
+    print(out, "ways to pay 100 with 1, 5, 10, 25 and 50: " + to_string(ways_to_pay([1, 5, 10, 25, 50], 100)));
+}

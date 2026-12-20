@@ -1,0 +1,2 @@
+rule: R1
+expect: error E0103

@@ -1,0 +1,5 @@
+To size using xs (list of numbers, taken), giving number:
+1. Give back the number of items in the xs.
+Start the ys at a list of 1 and 2.
+Say the result of size using the ys.
+Say the number of items in the ys.

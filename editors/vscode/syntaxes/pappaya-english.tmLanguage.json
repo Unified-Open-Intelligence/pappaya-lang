@@ -1,0 +1,148 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Pappaya English",
+  "scopeName": "source.pappaya-english",
+  "fileTypes": [
+    "pap"
+  ],
+  "patterns": [
+    {
+      "include": "#heading"
+    },
+    {
+      "include": "#not-a-sentence"
+    },
+    {
+      "include": "#opening-form"
+    },
+    {
+      "include": "#step"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#quoted-name"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#form-after-break"
+    },
+    {
+      "include": "#phrase"
+    }
+  ],
+  "repository": {
+    "heading": {
+      "match": "^(#) ([A-Za-z][A-Za-z0-9]*(?: [A-Za-z0-9]+)*)$",
+      "name": "markup.heading.chapter.pappaya-english",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.heading.pappaya-english"
+        },
+        "2": {
+          "name": "entity.name.section.chapter.pappaya-english"
+        }
+      }
+    },
+    "not-a-sentence": {
+      "match": "^[ \\t]*(?:#|//).*$",
+      "name": "invalid.illegal.not-a-sentence.pappaya-english"
+    },
+    "opening-form": {
+      "patterns": [
+        {
+          "match": "^[ \\t]*((?:[0-9]+\\.)+[ \\t]+)?((?i:let|start|set|add|for[ \\t]+each|while|if|otherwise|depending[ \\t]+on|work[ \\t]+out|stop|give[ \\t]+back|do[ \\t]+nothing|each|to|the[ \\t]+program[ \\t]+gives[ \\t]+back|say|ask|read|write))(?![A-Za-z0-9_])",
+          "captures": {
+            "1": {
+              "name": "markup.list.numbered.step.pappaya-english"
+            },
+            "2": {
+              "name": "keyword.other.form.pappaya-english"
+            }
+          }
+        },
+        {
+          "match": "^[ \\t]*((?:[0-9]+\\.)+[ \\t]+)?((?i:the))[ \\t]+(?:[A-Za-z][A-Za-z0-9]*[ \\t]+)+?(?i:is)(?![A-Za-z0-9_])",
+          "captures": {
+            "1": {
+              "name": "markup.list.numbered.step.pappaya-english"
+            },
+            "2": {
+              "name": "keyword.other.form.pappaya-english"
+            }
+          }
+        }
+      ]
+    },
+    "step": {
+      "match": "^[ \\t]*((?:[0-9]+\\.)+) ",
+      "captures": {
+        "1": {
+          "name": "markup.list.numbered.step.pappaya-english"
+        }
+      }
+    },
+    "string": {
+      "begin": "\"",
+      "end": "\"|$",
+      "name": "string.quoted.double.pappaya-english",
+      "patterns": [
+        {
+          "match": "\\\\[nt\"\\\\]",
+          "name": "constant.character.escape.pappaya-english"
+        },
+        {
+          "match": "\\\\.?",
+          "name": "invalid.illegal.escape.pappaya-english"
+        }
+      ]
+    },
+    "number": {
+      "match": "(?<![A-Za-z0-9_])[0-9]+(?:\\.[0-9]+)?(?![A-Za-z0-9_])",
+      "name": "constant.numeric.pappaya-english"
+    },
+    "phrase": {
+      "match": "(?<![A-Za-z0-9_])(?i:followed[ \\t]+by|on[ \\t]+standard[ \\t]+error|without[ \\t]+a[ \\t]+line[ \\t]+end|the[ \\t]+result[ \\t]+of|using|giving|is[ \\t]+at[ \\t]+least|is[ \\t]+at[ \\t]+most|is[ \\t]+less[ \\t]+than|is[ \\t]+more[ \\t]+than|is[ \\t]+not|is[ \\t]+one[ \\t]+of|and[ \\t]+call[ \\t]+it|and[ \\t]+call[ \\t]+the[ \\t]+answer)(?![A-Za-z0-9_])",
+      "name": "keyword.operator.phrase.pappaya-english"
+    },
+    "form-after-break": {
+      "patterns": [
+        {
+          "match": "[,;.:][ \\t]+((?i:let|start|set|add|for[ \\t]+each|while|if|otherwise|depending[ \\t]+on|work[ \\t]+out|stop|give[ \\t]+back|do[ \\t]+nothing|each|to|the[ \\t]+program[ \\t]+gives[ \\t]+back|say|ask|read|write))(?![A-Za-z0-9_])",
+          "captures": {
+            "1": {
+              "name": "keyword.other.form.pappaya-english"
+            }
+          }
+        },
+        {
+          "match": "\\.[ \\t]+((?i:the))[ \\t]+(?:[A-Za-z][A-Za-z0-9]*[ \\t]+)+?(?i:is)(?![A-Za-z0-9_])",
+          "captures": {
+            "1": {
+              "name": "keyword.other.form.pappaya-english"
+            }
+          }
+        }
+      ]
+    },
+    "quoted-name": {
+      "patterns": [
+        {
+          "match": "'(?:function|struct|enum|let|var|return|if|else|while|for|in|match|inout|sink|true|false|and|or|not|once|cancellable)'",
+          "name": "invalid.illegal.quoted-name.pappaya-english"
+        },
+        {
+          "match": "'(?:[A-Za-z][A-Za-z0-9_]*|_[A-Za-z0-9_]+|[A-Z][A-Za-z0-9_]*\\.[A-Z][A-Za-z0-9_]*)'",
+          "name": "variable.other.quoted.pappaya-english"
+        },
+        {
+          "match": "'[^'\\n]*'?",
+          "name": "invalid.illegal.quoted-name.pappaya-english"
+        }
+      ]
+    }
+  }
+}

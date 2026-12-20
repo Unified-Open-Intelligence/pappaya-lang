@@ -1,0 +1,4 @@
+rule: E9
+expect: refuse
+diagnostic: E0206 (R5) at e9-changed-needs-a-place.pap, sentence 3 (e9-changed-needs-a-place.pap:3:1): Bump using 3.
+message: a changed parameter needs a place that can change, and this is not one

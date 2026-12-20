@@ -1,0 +1,4 @@
+function main() {
+    let xs = [1];
+    push(inout xs, 2);
+}

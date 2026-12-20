@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-numbers-for-defined-kinds.pap, sentence 2 (e5-empty-list-of-numbers-for-defined-kinds.pap:2:1): Let the xs (list of replies) be an empty list of numbers.
+message: an empty list of numbers is given where a list of replies is wanted
+control: Let the xs (list of replies) be an empty list of replies.

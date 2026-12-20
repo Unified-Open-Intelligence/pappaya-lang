@@ -1,0 +1,12 @@
+orders.json: {"open": true, "closed": false, "items": ["tea", "cake \"slice\"", "scone\twith jam", "back\\slash/mint\nnew line"], "total_cents": 1000}
+refused-leading-zero.json: refused: leading zero at 37
+refused-control.json: refused: raw control character in text at 25
+refused-space.json: refused: bad number at 0
+refused-fraction.json: refused: not a whole number at 37
+refused-escape.json: refused: cannot decode the escape \u
+refused-carriage-return.json: refused: bad number at 10
+refused-escape-backspace.json: refused: cannot decode the escape \b
+refused-escape-form-feed.json: refused: cannot decode the escape \f
+refused-escape-return.json: refused: cannot decode the escape \r
+overflow-total.json: not summed: the total does not fit in an Int
+overflow-sum.json: not summed: the total does not fit in an Int

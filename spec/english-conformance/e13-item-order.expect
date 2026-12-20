@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Greet.
+says: To greet:
+says: 1. Say "hi".
+output: hi

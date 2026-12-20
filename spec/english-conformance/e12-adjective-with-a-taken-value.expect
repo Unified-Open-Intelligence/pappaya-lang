@@ -1,0 +1,6 @@
+rule: E12
+expect: accept
+says: To 'is_big' using 'it' (number, taken), giving true or false:
+says: 1. Give back whether the 'it' is more than 0 (0 is not included).
+says: Say "a".
+output: a

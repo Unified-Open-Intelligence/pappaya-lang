@@ -1,0 +1,3 @@
+Each number is big when it is more than 50.
+Let the width be 60.
+If the width is big, say "big". Otherwise, say "small".

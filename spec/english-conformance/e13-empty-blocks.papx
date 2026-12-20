@@ -1,0 +1,8 @@
+function pause() {
+}
+function main(out: Stdout) {
+    let x = 1;
+    if x == 1 { print(out, "one"); } else { }
+    while x == 2 { }
+    pause();
+}

@@ -1,0 +1,40 @@
+function times_small(digits: List[Int], factor: Int) -> List[Int] {
+    var result: List[Int] = [];
+    var carry = 0;
+    for digit in digits {
+        let value = digit * factor + carry;
+        push(inout result, value % 10);
+        carry = value / 10;
+    }
+    while carry > 0 {
+        push(inout result, carry % 10);
+        carry = carry / 10;
+    }
+    return result;
+}
+
+function as_text(digits: List[Int]) -> String {
+    var text = "";
+    var i = len(digits) - 1;
+    while i >= 0 {
+        text = text + to_string(digits[i]);
+        i = i - 1;
+    }
+    return text;
+}
+
+function factorial(n: Int) -> List[Int] {
+    var digits = [1];
+    var k = 2;
+    while k <= n {
+        digits = times_small(digits, k);
+        k = k + 1;
+    }
+    return digits;
+}
+
+function main(out: Stdout) {
+    for n in [20, 21, 30] {
+        print(out, to_string(n) + "! = " + as_text(factorial(n)));
+    }
+}

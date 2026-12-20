@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0204 (R10) at e10-file-read-needs-an-io-failure.pap, sentence 2 (e10-file-read-needs-an-io-failure.pap:2:1): 1. Read the file "a.txt" and call it the note.
+message: this can fail with an io error, but its procedure fails only with text
+control: Let the note be "a.txt".

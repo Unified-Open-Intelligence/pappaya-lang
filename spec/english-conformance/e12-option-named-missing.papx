@@ -1,0 +1,8 @@
+enum Status { Missing(String), Here }
+function main(out: Stdout) {
+    let s = Status.Missing("x");
+    match s {
+        Status.Missing(x) => { print(out, x); }
+        Status.Here => { print(out, "here"); }
+    }
+}

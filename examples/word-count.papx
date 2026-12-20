@@ -1,0 +1,19 @@
+function main(input: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    var lines = 0;
+    var words = 0;
+    var reading = true;
+    while reading {
+        match read_line(input)? {
+            Some(line) => {
+                lines = lines + 1;
+                words = words + len(split_words(line));
+            }
+            None => {
+                reading = false;
+            }
+        }
+    }
+    print(out, "lines: " + to_string(lines));
+    print(out, "words: " + to_string(words));
+    return Ok(());
+}

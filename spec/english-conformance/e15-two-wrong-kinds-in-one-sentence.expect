@@ -1,0 +1,7 @@
+rule: E15
+expect: refuse
+diagnostic: G0009 (E5) at e15-two-wrong-kinds-in-one-sentence.pap, sentence 1 (e15-two-wrong-kinds-in-one-sentence.pap:1:1): Let the v be (the number of items in 1) plus (the number of characters in 2).
+message: only a list has items, and this is a number
+control: Let the v be (the number of items in (a list of 1)) plus (the number of characters in "2").
+diagnostic: G0009 (E5) at e15-two-wrong-kinds-in-one-sentence.pap, sentence 1 (e15-two-wrong-kinds-in-one-sentence.pap:1:1): Let the v be (the number of items in 1) plus (the number of characters in 2).
+message: only a text has characters, and this is a number

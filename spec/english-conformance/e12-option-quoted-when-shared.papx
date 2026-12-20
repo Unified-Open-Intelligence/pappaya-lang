@@ -1,0 +1,10 @@
+enum Size { Small, Large }
+enum Cup { Small, Big }
+function main(out_0: Stdout) {
+    let s = Size.Small;
+    let c = Cup.Big;
+    match s {
+        Size.Small => { print(out_0, "a small size"); }
+        Size.Large => { print(out_0, "a large size"); }
+    }
+}

@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: E0201 (R6) at e9-changed-value-given-twice-in-a-call.pap, sentence 4 (e9-changed-value-given-twice-in-a-call.pap:4:1): Bump using the x and the x.
+message: this call changes the x, so it cannot also be given anywhere else in the call
+control: Bump using the x and 1.

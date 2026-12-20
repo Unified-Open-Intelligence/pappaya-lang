@@ -1,0 +1,12 @@
+struct P { x: Int }
+
+function bump(inout n: Int) {
+    n = n + 1;
+}
+
+function main() -> List[P] {
+    var ps = [P { x: 1 }, P { x: 2 }];
+    bump(inout ps[0].x);
+    bump(inout ps[1].x);
+    return ps;
+}

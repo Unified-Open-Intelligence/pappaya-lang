@@ -1,0 +1,4 @@
+rule: R19
+expect: exit 1
+stdout: checking\n
+stderr: error: row 3 has no number\n

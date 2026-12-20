@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Start the s at "a".
+says: Set the s to the s followed by "b".
+says: Say the s.
+output: ab

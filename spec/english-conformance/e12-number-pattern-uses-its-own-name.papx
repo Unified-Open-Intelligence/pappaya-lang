@@ -1,0 +1,9 @@
+function main(out_0: Stdout) {
+    var number_1 = 0;
+    match parse_int("x") {
+        Some(found_1) => { number_1 = found_1; }
+        None => { number_1 = number_1 + 5; }
+    }
+    let n = number_1;
+    print(out_0, to_string(n));
+}

@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-call-arity.pap, sentence 3 (e11-call-arity.pap:3:1): Say the result of double using 1 and 2.
+message: `the result of double using 1 and 2` does not read as one value
+control: Say the result of double using 1.

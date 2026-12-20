@@ -1,0 +1,18 @@
+rule: E4
+expect: accept
+says: The 'Fee' is 1.
+says: The 'Len' is 2.
+says: Let the 'fee_' be 3.
+says: Let the 'len_' be 4.
+says: Say the 'fee_'.
+says: Say the 'len_'.
+strict: let Fee = 1;
+strict: let Len = 2;
+strict: function main(out_0: Stdout) {
+strict:     let fee_ = 3;
+strict:     let len_ = 4;
+strict:     print(out_0, to_string(fee_));
+strict:     print(out_0, to_string(len_));
+strict: }
+output: 3
+output: 4

@@ -1,0 +1,8 @@
+rule: E15
+expect: accept
+says: To inspect using x (optional optional optional optional optional optional optional optional optional optional optional optional optional optional optional optional optional optional optional optional number):
+says: 1. Do nothing.
+strict: function inspect(x: Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Option[Int]]]]]]]]]]]]]]]]]]]]) {
+strict: }
+strict: function main() {
+strict: }

@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0005 (E4) at e4-scope-step.pap, sentence 4 (e4-scope-step.pap:4:1): Say the y.
+message: nothing named `the y` exists here: a name is made in an earlier sentence
+control: Say the x.

@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0004 (E4) at e4-number-inside-a-name-in-a-value.pap, sentence 1 (e4-number-inside-a-name-in-a-value.pap:1:1): Say the cat 2.
+message: `the cat 2` has a number or a limit word in it, which a name cannot have
+control: Say "cat 2".

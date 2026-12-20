@@ -1,0 +1,4 @@
+program: bench/programs/two-thousand-lines.papx
+input: none
+command: pappaya check {program}
+unit: ms

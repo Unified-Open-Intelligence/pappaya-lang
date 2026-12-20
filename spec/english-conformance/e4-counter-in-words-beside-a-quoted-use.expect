@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-counter-in-words-beside-a-quoted-use.pap, sentence 2 (e4-counter-in-words-beside-a-quoted-use.pap:2:1): For each fee from 1 to 2, say 'fee'.
+message: fee already names a constant, an option or an adjective, so it cannot name this too
+control: For each cost from 1 to 2, say cost.

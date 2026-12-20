@@ -1,0 +1,98 @@
+function describe(problem: IoError) -> String {
+    match problem {
+        IoError.NotFound(path) => {
+            return "cannot find " + path;
+        }
+        IoError.Denied(path) => {
+            return "not allowed to read " + path;
+        }
+        IoError.NotText(path) => {
+            return path + " is not UTF-8 text";
+        }
+        IoError.Failed(path) => {
+            return "cannot read " + path;
+        }
+    }
+}
+
+function column_of(header: String, name: String) -> Result[Int, String] {
+    let names = split(header, ",");
+    var position = 0;
+    while position < len(names) {
+        if trim(names[position]) == name {
+            return Ok(position);
+        }
+        position = position + 1;
+    }
+    return Err("there is no column named " + name);
+}
+
+function number_in(cells: List[String], column: Int, row: Int) -> Result[Int, String] {
+    let place = "row " + to_string(row);
+    match get(cells, column) {
+        Some(cell) => {
+            let amount = trim(cell);
+            match parse_int(amount) {
+                Some(number) => {
+                    return Ok(number);
+                }
+                None => {
+                    let quoted = "\"" + amount + "\"";
+                    return Err(place + ": " + quoted + " is not a whole number");
+                }
+            }
+        }
+        None => {
+            return Err(place + " has too few cells");
+        }
+    }
+}
+
+function unquoted(line: String, row: Int) -> Result[String, String] {
+    if contains(line, "\"") {
+        return Err("row " + to_string(row) + ": quoted cells are not supported");
+    }
+    return Ok(line);
+}
+
+function total(text: String, name: String) -> Result[Int, String] {
+    let rows = split(text, "\n");
+    let header = unquoted(rows[0], 1)?;
+    let column = column_of(header, name)?;
+    var sum = 0;
+    var row = 1;
+    while row < len(rows) {
+        let trimmed = trim(rows[row]);
+        let line = unquoted(trimmed, row + 1)?;
+        if line != "" {
+            let cells = split(line, ",");
+            let number = number_in(cells, column, row + 1)?;
+            match checked_add(sum, number) {
+                Some(bigger) => {
+                    sum = bigger;
+                }
+                None => {
+                    return Err("the total is too large for an Int");
+                }
+            }
+        }
+        row = row + 1;
+    }
+    return Ok(sum);
+}
+
+function main(args: List[String], fs: Fs, out: Stdout) -> Result[Unit, String] {
+    if len(args) != 2 {
+        return Err("usage: csv-total.papx FILE COLUMN");
+    }
+    match read_file(fs, args[0]) {
+        Ok(text) => {
+            let sum = total(text, args[1])?;
+            print(out, to_string(sum));
+            return Ok(());
+        }
+        Err(problem) => {
+            return Err(describe(problem));
+        }
+    }
+}

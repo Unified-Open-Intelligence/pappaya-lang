@@ -1,0 +1,75 @@
+rule: E16
+file: scores.txt Ann 72\nDi 55\nBo 40\nCy x\nbad\n
+expect: accept
+says: # Grades
+says: The pass mark is 50.
+says: To grade using score (number), giving text:
+says: 1. If the score is at least 70 (70 is included), give back "merit".
+says: 2. If the score is at least the pass mark (the pass mark is included), give back "pass".
+says: 3. Give back "fail".
+says: To report using line (text):
+says: 1. Let the parts be the result of split words using the line.
+says: 2. If the number of items in the parts is 0, stop.
+says: 3. If the number of items in the parts is not 2, say "skipped: " followed by the line on standard error.
+says: 3. Otherwise:
+says: 3.1. Let the name be the item at position 0 in the parts (counting from 0).
+says: 3.2. Depending on the number written in (the item at position 1 in the parts (counting from 0)):
+says: 3.2.1. If it is some score, say the name followed by ": " followed by the result of grade using score.
+says: 3.2.2. If it is no value, say "not a score: " followed by the line on standard error.
+says: # The class
+says: Depending on the contents of the file "scores.txt":
+says: 1. If it is success with text:
+says: 1.1. For each line in the result of split using text and "\n", report using line.
+says: 2. If it is failure with anything, say "cannot read scores.txt" on standard error.
+unmapped: The pass mark is 50.
+unmapped: To grade using score (number), giving text:
+unmapped: 1. If the score is at least 70 (70 is included), give back "merit".
+unmapped: 2. If the score is at least the pass mark (the pass mark is included), give back "pass".
+unmapped: 3. Give back "fail".
+unmapped: To report using line (text):
+unmapped: 1. Let the parts be the result of split words using the line.
+unmapped: 2. If the number of items in the parts is 0, stop.
+unmapped: 3. If the number of items in the parts is not 2, say "skipped: " followed by the line on standard error.
+unmapped: 3. Otherwise:
+unmapped: 3.1. Let the name be the item at position 0 in the parts (counting from 0).
+unmapped: 3.2. Depending on the number written in (the item at position 1 in the parts (counting from 0)):
+unmapped: 3.2.1. If it is some score, say the name followed by ": " followed by the result of grade using score.
+unmapped: 3.2.2. If it is no value, say "not a score: " followed by the line on standard error.
+unmapped: Depending on the contents of the file "scores.txt":
+unmapped: 1. If it is success with text:
+unmapped: 1.1. For each line in the result of split using text and "\n", report using line.
+unmapped: 2. If it is failure with anything, say "cannot read scores.txt" on standard error.
+strict: let PassMark = 50;
+strict: function grade(score: Int) -> String {
+strict:     if score >= 70 { return "merit"; }
+strict:     if score >= PassMark { return "pass"; }
+strict:     return "fail";
+strict: }
+strict: function report(out_0: Stdout, err_0: Stderr, line: String) {
+strict:     let parts = split_words(line);
+strict:     if len(parts) == 0 { return; }
+strict:     if len(parts) != 2 {
+strict:         print(err_0, "skipped: " + line);
+strict:     } else {
+strict:         let name = parts[0];
+strict:         match parse_int(parts[1]) {
+strict:             Some(score) => { print(out_0, name + ": " + grade(score)); }
+strict:             None => { print(err_0, "not a score: " + line); }
+strict:         }
+strict:     }
+strict: }
+strict: function main(out_0: Stdout, err_0: Stderr, fs_0: Fs) {
+strict:     match read_file(fs_0, "scores.txt") {
+strict:         Ok(text) => {
+strict:             for line in split(text, "\n") {
+strict:                 report(out_0, err_0, line);
+strict:             }
+strict:         }
+strict:         Err(_) => { print(err_0, "cannot read scores.txt"); }
+strict:     }
+strict: }
+output: Ann: merit
+output: Di: pass
+output: Bo: fail
+error: not a score: Cy x
+error: skipped: bad

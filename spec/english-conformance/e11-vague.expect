@@ -1,0 +1,8 @@
+rule: E11
+expect: refuse
+diagnostic: G0001 (E11) at e11-vague.pap, sentence 1 (e11-vague.pap:1:1): Make big files take less space.
+message: no form of exact English fits this sentence
+shape: Let N be V.
+shape: If C, S.
+shape: Say V.
+control: Say "Make big files take less space.".

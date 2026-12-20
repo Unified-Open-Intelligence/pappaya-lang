@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-procedure-result-compared-with-an-empty-list.pap, sentence 3 (e5-procedure-result-compared-with-an-empty-list.pap:3:1): If (the result of names using (an empty list of numbers)) is (an empty list of numbers), say "same".
+message: an empty list of numbers is given where a list of texts is wanted
+control: If (the result of names using (an empty list of numbers)) is (an empty list of texts), say "same".

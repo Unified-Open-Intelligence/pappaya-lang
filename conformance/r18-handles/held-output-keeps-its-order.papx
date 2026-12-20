@@ -1,0 +1,6 @@
+function main(out: Stdout) {
+    write(out, "a");
+    write(out, "b");
+    print(out, "c");
+    write(out, "d");
+}

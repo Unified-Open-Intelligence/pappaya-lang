@@ -1,0 +1,20 @@
+rule: E9
+expect: accept
+says: Each reply is one of: pair (number and text) or blank.
+says: Let the answer be pair with 1 and "one".
+says: Depending on the answer:
+says: 1. If it is pair with n and t, say t.
+says: 2. If it is blank, say "none".
+strict: enum Reply { Pair(Int, String), Blank }
+strict: function main(out_0: Stdout) {
+strict:     let answer = Reply.Pair(1, "one");
+strict:     match answer {
+strict:         Reply.Pair(n, t) => {
+strict:             print(out_0, t);
+strict:         }
+strict:         Reply.Blank => {
+strict:             print(out_0, "none");
+strict:         }
+strict:     }
+strict: }
+output: one

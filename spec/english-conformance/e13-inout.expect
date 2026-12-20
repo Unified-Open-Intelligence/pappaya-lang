@@ -1,0 +1,8 @@
+rule: E13
+expect: accept
+says: To bump using x (number, changed):
+says: 1. Add 1 to the x.
+says: Start the 'a' at 1.
+says: Bump using the 'a'.
+says: Say the 'a'.
+output: 2

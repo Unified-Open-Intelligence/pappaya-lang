@@ -1,0 +1,14 @@
+rule: E9
+expect: accept
+says: Each number is big when it is more than 50 (50 is not included).
+says: Let the width be 60.
+says: If the width is big, say "big".
+says: Otherwise, say "small".
+strict: function is_big(it: Int) -> Bool {
+strict:     return it > 50;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     let width = 60;
+strict:     if is_big(width) { print(out_0, "big"); } else { print(out_0, "small"); }
+strict: }
+output: big

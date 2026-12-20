@@ -1,0 +1,9 @@
+rule: E12
+expect: accept
+says: Start the 'number_1' at 0.
+says: Depending on the number written in (the 'number_1' as text):
+says: 1. If it is some 'found_1', set the 'number_1' to 'found_1'.
+says: 2. If it is no value, set the 'number_1' to 9.
+says: Let the n be the 'number_1'.
+says: Say the n.
+output: 0

@@ -1,0 +1,7 @@
+rule: E8
+expect: refuse
+diagnostic: G0005 (E4) at e8-otherwise-after-a-refused-statement.pap, sentence 2 (e8-otherwise-after-a-refused-statement.pap:2:1): Say the missingthing.
+message: nothing named `the missingthing` exists here: a name is made in an earlier sentence
+control: If true, say "first".
+diagnostic: G0007 (E3) at e8-otherwise-after-a-refused-statement.pap, sentence 3 (e8-otherwise-after-a-refused-statement.pap:3:1): Otherwise, say "second".
+message: an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level

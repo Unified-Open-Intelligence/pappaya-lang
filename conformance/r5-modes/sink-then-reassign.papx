@@ -1,0 +1,10 @@
+function take(sink xs: List[Int]) -> Int {
+    return len(xs);
+}
+
+function main() -> List[Int] {
+    var x = [1];
+    let n = take(sink x);
+    x = [5];
+    return x;
+}

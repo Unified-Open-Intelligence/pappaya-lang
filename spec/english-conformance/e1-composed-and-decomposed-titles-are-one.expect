@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter Cliché (e1-composed-and-decomposed-titles-are-one.pap:3:1): # Cliché
+message: two chapters are titled Cliché

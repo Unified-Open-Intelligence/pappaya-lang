@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: E0105 (R7) at e8-depending-number-needs-otherwise.pap, sentence 2 (e8-depending-number-needs-otherwise.pap:2:1): Depending on the n: if it is 1, say "one".
+message: a depending on a number has no case for the values no other case names
+control: Depending on the n: if it is 1, say "one"; otherwise, say "other".

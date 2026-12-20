@@ -1,0 +1,5 @@
+function main() -> Result[Int, String] {
+    var names = Ok([])?;
+    push(inout names, "ann");
+    return Ok(names[0] - 1);
+}

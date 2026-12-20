@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Start the x at 1.
+says: While the x is less than 5 (5 is not included), add 3 to the x.
+says: Say the x.
+output: 7

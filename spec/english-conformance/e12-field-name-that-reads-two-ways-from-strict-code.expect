@@ -1,0 +1,7 @@
+rule: E12
+expect: accept
+says: Each fruit is one of: apple or red apple.
+says: Each box has: tag (fruit) and tag red (fruit).
+says: Let the parcel be a new box with 'tag' red apple and 'tag_red' apple.
+says: Say "packed".
+output: packed

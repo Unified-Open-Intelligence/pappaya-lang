@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-list-with-no-and.pap, sentence 1 (e11-list-with-no-and.pap:1:1): Let the xs be a list of 1, 2, 3.
+message: `a list of 1, 2, 3` is not a list exact English reads: and comes before the last item of a list
+control: Let the xs be a list of 1, 2 and 3.

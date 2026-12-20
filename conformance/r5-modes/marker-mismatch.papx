@@ -1,0 +1,7 @@
+function show(n: Int) {
+}
+
+function main() {
+    var x = 1;
+    show(inout x);
+}

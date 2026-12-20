@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0003 (E5) at e15-kelvin-sign-is-named.pap, sentence 1 (e15-kelvin-sign-is-named.pap:1:1): Let the Kelvin be 1.
+message: `Kelvin` is not a word exact English reads: `K` (U+212A) is not a letter from a to z or a digit, and a name of other characters is quoted
+control: Let the kelvin be 1.

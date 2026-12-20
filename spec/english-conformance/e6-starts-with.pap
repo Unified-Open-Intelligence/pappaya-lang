@@ -1,0 +1,2 @@
+Let the line be "# x".
+If the line starts with "#", say "heading".

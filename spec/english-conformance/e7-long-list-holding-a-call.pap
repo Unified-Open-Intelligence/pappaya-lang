@@ -1,0 +1,8 @@
+To limit using v (number), lo (number) and hi (number), giving number:
+1. Give back v.
+
+Start the xs at a list of 1, 2, 3, 4, the result of limit using 5, 1 and 3, 6, 7 and 8.
+For each n from 9 to 20, add n to the xs.
+Add the result of limit using 5, 1 and 3 to the xs.
+Add 9 to the xs.
+Say the number of items in the xs.

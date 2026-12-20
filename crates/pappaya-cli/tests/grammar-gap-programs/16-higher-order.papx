@@ -1,0 +1,71 @@
+enum Step {
+    Double,
+    Add(Int),
+    Square,
+}
+
+enum Test {
+    IsEven,
+    IsMoreThan(Int),
+}
+
+function apply(step: Step, x: Int) -> Int {
+    match step {
+        Step.Double => {
+            return x * 2;
+        }
+        Step.Add(n) => {
+            return x + n;
+        }
+        Step.Square => {
+            return x * x;
+        }
+    }
+}
+
+function passes(test: Test, x: Int) -> Bool {
+    match test {
+        Test.IsEven => {
+            return x % 2 == 0;
+        }
+        Test.IsMoreThan(n) => {
+            return x > n;
+        }
+    }
+}
+
+function map_all(step: Step, xs: List[Int]) -> List[Int] {
+    var mapped: List[Int] = [];
+    for x in xs {
+        push(inout mapped, apply(step, x));
+    }
+    return mapped;
+}
+
+function keep(test: Test, xs: List[Int]) -> List[Int] {
+    var kept: List[Int] = [];
+    for x in xs {
+        if passes(test, x) {
+            push(inout kept, x);
+        }
+    }
+    return kept;
+}
+
+function total_of(xs: List[Int]) -> Int {
+    var total = 0;
+    for x in xs {
+        total = total + x;
+    }
+    return total;
+}
+
+function main() -> List[List[Int]] {
+    let xs = [1, 2, 3, 4, 5, 6];
+    let threshold = 3;
+    return [
+        map_all(Step.Square, keep(Test.IsEven, xs)),
+        keep(Test.IsMoreThan(threshold), map_all(Step.Add(1), xs)),
+        [total_of(map_all(Step.Double, xs))],
+    ];
+}

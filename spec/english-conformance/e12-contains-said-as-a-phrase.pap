@@ -1,0 +1,2 @@
+Let the hit be the result of contains using "abc" and "a".
+If the hit is true, say "yes".

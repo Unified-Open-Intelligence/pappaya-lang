@@ -1,0 +1,2 @@
+rule: R7
+expect: value ["said: hi", "nothing"]

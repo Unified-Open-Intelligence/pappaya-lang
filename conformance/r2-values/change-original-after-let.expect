@@ -1,0 +1,2 @@
+rule: R2
+expect: value [[9, 2, 3, 4], [1, 2, 3]]

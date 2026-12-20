@@ -1,0 +1,6 @@
+program: bench/programs/call.papx
+input: 5000 lines, each "20"
+command: {binary}
+unit: ns per operation
+operations per line: 21891
+check: fib(20) times the line count

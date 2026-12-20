@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0003 (E5) at e15-curly-quotes-quoted-as-written.pap, sentence 1 (e15-curly-quotes-quoted-as-written.pap:1:1): Say “hi”.
+message: `“hi”` is not a text exact English reads: a text is written between straight double quotes, "like this"
+control: Say "hi".

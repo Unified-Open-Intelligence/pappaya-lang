@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: E0113 (R11) at e4-two-fields-with-one-name.pap, sentence 1 (e4-two-fields-with-one-name.pap:1:1): Each point has: x (number) and x (number).
+message: two fields are named x
+control: Each point has: x (number) and y (number).

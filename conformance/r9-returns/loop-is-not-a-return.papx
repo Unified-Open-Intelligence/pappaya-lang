@@ -1,0 +1,7 @@
+function pick() -> Int {
+    while true {
+        return 1;
+    }
+}
+
+function main() {}

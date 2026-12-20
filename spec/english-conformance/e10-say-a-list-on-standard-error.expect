@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0100 (R1) at e10-say-a-list-on-standard-error.pap, sentence 2 (e10-say-a-list-on-standard-error.pap:2:1): Say the xs on standard error.
+message: this place needs text, but the value here is a list of numbers
+control: Say the item at position 0 in the xs on standard error.

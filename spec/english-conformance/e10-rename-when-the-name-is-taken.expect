@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: G0006 (E4) at e10-rename-when-the-name-is-taken.pap, sentence 4 (e10-rename-when-the-name-is-taken.pap:4:1): Rename the file "a.txt" to "b.txt".
+message: this program's procedure rename file has the name the rename sentence needs, so the sentence would call that procedure
+control: Rename file using "b.txt" and "a.txt".

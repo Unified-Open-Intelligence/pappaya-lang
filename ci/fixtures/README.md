@@ -1,0 +1,11 @@
+# fixtures
+
+Files the checks run on to show that each rule fails when it should. None of them is part of the build: Cargo never reads them as part of the workspace, and nothing here is a dependency of Pappaya.
+
+| File | What it holds |
+| --- | --- |
+| `advisory.lock` | A lockfile in `Cargo.lock` form, named so that no tool takes it for the workspace's own: a `version = 4` line and one `[[package]]` entry with a name, a version and a registry source, `regex` `1.5.4`, a version affected by `RUSTSEC-2022-0013` (also `GHSA-m5pq-gvj9-9vr8`, CVE-2022-24713: a crafted regular expression can take a very long time to parse; fixed in `1.5.5`). Step 6 of `steps.sh` scans it as a `Cargo.lock` and must see osv-scanner exit 1 with a JSON report that lists `regex` `1.5.4` with `RUSTSEC-2022-0013` as an id or alias, so a scanner that reaches no advisory data, or scans nothing, fails the step instead of passing it. The gate's database download scans it and checks its report the same way. |
+| `pre-release.lock` | A lockfile in `Cargo.lock` form with two packages, `clap` `4.0.0-rc.1`, a pre-release, and `regex` `1.13.2`, a stable release. `dependency_rules.rs` reads it as TOML and finds `clap 4.0.0-rc.1` as its one pre-release. |
+| `formatting.lock` | A lockfile in `Cargo.lock` form whose `[[package]]` entries are written in other valid TOML forms: `version` before `name`, no spaces around `=`, indented keys with extra spaces, `source` first with literal (single-quoted) strings, and a stable release with build metadata, `stable` `1.0.0+build-5`. `dependency_rules.rs` must find its four pre-releases, which matching each line as text did not. |
+| `runtime-dependency` | A manifest of a package named `pappaya-rt` with one production dependency and one dev-dependency; its `README.md` says more. |
+| `freshness` | The freshness check's fixtures: a lockfile, a toolchain file and a workflow each one release behind, resolver-blocked lockfiles (with and without an exception, with the requirement changed, behind the newest release Cargo takes, and blocked by a missing feature), a yanked and a pre-release pin ahead of the stable line, a crate whose index entry is empty, a workflow that hides actions in YAML forms the check refuses, and the recorded responses its tests read instead of the network; its `README.md` names each. |

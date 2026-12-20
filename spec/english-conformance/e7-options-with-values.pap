@@ -1,0 +1,5 @@
+Each reply is one of: spoken (text) or silent.
+Let the r be spoken with "hi".
+Depending on the r:
+1. If it is spoken with words, say words.
+2. If it is silent, say "...".

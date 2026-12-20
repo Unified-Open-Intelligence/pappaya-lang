@@ -1,0 +1,12 @@
+The program gives back number or failure of io error.
+Start the sum at 0.
+Start the reading at true.
+While the reading is true:
+1. Depending on the success of (the next line of the input):
+1.1. If it is some line:
+1.1.1. Say line.
+1.1.2. Depending on the number written in line:
+1.1.2.1. If it is some number, add number to the sum.
+1.1.2.2. If it is no value, give back -1.
+1.2. If it is no value, set the reading to false.
+Give back the sum.

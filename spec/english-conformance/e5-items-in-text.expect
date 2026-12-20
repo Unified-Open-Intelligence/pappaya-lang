@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-items-in-text.pap, sentence 1 (e5-items-in-text.pap:1:1): Say the number of items in "abc".
+message: a text has characters, not items
+control: Say the number of characters in "abc".

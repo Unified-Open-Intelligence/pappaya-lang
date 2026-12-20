@@ -1,0 +1,5 @@
+rule: E13
+expect: accept
+says: The program gives back list of numbers or failure of text.
+says: Give back a list of 1 and 2.
+output: [1, 2]

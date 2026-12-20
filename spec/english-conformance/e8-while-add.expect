@@ -1,0 +1,13 @@
+rule: E8
+expect: accept
+says: Start the x at 1.
+says: While the x is less than 5 (5 is not included), add 3 to the x.
+says: Say the x.
+strict: function main(out_0: Stdout) {
+strict:     var x = 1;
+strict:     while x < 5 {
+strict:         x = x + 3;
+strict:     }
+strict:     print(out_0, to_string(x));
+strict: }
+output: 7

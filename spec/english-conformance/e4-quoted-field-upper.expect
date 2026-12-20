@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-field-upper.pap, sentence 1 (e4-quoted-field-upper.pap:1:1): Each box has: 'Price' (number) and tag (text).
+message: 'Price' starts with a capital letter, and a quoted name for a field starts with a small letter or _
+control: Each box has: 'price' (number) and tag (text).

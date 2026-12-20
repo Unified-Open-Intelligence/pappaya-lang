@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-step-number-past-the-largest.pap, sentence 1 (e3-step-number-past-the-largest.pap:1:1): For each n from 1 to 2:
+message: a sentence that ends with a colon owns numbered steps, and this one has none: the numbered line under it stands where 1. belongs

@@ -1,0 +1,11 @@
+rule: E13
+expect: accept
+says: Let the ok be whether 3 is more than 2 (2 is not included).
+says: If the ok is exactly true, say "a".
+says: If the ok is not true, say "b".
+says: If the ok is false, say "c".
+says: If (1 is 2) is false, say "d".
+says: If 1 is not 2, say "e".
+output: a
+output: d
+output: e

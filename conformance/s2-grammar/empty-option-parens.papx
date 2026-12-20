@@ -1,0 +1,5 @@
+enum Reply { Spoken(String), Silent }
+
+function main() -> Reply {
+    return Reply.Silent();
+}

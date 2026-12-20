@@ -1,0 +1,3 @@
+For each n from 1 to 3 (nothing runs because 1 is more than 3), say n.
+For each n from 3 to 1 (both ends included and worked out once), say n.
+For each n from 3 to 1 (nothing runs because 3 is more than 2), say n.

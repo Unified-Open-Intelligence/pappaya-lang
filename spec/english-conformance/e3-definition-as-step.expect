@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-definition-as-step.pap, sentence 3 (e3-definition-as-step.pap:3:1): 1. Each size is one of: small or large.
+message: a definition is never a numbered step, and this one is written as a step
+control: Let the size be "small".

@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind-before-a-list.pap, sentence 1 (e5-empty-list-of-another-kind-before-a-list.pap:1:1): Let the xs be a list of (an empty list of texts) and (a list of 1).
+message: an empty list of texts is given where a list of numbers is wanted
+control: Let the xs be a list of (an empty list of numbers) and (a list of 1).

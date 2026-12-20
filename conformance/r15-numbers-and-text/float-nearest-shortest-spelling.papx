@@ -1,0 +1,9 @@
+function main() -> List[Float] {
+    var tiny = 1.0;
+    var halvings = 0;
+    while halvings < 1074 {
+        tiny = tiny / 2.0;
+        halvings = halvings + 1;
+    }
+    return [tiny * 2.0, 1125899906842624.25, -1125899906842624.25];
+}

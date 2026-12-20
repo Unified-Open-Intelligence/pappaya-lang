@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: E0100 (R1) at e5-plus-text-and-true.pap, sentence 1 (e5-plus-text-and-true.pap:1:1): Say "a" plus true.
+message: plus needs two numbers or two decimals, but here it has text and true or false
+control: Say "a" followed by "true".

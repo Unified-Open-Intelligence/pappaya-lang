@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0005 (E4) at e5-midnight-is-a-name.pap, sentence 1 (e5-midnight-is-a-name.pap:1:1): Let the end be midnight.
+message: nothing named `midnight` exists here: a name is made in an earlier sentence
+control: Let the end be "midnight".

@@ -1,0 +1,5 @@
+rule: E1
+expect: refuse
+diagnostic: G0007 (E3) at glossary.pap, sentence 1 (glossary.pap:1:1): Say "hi".
+message: this file holds only definitions, so this statement cannot run here
+control: The greeting is "hi".

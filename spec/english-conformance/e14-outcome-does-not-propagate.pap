@@ -1,0 +1,6 @@
+To fetch:
+1. Read the file "a.txt" and call it text.
+To save, giving nothing or failure of io error:
+1. Give back the outcome of writing "x" to the file "b.txt".
+Work out the outcome of fetch.
+Save.

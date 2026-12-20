@@ -1,0 +1,12 @@
+function main(out: Stdout) {
+    let x: Option[Int] = None;
+    let y = Some(3);
+    match y {
+        Some(n) => { print(out, to_string(n)); }
+        None => { }
+    }
+    match x {
+        Some(_) => { print(out, "some"); }
+        None => { print(out, "none"); }
+    }
+}

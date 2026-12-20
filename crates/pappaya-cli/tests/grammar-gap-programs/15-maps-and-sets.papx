@@ -1,0 +1,73 @@
+struct Count {
+    word: String,
+    times: Int,
+}
+
+function position_of(counts: List[Count], word: String) -> Option[Int] {
+    var i = 0;
+    while i < len(counts) {
+        if counts[i].word == word {
+            return Some(i);
+        }
+        i = i + 1;
+    }
+    return None;
+}
+
+function count_words(text: String) -> List[Count] {
+    var counts: List[Count] = [];
+    for word in split_words(to_lower(text)) {
+        match position_of(counts, word) {
+            Some(i) => {
+                counts[i].times = counts[i].times + 1;
+            }
+            None => {
+                push(inout counts, Count { word: word, times: 1 });
+            }
+        }
+    }
+    return counts;
+}
+
+function most_first(counts: List[Count]) -> List[Count] {
+    var sorted = counts;
+    var i = 1;
+    while i < len(sorted) {
+        var j = i;
+        while j > 0 and sorted[j - 1].times < sorted[j].times {
+            let held = sorted[j - 1];
+            sorted[j - 1] = sorted[j];
+            sorted[j] = held;
+            j = j - 1;
+        }
+        i = i + 1;
+    }
+    return sorted;
+}
+
+function holds(items: List[String], wanted: String) -> Bool {
+    for item in items {
+        if item == wanted {
+            return true;
+        }
+    }
+    return false;
+}
+
+function unique(items: List[String]) -> List[String] {
+    var seen: List[String] = [];
+    for item in items {
+        if not holds(seen, item) {
+            push(inout seen, item);
+        }
+    }
+    return seen;
+}
+
+function main(out: Stdout) {
+    let text = "the cat and the hat and the bat";
+    for count in most_first(count_words(text)) {
+        print(out, count.word + ": " + to_string(count.times));
+    }
+    print(out, "letters: " + join(unique(chars("mississippi")), ""));
+}

@@ -1,0 +1,18 @@
+rule: E3
+expect: accept
+says: To 'otherwise':
+says: 1. Say 1.
+says: If true is true:
+says: 1. Say 2.
+says: 2. 'otherwise'.
+strict: function otherwise(out_0: Stdout) {
+strict:     print(out_0, to_string(1));
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     if true {
+strict:         print(out_0, to_string(2));
+strict:         otherwise(out_0);
+strict:     }
+strict: }
+output: 2
+output: 1

@@ -1,0 +1,29 @@
+function fib(n: Int) -> Int {
+    if n < 2 {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+function main(input: Stdin) -> Result[Int, IoError] {
+    var sum = 0;
+    var reading = true;
+    while reading {
+        match read_line(input)? {
+            Some(line) => {
+                match parse_int(line) {
+                    Some(n) => {
+                        sum = sum + fib(n);
+                    }
+                    None => {
+                        return Ok(-1);
+                    }
+                }
+            }
+            None => {
+                reading = false;
+            }
+        }
+    }
+    return Ok(sum);
+}

@@ -1,0 +1,6 @@
+rule: E7
+expect: accept
+says: Let the v (nothing or failure of list of numbers) be failure with (an empty list).
+strict: function main() {
+strict:     let v: Result[Unit, List[Int]] = Err([]);
+strict: }

@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0005 (E4) at e11-some-of-an-unknown-name.pap, sentence 1 (e11-some-of-an-unknown-name.pap:1:1): Let the x be some thnig.
+message: nothing named `thnig` exists here: a name is made in an earlier sentence
+control: Let the x be some "thing".

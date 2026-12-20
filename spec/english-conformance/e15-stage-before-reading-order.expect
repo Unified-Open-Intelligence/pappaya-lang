@@ -1,0 +1,7 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-stage-before-reading-order.pap, sentence 2 (e15-stage-before-reading-order.pap:2:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0009 (E5) at e15-stage-before-reading-order.pap, sentence 1 (e15-stage-before-reading-order.pap:1:1): Say the number of items in "abc".
+message: a text has characters, not items
+control: Let the missing be the number of items in (a list of "abc").

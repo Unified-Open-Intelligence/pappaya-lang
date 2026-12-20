@@ -1,0 +1,2 @@
+rule: R7
+expect: value [5, 0, 7, -1]

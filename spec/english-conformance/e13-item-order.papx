@@ -1,0 +1,6 @@
+function main(out: Stdout) {
+    greet(out);
+}
+function greet(o: Stdout) {
+    print(o, "hi");
+}

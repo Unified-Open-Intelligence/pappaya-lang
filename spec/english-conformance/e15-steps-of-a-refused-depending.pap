@@ -1,0 +1,4 @@
+Let the count be 3.
+Depending on the cuont:
+1. If it is 1, say "one".
+2. Otherwise, say "many".

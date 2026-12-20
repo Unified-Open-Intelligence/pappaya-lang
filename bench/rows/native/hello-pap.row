@@ -1,0 +1,4 @@
+program: bench/programs/hello.pap
+input: none
+command: {binary}
+unit: ms

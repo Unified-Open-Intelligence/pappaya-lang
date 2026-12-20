@@ -1,0 +1,26 @@
+name: Feature request
+description: A change to the tools, the documentation or the repository that does not change the language.
+title: "feat: "
+body:
+  - type: markdown
+    attributes:
+      value: For a possible security problem, stop and [report it privately](https://pappaya.org/about#report). Remove credentials, personal data and private paths. A change to what Pappaya programs mean, or how they are written, is a language proposal instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you are trying to do, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The change you propose
+      description: What would be different, and how a test would show it works.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other ways to solve the problem, and why this one is better.

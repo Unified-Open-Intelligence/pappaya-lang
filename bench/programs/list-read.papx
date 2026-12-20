@@ -1,0 +1,37 @@
+function read_numbers(input: Stdin) -> Result[List[Int], IoError] {
+    var numbers: List[Int] = [];
+    var reading = true;
+    while reading {
+        match read_line(input)? {
+            Some(line) => {
+                match parse_int(line) {
+                    Some(number) => {
+                        push(inout numbers, number);
+                    }
+                    None => {
+                        push(inout numbers, 0);
+                    }
+                }
+            }
+            None => {
+                reading = false;
+            }
+        }
+    }
+    return Ok(numbers);
+}
+
+function main(input: Stdin) -> Result[Int, IoError] {
+    let numbers = read_numbers(input)?;
+    var sum = 0;
+    var round = 0;
+    while round < 1000 {
+        var index = 0;
+        while index < len(numbers) {
+            sum = sum + numbers[index];
+            index = index + 1;
+        }
+        round = round + 1;
+    }
+    return Ok(sum);
+}

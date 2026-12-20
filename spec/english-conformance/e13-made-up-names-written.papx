@@ -1,0 +1,20 @@
+function main(out: Stdout) {
+    var xs = [1];
+    var next_1 = 1;
+    let last_1 = 2;
+    var going_1 = next_1 <= last_1;
+    while going_1 {
+        let i = next_1;
+        let add_1 = len(xs);
+        push(inout xs, add_1);
+        var number_1 = 0;
+        match parse_int(to_string(i)) {
+            Some(found_1) => { number_1 = found_1; }
+            None => { number_1 = 0; }
+        }
+        let k = number_1;
+        print(out, to_string(k));
+        if next_1 == last_1 { going_1 = false; } else { next_1 = next_1 + 1; }
+    }
+    print(out, to_string(len(xs)));
+}

@@ -1,0 +1,17 @@
+rule: E14
+expect: accept
+says: To inner:
+says: 1. Say "in".
+says: To outer:
+says: 1. Inner.
+says: Outer.
+strict: function inner(out_0: Stdout) {
+strict:     print(out_0, "in");
+strict: }
+strict: function outer(out_0: Stdout) {
+strict:     inner(out_0);
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     outer(out_0);
+strict: }
+output: in

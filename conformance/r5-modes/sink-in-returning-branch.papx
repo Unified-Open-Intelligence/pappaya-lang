@@ -1,0 +1,15 @@
+function take(sink xs: List[Int]) -> Int {
+    return len(xs);
+}
+
+function pick(c: Bool) -> Int {
+    var x = [1];
+    if c {
+        return take(sink x);
+    }
+    return len(x);
+}
+
+function main() -> Int {
+    return pick(false);
+}

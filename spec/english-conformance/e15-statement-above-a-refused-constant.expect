@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0003 (E5) at e15-statement-above-a-refused-constant.pap, sentence 2 (e15-statement-above-a-refused-constant.pap:2:1): The price is the missingthing.
+message: a constant is one term: a number, a decimal, a text, true or false
+control: The price is 5.

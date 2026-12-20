@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0009 (E5) at e7-division-without-its-note.pap, sentence 1 (e7-division-without-its-note.pap:1:1): Say 7 divided by 2.
+message: dividing whole numbers drops the remainder, and nothing in this sentence says so
+fix: Say 7 divided by 2 (the remainder is dropped).

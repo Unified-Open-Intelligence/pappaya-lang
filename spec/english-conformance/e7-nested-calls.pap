@@ -1,0 +1,5 @@
+To combine using x (number) and y (number), giving number:
+1. Give back the x times 10 plus the y.
+To double using n (number), giving number:
+1. Give back the n times 2.
+Say the result of combine using (the result of double using 3) and 4.

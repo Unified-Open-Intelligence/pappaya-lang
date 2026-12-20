@@ -1,0 +1,21 @@
+function find(sorted: List[Int], wanted: Int) -> Option[Int] {
+    var low = 0;
+    var high = len(sorted) - 1;
+    while low <= high {
+        let middle = low + (high - low) / 2;
+        let value = sorted[middle];
+        if value == wanted {
+            return Some(middle);
+        } else if value < wanted {
+            low = middle + 1;
+        } else {
+            high = middle - 1;
+        }
+    }
+    return None;
+}
+
+function main() -> List[Option[Int]] {
+    let primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
+    return [find(primes, 2), find(primes, 23), find(primes, 29), find(primes, 4), find([], 1)];
+}

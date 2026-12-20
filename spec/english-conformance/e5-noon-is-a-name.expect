@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0005 (E4) at e5-noon-is-a-name.pap, sentence 1 (e5-noon-is-a-name.pap:1:1): Say noon.
+message: nothing named `noon` exists here: a name is made in an earlier sentence
+control: Say "noon".

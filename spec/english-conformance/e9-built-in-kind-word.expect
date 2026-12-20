@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0006 (E4) at e9-built-in-kind-word.pap, sentence 1 (e9-built-in-kind-word.pap:1:1): Each number is one of: odd or even.
+message: this kind cannot be named so: a kind's name is plain words, none of them a reserved word, a number or a limit word
+control: Each parity is one of: odd or even.

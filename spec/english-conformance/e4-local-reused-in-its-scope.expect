@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: E0113 (R11) at e4-local-reused-in-its-scope.pap, sentence 2 (e4-local-reused-in-its-scope.pap:2:1): Let the x be 2.
+message: the x is already made here, so it cannot be made again
+control: Let the y be 2.

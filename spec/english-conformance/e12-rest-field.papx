@@ -1,0 +1,5 @@
+struct Box { rest: Int }
+function main(out: Stdout) {
+    let input = Box { rest: 3 };
+    print(out, to_string(input.rest));
+}

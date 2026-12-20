@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0009 (E5) at e15-refused-header-over-a-clean-step.pap, sentence 1 (e15-refused-header-over-a-clean-step.pap:1:1): If the number of items in "x" is 1:
+message: a text has characters, not items
+control: If the number of characters in "x" is 1:

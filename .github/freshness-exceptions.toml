@@ -1,0 +1,17 @@
+[[exception]]
+crate = "object"
+version = "0.41.1"
+requirement = 'ar_archive_writer v0.5.5 requires object = "^0.39"'
+approval = "https://github.com/Unified-Open-Intelligence/pappaya-lang/blob/main/.github/workflows/README.md#dependency-exceptions"
+
+[[exception]]
+crate = "windows-link"
+version = "0.101.0"
+requirement = 'windows-sys v0.61.2 requires windows-link = "^0.2.1"'
+approval = "https://github.com/Unified-Open-Intelligence/pappaya-lang/blob/main/.github/workflows/README.md#dependency-exceptions"
+
+[[exception]]
+crate = "windows-sys"
+version = "0.101.0"
+requirement = 'stacker v0.1.25 requires windows-sys = ">=0.60.0, <0.62.0"'
+approval = "https://github.com/Unified-Open-Intelligence/pappaya-lang/blob/main/.github/workflows/README.md#dependency-exceptions"

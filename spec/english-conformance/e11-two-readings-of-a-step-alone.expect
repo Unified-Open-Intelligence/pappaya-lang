@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-two-readings-of-a-step-alone.pap, sentence 2 (e11-two-readings-of-a-step-alone.pap:2:1): 1. Let the v be whether true and true or false.
+message: this sentence has more than one meaning
+reading: 1. Let the v be whether (true and true) or false.
+reading: 1. Let the v be whether true and (true or false).
+control: Let the v be whether (true and true) or false.

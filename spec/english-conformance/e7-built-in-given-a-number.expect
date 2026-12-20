@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-built-in-given-a-number.pap, sentence 1 (e7-built-in-given-a-number.pap:1:1): Say the result of trim using 5.
+message: this place needs text, but the value here is a number
+control: Say the result of trim using "5".

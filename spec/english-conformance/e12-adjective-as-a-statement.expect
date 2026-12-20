@@ -1,0 +1,6 @@
+rule: E12
+expect: accept
+says: Each number is big when it is more than 50 (50 is not included).
+says: Work out whether 70 is big.
+says: Say "big".
+output: big

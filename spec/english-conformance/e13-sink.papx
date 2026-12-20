@@ -1,0 +1,7 @@
+function size(sink xs: List[Int]) -> Int {
+    return len(xs);
+}
+function main(out: Stdout) {
+    var ys = [1, 2];
+    print(out, to_string(size(sink ys)));
+}

@@ -1,0 +1,2 @@
+rule: R15
+expect: abort R0003

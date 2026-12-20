@@ -1,0 +1,5 @@
+rule: E2
+expect: refuse
+diagnostic: G0003 (E5) at e2-pm-outside-text.pap, sentence 1 (e2-pm-outside-text.pap:1:1): Let the opening be 3 p.m.
+message: in `3 p . m` a number has words after it: a time, a date or a unit is not a kind of exact English yet
+control: Let the opening be "3 p.m.".

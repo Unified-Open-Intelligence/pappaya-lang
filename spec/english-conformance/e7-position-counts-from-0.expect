@@ -1,0 +1,10 @@
+rule: E7
+expect: accept
+says: Say the item at position 1 in (a list of 10, 20 and 30) (counting from 0).
+says: Say the item at position 1 in (a list of 10, 20 and 30) (counting from 0).
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string([10, 20, 30][1]));
+strict:     print(out_0, to_string([10, 20, 30][1]));
+strict: }
+output: 20
+output: 20

@@ -1,0 +1,6 @@
+rule: E15
+expect: refuse
+diagnostic: G0007 (E3) at e15-two-heads-without-a-colon.pap, sentence 1 (e15-two-heads-without-a-colon.pap:1:1): To show.
+message: a procedure's head ends with a colon, and its numbered steps follow it
+diagnostic: G0007 (E3) at e15-two-heads-without-a-colon.pap, sentence 2 (e15-two-heads-without-a-colon.pap:2:1): To show.
+message: a procedure's head ends with a colon, and its numbered steps follow it

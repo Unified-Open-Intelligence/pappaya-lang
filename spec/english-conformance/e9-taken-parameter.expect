@@ -1,0 +1,14 @@
+rule: E9
+expect: accept
+says: To size using xs (list of numbers, taken), giving number:
+says: 1. Give back the number of items in the xs.
+says: Start the ys at a list of 1 and 2.
+says: Say the result of size using the ys.
+strict: function size(sink xs: List[Int]) -> Int {
+strict:     return len(xs);
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     var ys = [1, 2];
+strict:     print(out_0, to_string(size(sink ys)));
+strict: }
+output: 2

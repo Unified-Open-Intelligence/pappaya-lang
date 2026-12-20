@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-quoted-name-with-a-dot.pap, sentence 1 (e5-quoted-name-with-a-dot.pap:1:1): To draw using 'a.b' (number):
+message: 'a.b' is not one name: a quoted name for a parameter is one word of letters, digits and _, starting with a small letter, or with _ and at least one more of them
+control: To draw using 'a_b' (number):

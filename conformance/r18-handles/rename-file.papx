@@ -1,0 +1,12 @@
+function main(fs: Fs) -> Result[String, IoError] {
+    write_file(fs, "a.txt", "moved")?;
+    rename_file(fs, "a.txt", "b.txt")?;
+    match read_file(fs, "a.txt") {
+        Ok(_) => {
+            return Ok("a.txt is still there");
+        }
+        Err(_) => {
+            return read_file(fs, "b.txt");
+        }
+    }
+}

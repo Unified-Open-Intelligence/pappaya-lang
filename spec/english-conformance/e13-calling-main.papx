@@ -1,0 +1,7 @@
+function repeat(out_0: Stdout) {
+    main(out_0);
+    main(out_0);
+}
+function main(out_0: Stdout) {
+    print(out_0, "hi");
+}

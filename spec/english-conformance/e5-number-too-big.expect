@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-number-too-big.pap, sentence 1 (e5-number-too-big.pap:1:1): Let the x be 9223372036854775808.
+message: `9223372036854775808` is past the largest number exact English holds, which is 9223372036854775807 for a whole number
+control: Let the x be 9223372036854775807.

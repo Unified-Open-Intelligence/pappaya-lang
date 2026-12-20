@@ -1,0 +1,3 @@
+rule: R19
+expect: exit 1
+stderr: error: Ok(1)\n

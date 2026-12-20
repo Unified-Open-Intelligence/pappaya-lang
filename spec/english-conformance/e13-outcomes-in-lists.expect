@@ -1,0 +1,16 @@
+rule: E13
+expect: accept
+says: To ping:
+says: 1. Say "ping".
+says: To half using n (number), giving number or failure of text:
+says: 1. If the remainder of the n divided by 2 is 1, give back failure with "odd".
+says: 2. Give back the n divided by 2 (the remainder is dropped).
+says: Let the rs be a list of (the outcome of half using 4) and (the outcome of half using 3).
+says: Let the first be the item at position 0 in the rs (counting from 0).
+says: If the first is success with 2 and the outcome of half using 5 is not success with 1, ping.
+says: Let the us be a list of (the result of ping) and (the result of ping).
+says: Say the number of items in the us.
+output: ping
+output: ping
+output: ping
+output: 2

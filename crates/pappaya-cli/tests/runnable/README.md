@@ -1,0 +1,7 @@
+# pappaya-cli/tests/runnable
+
+Shared by `build.rs`, `clean_folder.rs`, `guide.rs` and `text_file_busy.rs` through `mod runnable;`. Cargo does not build a subfolder as a test of its own.
+
+| File | What it holds |
+|---|---|
+| `mod.rs` | `copy(from, to)`, the one way a test here copies a program it then runs. It makes the copy's folder, reads the original's permission bits and has a short-lived `/bin/cp` copy the file; `cp` gives a new file the original's mode cut by the umask, so `copy` then sets the copy's mode to the original's bits by path. Last it opens the copy read-only and syncs it with `sync_all`, and only then returns success. The test process never opens the copy for writing. A test binary starts processes from many threads, and on Linux a child started by fork holds a copy of each of its parent's descriptors until it calls exec; if one of them were the copy's write descriptor, running the copy in the meantime would fail with `Text file busy` (ETXTBSY), as the guide's clean step did with `env: './adder': Text file busy`. `cp` starts nothing and has ended before `copy` returns, so no process holds the copy open for writing when a test runs it; a child that inherits the read-only descriptor cannot cause it. A folder that cannot be made, an original that cannot be read, a `cp` that does not start or fails, a mode that cannot be set and a sync that fails are each returned at once as an error, a failed `cp` with its status and standard error; nothing is retried. `text_file_busy.rs` checks it. |

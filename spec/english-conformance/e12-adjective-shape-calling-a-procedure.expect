@@ -1,0 +1,8 @@
+rule: E12
+expect: accept
+says: To 'is_answer' using 'it' (number), giving number or failure of text:
+says: 1. Give back the 'it'.
+says: To 'is_hot' using 'it' (number), giving true or false:
+says: 1. Give back whether the outcome of 'is_answer' using the 'it' is success with 1.
+says: If the result of 'is_hot' using 1 is true, say "hot".
+output: hot

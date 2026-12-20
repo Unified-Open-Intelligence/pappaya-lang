@@ -1,0 +1,17 @@
+function main(out_0: Stdout) {
+    var next_2 = 1;
+    let last_2 = 2;
+    var going_2 = next_2 <= last_2;
+    while going_2 {
+        let i = next_2;
+        var next_1 = 1;
+        let last_1 = 2;
+        var going_1 = next_1 <= last_1;
+        while going_1 {
+            let j = next_1;
+            print(out_0, to_string(i * 10 + j));
+            if next_1 == last_1 { going_1 = false; } else { next_1 = next_1 + 1; }
+        }
+        if next_2 == last_2 { going_2 = false; } else { next_2 = next_2 + 1; }
+    }
+}

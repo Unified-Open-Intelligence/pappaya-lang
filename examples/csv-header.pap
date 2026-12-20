@@ -1,0 +1,13 @@
+The program gives back nothing or failure of text.
+
+To show using header (text):
+1. Start the count at 0.
+2. For each name in the result of split using the header and ",":
+2.1. Add 1 to the count.
+2.2. Say the count as text followed by ". " followed by name.
+
+If the number of items in the arguments is not 1, give back failure with "give one file name".
+Let the file name be the item at position 0 in the arguments.
+Depending on the contents of the file the file name:
+1. If it is success with text, show using the item at position 0 in (the result of split using text and "\n").
+2. If it is failure with anything, give back failure with ("cannot read " followed by the file name).

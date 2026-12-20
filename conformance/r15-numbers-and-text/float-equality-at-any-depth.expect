@@ -1,0 +1,2 @@
+rule: R15
+expect: value [true, true, false, true, true, true, true, false]

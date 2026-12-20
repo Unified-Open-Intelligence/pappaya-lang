@@ -1,0 +1,104 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 1 (e15-reading-stops-at-the-50th-refusal.pap:1:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+control: Let the missing be 1.
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 2 (e15-reading-stops-at-the-50th-refusal.pap:2:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 3 (e15-reading-stops-at-the-50th-refusal.pap:3:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 4 (e15-reading-stops-at-the-50th-refusal.pap:4:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 5 (e15-reading-stops-at-the-50th-refusal.pap:5:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 6 (e15-reading-stops-at-the-50th-refusal.pap:6:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 7 (e15-reading-stops-at-the-50th-refusal.pap:7:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 8 (e15-reading-stops-at-the-50th-refusal.pap:8:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 9 (e15-reading-stops-at-the-50th-refusal.pap:9:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 10 (e15-reading-stops-at-the-50th-refusal.pap:10:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 11 (e15-reading-stops-at-the-50th-refusal.pap:11:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 12 (e15-reading-stops-at-the-50th-refusal.pap:12:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 13 (e15-reading-stops-at-the-50th-refusal.pap:13:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 14 (e15-reading-stops-at-the-50th-refusal.pap:14:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 15 (e15-reading-stops-at-the-50th-refusal.pap:15:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 16 (e15-reading-stops-at-the-50th-refusal.pap:16:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 17 (e15-reading-stops-at-the-50th-refusal.pap:17:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 18 (e15-reading-stops-at-the-50th-refusal.pap:18:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 19 (e15-reading-stops-at-the-50th-refusal.pap:19:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 20 (e15-reading-stops-at-the-50th-refusal.pap:20:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 21 (e15-reading-stops-at-the-50th-refusal.pap:21:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 22 (e15-reading-stops-at-the-50th-refusal.pap:22:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 23 (e15-reading-stops-at-the-50th-refusal.pap:23:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 24 (e15-reading-stops-at-the-50th-refusal.pap:24:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 25 (e15-reading-stops-at-the-50th-refusal.pap:25:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 26 (e15-reading-stops-at-the-50th-refusal.pap:26:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 27 (e15-reading-stops-at-the-50th-refusal.pap:27:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 28 (e15-reading-stops-at-the-50th-refusal.pap:28:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 29 (e15-reading-stops-at-the-50th-refusal.pap:29:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 30 (e15-reading-stops-at-the-50th-refusal.pap:30:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 31 (e15-reading-stops-at-the-50th-refusal.pap:31:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 32 (e15-reading-stops-at-the-50th-refusal.pap:32:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 33 (e15-reading-stops-at-the-50th-refusal.pap:33:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 34 (e15-reading-stops-at-the-50th-refusal.pap:34:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 35 (e15-reading-stops-at-the-50th-refusal.pap:35:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 36 (e15-reading-stops-at-the-50th-refusal.pap:36:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 37 (e15-reading-stops-at-the-50th-refusal.pap:37:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 38 (e15-reading-stops-at-the-50th-refusal.pap:38:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 39 (e15-reading-stops-at-the-50th-refusal.pap:39:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 40 (e15-reading-stops-at-the-50th-refusal.pap:40:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 41 (e15-reading-stops-at-the-50th-refusal.pap:41:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 42 (e15-reading-stops-at-the-50th-refusal.pap:42:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 43 (e15-reading-stops-at-the-50th-refusal.pap:43:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 44 (e15-reading-stops-at-the-50th-refusal.pap:44:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 45 (e15-reading-stops-at-the-50th-refusal.pap:45:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 46 (e15-reading-stops-at-the-50th-refusal.pap:46:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 47 (e15-reading-stops-at-the-50th-refusal.pap:47:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 48 (e15-reading-stops-at-the-50th-refusal.pap:48:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 49 (e15-reading-stops-at-the-50th-refusal.pap:49:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+diagnostic: G0005 (E4) at e15-reading-stops-at-the-50th-refusal.pap, sentence 50 (e15-reading-stops-at-the-50th-refusal.pap:50:1): Say the missing.
+message: nothing named `the missing` exists here: a name is made in an earlier sentence
+stop: reading stopped after 50 refusals

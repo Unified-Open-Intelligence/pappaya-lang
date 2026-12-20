@@ -1,0 +1,4 @@
+function main(out: Stdout) -> Result[Unit, String] {
+    print(out, "checking");
+    return Err("row 3 has no number");
+}

@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0100 (R1) at e10-say-a-decimal.pap, sentence 2 (e10-say-a-decimal.pap:2:1): Say the rate.
+message: this place needs text, but the value here is a decimal
+control: If the rate is 1.5, say "1.5".

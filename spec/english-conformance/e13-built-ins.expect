@@ -1,0 +1,43 @@
+rule: E13
+expect: accept
+says: Let the cs be the result of chars using "ab".
+says: Say the result of join using the cs and "-".
+says: Say the result of join using (the result of split words using " a  b ") and ",".
+says: Say the result of join using (the result of split using "a;b" and ";") and "+".
+says: Say the result of to lower using "AB".
+says: Say the result of trim using "  x ".
+says: If "7" is a digit, say "digit".
+says: If "pappaya" starts with "pap", say "starts".
+says: Say the part of "pappaya" from 0 to 3 (3 is not included).
+says: Depending on the result of get using (a list of 1 and 2) and 5:
+says: 1. If it is some v, say v.
+says: 2. If it is no value, say "none".
+says: Depending on the result of checked add using 9223372036854775807 and 1:
+says: 1. If it is some v, say v.
+says: 2. If it is no value, say "overflow".
+says: Depending on the result of checked sub using 1 and 2:
+says: 1. If it is some v, say v.
+says: 2. If it is no value, do nothing.
+says: Depending on the result of checked mul using 3 and 4:
+says: 1. If it is some v, say v.
+says: 2. If it is no value, do nothing.
+says: Say the result of min using 3 and 4.
+says: Say the result of max using 3 and 4.
+says: Say the result of abs using -5.
+says: Say the result of clamp using 15, 0 and 10.
+output: a-b
+output: a,b
+output: a+b
+output: ab
+output: x
+output: digit
+output: starts
+output: pap
+output: none
+output: overflow
+output: -1
+output: 12
+output: 3
+output: 4
+output: 5
+output: 10

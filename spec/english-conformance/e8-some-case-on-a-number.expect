@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: E0118 (R7) at e8-some-case-on-a-number.pap, sentence 2 (e8-some-case-on-a-number.pap:2:1): 1. If it is some n, say n.
+message: the case some value does not fit a number
+control: If it is 1, say 1.

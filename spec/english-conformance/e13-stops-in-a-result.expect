@@ -1,0 +1,12 @@
+rule: E13
+expect: accept
+says: To check using n (number), giving nothing or failure of text:
+says: 1. If the n is more than 3 (3 is not included), give back failure with "big".
+says: 2. If the n is 0, stop.
+says: To repeat, giving nothing or failure of text:
+says: 1. Stop.
+says: 2. Stop.
+says: Depending on the outcome of check using 0:
+says: 1. If it is success with anything, say "ok".
+says: 2. If it is failure with e, say e.
+output: ok

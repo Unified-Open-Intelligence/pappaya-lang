@@ -1,0 +1,9 @@
+function main() -> List[Int] {
+    var xs = [1, 2];
+    var total = 0;
+    for x in xs {
+        push(inout xs, x);
+        total = total + x;
+    }
+    return [total, len(xs)];
+}

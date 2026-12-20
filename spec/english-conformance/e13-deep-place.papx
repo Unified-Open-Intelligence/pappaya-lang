@@ -1,0 +1,6 @@
+struct Box { xs: List[Int] }
+function main(out: Stdout) {
+    var b = Box { xs: [1, 2] };
+    b.xs[1] = 5;
+    print(out, to_string(b.xs[1]));
+}

@@ -1,0 +1,4 @@
+Let the x (optional number) be no value.
+Depending on the x:
+1. If it is some n, say n.
+2. If it is no value, say "none".

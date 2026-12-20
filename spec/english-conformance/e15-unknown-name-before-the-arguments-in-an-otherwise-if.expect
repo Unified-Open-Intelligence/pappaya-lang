@@ -1,0 +1,6 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-unknown-name-before-the-arguments-in-an-otherwise-if.pap, sentence 3 (e15-unknown-name-before-the-arguments-in-an-otherwise-if.pap:3:1): 1.1. Say the missingthing.
+message: nothing named `the missingthing` exists here: a name is made in an earlier sentence
+diagnostic: G0007 (E3) at e15-unknown-name-before-the-arguments-in-an-otherwise-if.pap, sentence 4 (e15-unknown-name-before-the-arguments-in-an-otherwise-if.pap:4:1): 1. Otherwise, if the number of items in the arguments is 0, say 2.
+message: the arguments can be used only in the program's own statements

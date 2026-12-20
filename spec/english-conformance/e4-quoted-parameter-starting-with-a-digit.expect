@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-parameter-starting-with-a-digit.pap, sentence 1 (e4-quoted-parameter-starting-with-a-digit.pap:1:1): To draw using '1once' (number):
+message: `'1once'` cannot name a parameter: a name is plain words of letters and digits, each beginning with a letter, or one lower name in quotes
+control: To draw using 'once1' (number):

@@ -1,0 +1,6 @@
+function relay(out: Stdout) {
+    main(["x"], out);
+}
+function main(args: List[String], out: Stdout) {
+    print(out, "hi");
+}

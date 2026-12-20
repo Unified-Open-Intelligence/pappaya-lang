@@ -1,0 +1,11 @@
+rule: E7
+expect: accept
+says: Start the xs (list of texts) at an empty list.
+says: Add "a" to the xs.
+says: Say the number of items in the xs.
+strict: function main(out_0: Stdout) {
+strict:     var xs: List[String] = [];
+strict:     push(inout xs, "a");
+strict:     print(out_0, to_string(len(xs)));
+strict: }
+output: 1

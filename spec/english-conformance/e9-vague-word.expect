@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0005 (E4) at e9-vague-word.pap, sentence 2 (e9-vague-word.pap:2:1): If the width is big, say "big".
+message: nothing named `big` exists here: a name is made in an earlier sentence
+control: If the width is more than 50, say "big".

@@ -1,0 +1,22 @@
+function check(n: Int) -> Result[Result[Int, String], String] {
+    if n < 0 { return Err("negative"); }
+    if n == 0 { return Ok(Err("zero")); }
+    return Ok(Ok(n));
+}
+function show(out: Stdout, r: Result[Int, String]) {
+    match r {
+        Ok(v) => { print(out, to_string(v)); }
+        Err(e) => { print(out, e); }
+    }
+}
+function main(out: Stdout) -> Result[Unit, String] {
+    let a = check(5)?;
+    let u = show(out, a);
+    let b = check(0)?;
+    show(out, b);
+    let c = check(-1);
+    let w = print(out, "end");
+    let d = c?;
+    show(out, d);
+    return Ok(());
+}

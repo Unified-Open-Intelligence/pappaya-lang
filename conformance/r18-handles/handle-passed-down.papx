@@ -1,0 +1,7 @@
+function greet(to: Stdout, name: String) {
+    print(to, "hello, " + name);
+}
+
+function main(out: Stdout) {
+    greet(out, "Ada");
+}

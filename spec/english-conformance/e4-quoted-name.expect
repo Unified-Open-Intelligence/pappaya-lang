@@ -1,0 +1,9 @@
+rule: E4
+expect: accept
+says: Let the 'wordCount' be 5.
+says: Say the 'wordCount'.
+strict: function main(out_0: Stdout) {
+strict:     let wordCount = 5;
+strict:     print(out_0, to_string(wordCount));
+strict: }
+output: 5

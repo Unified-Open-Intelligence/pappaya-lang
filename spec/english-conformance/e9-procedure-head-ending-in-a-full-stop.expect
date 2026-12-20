@@ -1,0 +1,4 @@
+rule: E9
+expect: refuse
+diagnostic: G0007 (E3) at e9-procedure-head-ending-in-a-full-stop.pap, sentence 1 (e9-procedure-head-ending-in-a-full-stop.pap:1:1): To show.
+message: a procedure's head ends with a colon, and its numbered steps follow it

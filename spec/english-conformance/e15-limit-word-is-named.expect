@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0004 (E4) at e15-limit-word-is-named.pap, sentence 1 (e15-limit-word-is-named.pap:1:1): Let the count twice be 1.
+message: `the count twice` uses `twice`, a limit word: exact English keeps it for limits, so a name in words cannot hold it
+control: Let the count double be 1.

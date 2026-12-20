@@ -1,0 +1,13 @@
+rule: E7
+expect: accept
+says: Each patient has: name (text) and age (number).
+says: Start the p at a new patient with name "Ann" and age 4.
+says: Add 1 to the age of the p.
+says: Say the name of the p followed by " is " followed by the age of the p as text.
+strict: struct Patient { name: String, age: Int }
+strict: function main(out_0: Stdout) {
+strict:     var p = Patient { name: "Ann", age: 4 };
+strict:     p.age = p.age + 1;
+strict:     print(out_0, p.name + " is " + to_string(p.age));
+strict: }
+output: Ann is 5

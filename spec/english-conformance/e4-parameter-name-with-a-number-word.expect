@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0004 (E4) at e4-parameter-name-with-a-number-word.pap, sentence 1 (e4-parameter-name-with-a-number-word.pap:1:1): To draw using price two (number):
+message: `price two` has a number or a limit word in it, which the name of a parameter cannot have
+control: To draw using price2 (number):

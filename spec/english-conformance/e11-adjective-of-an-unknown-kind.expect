@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0005 (E4) at e11-adjective-of-an-unknown-kind.pap, sentence 1 (e11-adjective-of-an-unknown-kind.pap:1:1): Each blob is big when it is more than 1.
+message: `blob` is not a kind exact English knows
+control: Each number is big when it is more than 1.

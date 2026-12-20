@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0003 (E5) at e9-adjective-reserved-word.pap, sentence 1 (e9-adjective-reserved-word.pap:1:1): Each number is true when it is more than 5.
+message: an adjective is named in plain words, none of them a reserved word, a number or a limit word
+control: Each number is large when it is more than 5.

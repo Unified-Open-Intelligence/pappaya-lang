@@ -1,0 +1,2 @@
+rule: S3
+expect: error P0008

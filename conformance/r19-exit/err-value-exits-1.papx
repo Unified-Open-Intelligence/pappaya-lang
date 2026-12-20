@@ -1,0 +1,4 @@
+function main(fs: Fs) -> Result[String, IoError] {
+    let text = read_file(fs, "missing.csv")?;
+    return Ok(text);
+}

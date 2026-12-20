@@ -1,0 +1,17 @@
+rule: E7
+expect: accept
+says: To combine using x (number) and y (number), giving number:
+says: 1. Give back the x times 10 plus the y.
+says: To double using n (number), giving number:
+says: 1. Give back the n times 2.
+says: Say the result of combine using (the result of double using 3) and 4.
+strict: function combine(x: Int, y: Int) -> Int {
+strict:     return x * 10 + y;
+strict: }
+strict: function double(n: Int) -> Int {
+strict:     return n * 2;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(combine(double(3), 4)));
+strict: }
+output: 64

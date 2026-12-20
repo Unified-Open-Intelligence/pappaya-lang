@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Say 4.
+says: Say 4 as text followed by "!".
+output: 4
+output: 4!

@@ -1,0 +1,32 @@
+rule: E7
+expect: accept
+says: To fallback, giving number:
+says: 1. Say "fallback ran".
+says: 2. Give back 7.
+says: Let the first be the number written in "42", or (the result of fallback) if there is none.
+says: Let the second be the number written in "x", or (the result of fallback) if there is none.
+says: Say the first.
+says: Say the second.
+strict: function fallback(out_0: Stdout) -> Int {
+strict:     print(out_0, "fallback ran");
+strict:     return 7;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     var number_1 = 0;
+strict:     match parse_int("42") {
+strict:         Some(found_1) => { number_1 = found_1; }
+strict:         None => { number_1 = fallback(out_0); }
+strict:     }
+strict:     let first = number_1;
+strict:     var number_2 = 0;
+strict:     match parse_int("x") {
+strict:         Some(found_2) => { number_2 = found_2; }
+strict:         None => { number_2 = fallback(out_0); }
+strict:     }
+strict:     let second = number_2;
+strict:     print(out_0, to_string(first));
+strict:     print(out_0, to_string(second));
+strict: }
+output: fallback ran
+output: 42
+output: 7

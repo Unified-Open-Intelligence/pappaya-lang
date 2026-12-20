@@ -1,0 +1,6 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at chapter Steps, sentence 1 (e3-heading-between-an-owner-and-its-first-step.pap:3:1): 1. Say 1.
+message: this numbered line has no sentence ending in a colon to own it
+diagnostic: G0007 (E3) at e3-heading-between-an-owner-and-its-first-step.pap, sentence 1 (e3-heading-between-an-owner-and-its-first-step.pap:1:1): If true:
+message: a sentence that ends with a colon owns numbered steps, and this one has none

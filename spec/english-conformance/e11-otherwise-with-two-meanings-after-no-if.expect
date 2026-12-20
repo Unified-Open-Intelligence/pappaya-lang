@@ -1,0 +1,9 @@
+rule: E11
+expect: refuse
+diagnostic: G0007 (E3) at e11-otherwise-with-two-meanings-after-no-if.pap, sentence 3 (e11-otherwise-with-two-meanings-after-no-if.pap:3:1): Otherwise, if true and true or false, say 2.
+message: an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level
+control: If (true and true) or false, say 2.
+diagnostic: G0002 (E11) at e11-otherwise-with-two-meanings-after-no-if.pap, sentence 3 (e11-otherwise-with-two-meanings-after-no-if.pap:3:1): Otherwise, if true and true or false, say 2.
+message: this sentence has more than one meaning
+reading: Otherwise, if (true and true) or false, say 2.
+reading: Otherwise, if true and (true or false), say 2.

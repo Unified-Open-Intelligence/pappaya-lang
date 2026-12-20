@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: E0116 (R1) at e5-item-of-a-text.pap, sentence 2 (e5-item-of-a-text.pap:2:1): Say the item at position 0 in the name.
+message: only a list has an item at a position, but this is text
+control: Say the part of the name from 0 to 1 (1 is not included).

@@ -1,0 +1,6 @@
+Each color is one of: red or green.
+Let the c be red.
+Depending on the c:
+1. If it is red, say "r".
+2. If it is purple, say "p".
+3. Otherwise, say "o".

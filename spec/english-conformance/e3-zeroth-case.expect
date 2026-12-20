@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-zeroth-case.pap, sentence 2 (e3-zeroth-case.pap:2:1): Depending on the n:
+message: a sentence that ends with a colon owns numbered steps, and this one has none: the numbered line under it stands where 1. belongs

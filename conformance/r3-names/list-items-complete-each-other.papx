@@ -1,0 +1,6 @@
+struct Two { a: List[Option[Int]], b: List[List[Int]] }
+
+function main() -> List[List[Option[Int]]] {
+    let a = [None, Some(1)];
+    return [a];
+}

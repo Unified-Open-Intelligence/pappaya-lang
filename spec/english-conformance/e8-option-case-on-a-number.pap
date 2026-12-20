@@ -1,0 +1,4 @@
+Each color is one of: red or green.
+Depending on 1:
+1. If it is red, say "x".
+2. Otherwise, do nothing.

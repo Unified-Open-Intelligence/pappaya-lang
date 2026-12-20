@@ -1,0 +1,5 @@
+rule: R19
+closed: stderr
+expect: abort R0001
+at: 4:12
+stdout: kept\n

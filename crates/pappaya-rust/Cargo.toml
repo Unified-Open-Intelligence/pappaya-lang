@@ -1,0 +1,18 @@
+[package]
+name = "pappaya-rust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "pin.rs"
+
+[dependencies]
+pappaya-check = { path = "../pappaya-check" }
+pappaya-diag = { path = "../pappaya-diag" }
+pappaya-english = { path = "../pappaya-english" }
+sha2 = { workspace = true }
+
+[dev-dependencies]
+pappaya-rt = { path = "../pappaya-rt" }
+pappaya-syntax = { path = "../pappaya-syntax" }

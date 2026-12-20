@@ -1,0 +1,5 @@
+function f(a: Int) {
+    let a = 1;
+}
+
+function main() {}

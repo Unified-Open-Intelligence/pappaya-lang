@@ -1,0 +1,8 @@
+function main() -> List[String] {
+    var out: List[String] = [];
+    for n in [min(1, 2), max(1, 2), abs(-3), clamp(5, 0, 3), clamp(-5, 0, 3)] {
+        push(inout out, to_string(n));
+    }
+    push(inout out, to_string(-42));
+    return out;
+}

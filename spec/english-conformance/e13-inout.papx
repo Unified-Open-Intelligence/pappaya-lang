@@ -1,0 +1,8 @@
+function bump(inout x: Int) {
+    x = x + 1;
+}
+function main(out: Stdout) {
+    var a = 1;
+    bump(inout a);
+    print(out, to_string(a));
+}

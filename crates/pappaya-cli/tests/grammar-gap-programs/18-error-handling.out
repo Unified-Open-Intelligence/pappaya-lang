@@ -1,0 +1,4 @@
+settings.txt: port 8080, 4 workers
+settings-bad.txt: line 2: workers is not a whole number: many
+settings-two-equals.txt: line 1: workers is not a whole number: 2=3
+no-such-settings.txt: no file named no-such-settings.txt

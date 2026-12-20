@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-two-values-side-by-side.pap, sentence 1 (e5-two-values-side-by-side.pap:1:1): Say 1 "a".
+message: `1 "a"` is not a value this place takes
+control: Say 1 as text followed by "a".

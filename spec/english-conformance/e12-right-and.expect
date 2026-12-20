@@ -1,0 +1,7 @@
+rule: E12
+expect: accept
+says: If 1 is 1 and (2 is 2 and 3 is 3), say "x".
+strict: function main(out_0: Stdout) {
+strict:     if 1 == 1 and (2 == 2 and 3 == 3) { print(out_0, "x"); }
+strict: }
+output: x

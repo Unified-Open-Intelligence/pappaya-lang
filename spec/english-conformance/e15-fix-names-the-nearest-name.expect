@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-fix-names-the-nearest-name.pap, sentence 2 (e15-fix-names-the-nearest-name.pap:2:1): Say the totl.
+message: nothing named `the totl` exists here: a name is made in an earlier sentence; did you mean `the total`?
+fix: Say the total.

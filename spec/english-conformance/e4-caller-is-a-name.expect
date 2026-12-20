@@ -1,0 +1,9 @@
+rule: E4
+expect: accept
+says: Let the caller be "Bo".
+says: Say the caller.
+strict: function main(out_0: Stdout) {
+strict:     let caller = "Bo";
+strict:     print(out_0, caller);
+strict: }
+output: Bo

@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-a-is-not-a-number.pap, sentence 1 (e5-a-is-not-a-number.pap:1:1): Let the count be a 5.
+message: `a 5` uses `a`, a reserved word: exact English keeps it for its own forms, so a name in words cannot hold it
+control: Let the count be 5.

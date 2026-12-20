@@ -1,0 +1,4 @@
+rule: E2
+expect: refuse
+diagnostic: G0003 (E5) at e2-heading-and-step-in-a-text-over-lines.pap, sentence 1 (e2-heading-and-step-in-a-text-over-lines.pap:1:1): Say "one # Title 2. two".
+message: a text ends on the line it starts on, and this one does not

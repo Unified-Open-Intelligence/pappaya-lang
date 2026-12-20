@@ -1,0 +1,13 @@
+function size(n: Int) -> String {
+    if n < 10 {
+        return "small";
+    } else if n < 100 {
+        return "medium";
+    } else {
+        return "large";
+    }
+}
+
+function main() -> List[String] {
+    return [size(1), size(50), size(500)];
+}

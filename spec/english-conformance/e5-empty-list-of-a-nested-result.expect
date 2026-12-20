@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-a-nested-result.pap, sentence 1 (e5-empty-list-of-a-nested-result.pap:1:1): Let the n (list of texts) be an empty list of (number or failure of (number or failure of text)).
+message: an empty list of (number or failure of (number or failure of text)) is given where a list of texts is wanted
+control: Let the n (list of texts) be an empty list of texts.

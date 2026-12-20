@@ -1,0 +1,3 @@
+function main() -> List[Result[Unit, Int]] {
+    return [Ok(()), Ok(( ))];
+}

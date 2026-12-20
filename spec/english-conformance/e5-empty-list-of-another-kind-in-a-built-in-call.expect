@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind-in-a-built-in-call.pap, sentence 1 (e5-empty-list-of-another-kind-in-a-built-in-call.pap:1:1): Join using (an empty list of numbers) and "".
+message: an empty list of numbers is given where a list of texts is wanted
+control: Join using (an empty list of texts) and "".

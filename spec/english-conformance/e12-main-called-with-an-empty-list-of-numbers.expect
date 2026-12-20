@@ -1,0 +1,5 @@
+rule: E12
+expect: refuse
+diagnostic: G0009 (E5) at e12-main-called-with-an-empty-list-of-numbers.pap, sentence 2 (e12-main-called-with-an-empty-list-of-numbers.pap:2:1): 1. 'main' using (an empty list of numbers).
+message: an empty list of numbers is given where a list of texts is wanted
+control: 'main' using (an empty list of texts).

@@ -1,0 +1,13 @@
+rule: E1
+expect: accept
+says: # Prices
+says: Let the price be 3.
+says: # Totals
+says: Say the price times 2.
+unmapped: Let the price be 3.
+unmapped: Say the price times 2.
+strict: function main(out_0: Stdout) {
+strict:     let price = 3;
+strict:     print(out_0, to_string(price * 2));
+strict: }
+output: 6

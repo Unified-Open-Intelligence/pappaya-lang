@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: G0007 (E3) at e10-arguments-in-a-procedure.pap, sentence 2 (e10-arguments-in-a-procedure.pap:2:1): 1. Say the number of items in the arguments.
+message: the arguments can be used only in the program's own statements
+control: Say the number of items in (a list of "one").

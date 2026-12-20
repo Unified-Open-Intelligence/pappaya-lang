@@ -1,0 +1,2 @@
+rule: R17
+expect: value [Reply.Spoken("hi"), Reply.Silent]

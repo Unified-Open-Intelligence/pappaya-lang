@@ -1,0 +1,8 @@
+rule: E13
+expect: accept
+says: Each patient has: name (text) and age (number).
+says: Each patient is young when the age of it is less than 6 (6 is not included).
+says: Let the p be a new patient with name "Ann" and age 4.
+says: If the p is young, say "young".
+says: Otherwise, say "old".
+output: young

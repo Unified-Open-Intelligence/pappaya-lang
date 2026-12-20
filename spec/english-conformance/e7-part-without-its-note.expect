@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0003 (E5) at e7-part-without-its-note.pap, sentence 1 (e7-part-without-its-note.pap:1:1): Say the part of "abcd" from 1 to 3.
+message: `the part of "abcd" from 1 to 3` does not read as one value
+control: Say the part of "abcd" from 1 to 3 (3 is not included).

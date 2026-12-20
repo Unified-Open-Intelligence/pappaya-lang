@@ -1,0 +1,9 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-choice-options-on-the-next-line.pap, sentence 1 (e3-choice-options-on-the-next-line.pap:1:1): Each color is one of:
+message: a choice's options follow one of on the same line, not as steps
+diagnostic: G0001 (E11) at e3-choice-options-on-the-next-line.pap, sentence 2 (e3-choice-options-on-the-next-line.pap:2:1): red or green.
+message: no form of exact English fits this sentence
+shape: Let N be V.
+shape: If C, S.
+shape: Say V.

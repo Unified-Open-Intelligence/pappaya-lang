@@ -1,0 +1,7 @@
+rule: E5
+expect: accept
+says: Say "say \"hi\"".
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, "say \"hi\"");
+strict: }
+output: say "hi"

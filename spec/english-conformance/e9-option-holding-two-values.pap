@@ -1,0 +1,5 @@
+Each reply is one of: pair (number and text) or blank.
+Let the answer be pair with 1 and "one".
+Depending on the answer:
+1. If it is pair with n and t, say t.
+2. If it is blank, say "none".

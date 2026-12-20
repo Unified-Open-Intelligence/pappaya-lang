@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-another-kind-compared.pap, sentence 2 (e5-empty-list-of-another-kind-compared.pap:2:1): If (an empty list of numbers) is the names, say "same".
+message: an empty list of numbers is given where a list of texts is wanted
+control: If (an empty list of texts) is the names, say "same".

@@ -1,0 +1,6 @@
+To total using prices (list of numbers), giving number:
+1. Start the sum at 0.
+2. For each p in the prices, add p to the sum.
+3. Give back the sum.
+Let the xs be a list of 1, 2 and 3.
+Say the result of total using the xs.

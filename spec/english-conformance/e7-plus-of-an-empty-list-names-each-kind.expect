@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-plus-of-an-empty-list-names-each-kind.pap, sentence 1 (e7-plus-of-an-empty-list-names-each-kind.pap:1:1): Let the n be (an empty list of numbers) plus (a list of "b").
+message: plus needs two numbers or two decimals, but here it has a list of numbers and a list of texts
+control: Let the n be a list of (an empty list of texts) and (a list of "b").

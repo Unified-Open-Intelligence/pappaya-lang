@@ -1,0 +1,13 @@
+To check using n (number), giving number or failure of text:
+1. If the n is less than 0, give back failure with "negative".
+2. Give back the n.
+
+To count, giving number or failure of number:
+1. Let the t be the result of check using -1.
+2. Depending on the t:
+2.1. If it is success with n, give back n.
+2.2. If it is failure with why, give back failure with 7.
+
+Depending on the outcome of count:
+1. If it is success with n, say n.
+2. If it is failure with code, say code.

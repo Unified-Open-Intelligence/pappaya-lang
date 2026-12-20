@@ -1,0 +1,4 @@
+rule: E13
+expect: accept
+says: Say "hi".
+output: hi

@@ -1,0 +1,11 @@
+function main() -> List[Float] {
+    let z = 0.0;
+    var out: List[Float] = [0.0 * -1.0, -0.0, -z, -0.0 + 0.0, -0.0 + -0.0];
+    match get(out, 0) {
+        Some(kept) => {
+            push(inout out, kept);
+        }
+        None => {}
+    }
+    return out;
+}

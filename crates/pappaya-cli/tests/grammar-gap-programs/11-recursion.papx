@@ -1,0 +1,61 @@
+enum Tree {
+    Leaf,
+    Node(Tree, Int, Tree),
+}
+
+function insert(tree: Tree, value: Int) -> Tree {
+    match tree {
+        Tree.Leaf => {
+            return Tree.Node(Tree.Leaf, value, Tree.Leaf);
+        }
+        Tree.Node(left, here, right) => {
+            if value < here {
+                return Tree.Node(insert(left, value), here, right);
+            }
+            return Tree.Node(left, here, insert(right, value));
+        }
+    }
+}
+
+function in_order(tree: Tree, inout seen: List[Int]) {
+    match tree {
+        Tree.Leaf => {}
+        Tree.Node(left, here, right) => {
+            in_order(left, inout seen);
+            push(inout seen, here);
+            in_order(right, inout seen);
+        }
+    }
+}
+
+function depth(tree: Tree) -> Int {
+    match tree {
+        Tree.Leaf => {
+            return 0;
+        }
+        Tree.Node(left, _, right) => {
+            return 1 + max(depth(left), depth(right));
+        }
+    }
+}
+
+function hanoi_moves(disks: Int) -> Int {
+    if disks == 0 {
+        return 0;
+    }
+    return 2 * hanoi_moves(disks - 1) + 1;
+}
+
+function main() -> List[String] {
+    var tree = Tree.Leaf;
+    for value in [50, 30, 70, 20, 40, 60, 80, 35] {
+        tree = insert(tree, value);
+    }
+    var seen: List[Int] = [];
+    in_order(tree, inout seen);
+    var shown: List[String] = [];
+    for value in seen {
+        push(inout shown, to_string(value));
+    }
+    return [join(shown, " "), "depth " + to_string(depth(tree)), "hanoi with 20 disks: " + to_string(hanoi_moves(20))];
+}

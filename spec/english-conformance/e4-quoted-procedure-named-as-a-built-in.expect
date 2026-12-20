@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: E0113 (R11) at e4-quoted-procedure-named-as-a-built-in.pap, sentence 1 (e4-quoted-procedure-named-as-a-built-in.pap:1:1): To 'len' using x (number):
+message: len is the name of a built-in procedure, so no procedure the program defines can have it
+control: To 'len_' using x (number):

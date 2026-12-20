@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the total be 5.
+says: If the total is more than 3 (3 is not included), say "big".
+strict: function main(out_0: Stdout) {
+strict:     let total = 5;
+strict:     if total > 3 { print(out_0, "big"); }
+strict: }
+output: big

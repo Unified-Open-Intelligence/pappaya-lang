@@ -1,0 +1,3 @@
+function main(input: Stdin) -> Result[String, IoError] {
+    return read_all(input);
+}

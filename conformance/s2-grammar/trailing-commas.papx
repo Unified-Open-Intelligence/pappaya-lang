@@ -1,0 +1,8 @@
+struct P { x: Int, y: Int, }
+
+enum E { A, B, }
+
+function main() -> List[Int] {
+    let p = P { x: 1, y: 2, };
+    return [p.x, p.y,];
+}

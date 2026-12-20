@@ -1,0 +1,4 @@
+function main(out: Stdout) -> Result[Unit, String] {
+    print(out, "done");
+    return Ok(());
+}

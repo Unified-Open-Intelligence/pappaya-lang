@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0002 (E11) at e8-if-after-if-comma.pap, sentence 2 (e8-if-after-if-comma.pap:2:1): If the x is 1, if the x is 2, say "x".
+message: this sentence has more than one meaning
+control: If the x is 1 and the x is 2, say "x".

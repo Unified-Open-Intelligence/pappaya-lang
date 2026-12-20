@@ -1,0 +1,3 @@
+rule: S2
+expect: error P0001
+at: 3:9

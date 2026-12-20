@@ -1,0 +1,6 @@
+program: generated, 200000 locals
+input: none
+timing: 3 warm-ups, 10 runs
+command: pappaya check {program}
+unit: ms
+bar: under 500

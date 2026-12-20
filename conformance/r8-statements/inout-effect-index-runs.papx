@@ -1,0 +1,14 @@
+function mark(out: Stdout) -> Int {
+    print(out, "mark");
+    return 0;
+}
+
+function set(inout n: Int, to: Int) {
+    n = to;
+}
+
+function main(out: Stdout) -> List[List[Int]] {
+    var xs = [[0]];
+    set(inout xs[0][mark(out)], 2);
+    return xs;
+}

@@ -1,0 +1,6 @@
+program: bench/programs/mixed-chain-1000.papx
+input: none
+command: pappaya build {program} -o {work}/program
+unit: ms
+cache: warm
+bar: under 25000

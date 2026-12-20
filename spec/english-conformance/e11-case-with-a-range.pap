@@ -1,0 +1,4 @@
+Let the x be 3.
+Depending on the x:
+1. If it is more than 2, say "big".
+2. Otherwise, say "small".

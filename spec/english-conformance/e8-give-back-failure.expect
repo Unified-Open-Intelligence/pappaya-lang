@@ -1,0 +1,17 @@
+rule: E8
+expect: accept
+says: To check, giving number or failure of text:
+says: 1. Give back failure with "x".
+says: Depending on the outcome of check:
+says: 1. If it is success with n, say n.
+says: 2. If it is failure with why, say why.
+strict: function check() -> Result[Int, String] {
+strict:     return Err("x");
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     match check() {
+strict:         Ok(n) => { print(out_0, to_string(n)); }
+strict:         Err(why) => { print(out_0, why); }
+strict:     }
+strict: }
+output: x

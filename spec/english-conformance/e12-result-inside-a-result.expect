@@ -1,0 +1,12 @@
+rule: E12
+input: hello
+expect: accept
+says: To check, giving (number or failure of text) or failure of io error:
+says: 1. Read the rest of the input and call it the t.
+says: 2. If the t is "", give back success with (failure with "empty").
+says: 3. Give back success with (the number of characters in the t).
+says: The program gives back nothing or failure of io error.
+says: Depending on the result of check (stopping on failure):
+says: 1. If it is success with n, say n.
+says: 2. If it is failure with e, say e.
+output: 6

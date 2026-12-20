@@ -1,0 +1,1576 @@
+# Pappaya
+
+> Pappaya is a programming language written in exact English. A program is one `.pap` file or a folder of `.pap` files with `main.pap` as its entry point. The `pappaya` command checks, runs and builds programs by fixed rules, without AI.
+
+This file is made by `just agent-kit` and never edited by hand. It holds the exact English chapter of the specification and the English chapters of the guide, as `docs/agents/sources.txt` lists them; then the help of the `pappaya` command and of each of its commands; then one refused program for each English refusal code, with exactly what `pappaya check` prints on it.
+
+Relative links in the chapters refer to the original files in the source repository.
+
+Every code block has one of these labels:
+
+- `pap run`: a whole program that the check accepts, with what its run is given and what it gives. `pappaya run` and the built program both give exactly that. When the block names a `check` or `explain` command, it shows what that command prints instead, and `pappaya run` and the built program give the same as each other.
+- `pap refused`: a whole program that the check refuses, with exactly what `pappaya check` prints on it, or the command the block names.
+- `pap fragment`: text shown and never run: a sentence, part of a program, or strict code that the specification quotes.
+
+A `pap run` or `pap refused` block is made of parts, each opened by a line `-- NAME --`. The first part is the program, under its file name. Then come, in order and only when there is something to give: `command`, the `pappaya` command the block shows, when it is not the plain run or check; `args`, one argument on each line; `stdin`, the standard input; `file NAME`, a file in the folder before the run; then `stdout`, `stderr`, `file-after NAME` for a file the run makes or changes, and `status`, the exit status. A part missing from a block is empty: no arguments, no input, nothing written. A part's text is its lines, each ending with a line end; ` no-newline` after a part's name means its text has no line end at the end. Where a guide page shows a program's run in blocks of its own, each of those blocks is replaced by its one line in a code span, or by the name of the part of the block above that holds it.
+
+---
+
+From `spec/english-v0.md`:
+
+# Pappaya specification, v0: the exact English chapter
+
+## What this is
+
+This part of the specification defines **exact English**, the fixed English of Pappaya programs. It has two jobs:
+
+1. **The say-back.** For a program the core accepts (`spec/pappaya-v0.md`), `explain` checks that its exact English reads back before printing it (E13.2). The text is generated from the strict code by fixed rules (E12), with no AI, and reads back to the same strict code (E13). The reader and the say-back in `crates/pappaya-english` check this on every case, on every accepted strict program in the repository, and on seeded mutants of both.
+2. **English that compiles.** A person may write exact English directly. It compiles to strict code by the same rules (E14), with no AI.
+
+**Proposed translator and approval lock.** Today you can write a `.pap` file yourself or ask an agent to draft one. Pappaya does not translate free-form requests. The proposal works like this. An AI drafts strict code, the checker checks it and the person confirms the say-back. The lock then records the person's English, the strict code, the say-back, the model and glossary that produced them, and the source map (E13.3). A change to any of them asks for approval again, and no build runs the translator.
+
+Rules are numbered **E1** to **E16**, and the cases in `spec/english-conformance/` cite them. Refusals have `G` codes, listed at the end. Libraries add procedures, said with the call form (E8), never sentence forms.
+
+## Text
+
+**E1 Files, chapters and no comments.** A program is written in `.pap` files, in UTF-8.
+1. A program is one `.pap` file, or a folder of `.pap` files whose main file is `main.pap`. A file whose name starts with a dot, such as an editor's lock file or `._main.pap`, is hidden and is not part of the program, and neither is a folder inside the program's folder, whatever its name. A byte order mark at the very start of a file says how it is stored and is not part of its text; anywhere else it is a character like any other.
+2. Definitions (E9) may sit in any file and mean the same in all of them; their order does not matter. Statements (E8, E10) sit only in the main file, and a statement anywhere else is `G0007`.
+3. A heading is a line made of `#`, one space and a title. The title is read in Unicode normalisation form NFC, so a letter written as a base letter and a combining mark (`e` and U+0301) is the one letter NFC makes of them (`é`). A title is one or more words, separated by single spaces, that starts with a letter; a word is a letter or digit followed by letters, digits and combining marks (General_Category M), so `# हिन्दी` and `# Ϊ́` are titles. A heading starts a chapter, which runs to the next heading or the end of the file. Text before a file's first heading is the file's opening chapter, which has no title. Two chapters with one title in a program are `G0006`; its refusal names the chapter by its NFC title and quotes the heading as it was written. Two titles are one title when Unicode's canonical caseless match makes them equal: each is decomposed (NFD), folded by the C and F mappings of CaseFolding.txt and decomposed again, with the case folding of Unicode 18.0.0. So `# Prices` and `# PRICES` are one title, and so are `# Σ` and `# ς`, `# Straße` and `# STRASSE`, `# ﬀ` and `# FF`, `# ΐ` and `# Ϊ́`, `# X꟎` and `# X꟏`, and the Cherokee `# Ꭰ` and `# ꭰ` (both fold to `Ꭰ`); the dotless `ı` and `i` stay two letters, as that folding keeps them.
+4. A title is part of the program: the source map keeps it (E13.3), the say-back says it, and every diagnostic names the chapter by its title (E15). It does not change what the program does, and strict code has no chapters.
+5. **Pappaya English has no comments**. Every line that is not blank is a heading, a numbered step (E3) or part of a sentence, and every one is read. A line that is none of these, such as `#Prices`, `## Prices` or `// note`, is `G0001`.
+
+**E2 Sentences.** These rules apply outside double quotes.
+1. Letter case does not matter: a word is read as Unicode's lowercase mapping writes it, so `Say` and `SAY` are one word (titles are compared by full case folding, E1.3). Any run of white space (spaces, tabs, line ends and any other Unicode white space, such as a no-break space pasted from a document) counts as one space. Inside quotes, text is kept exactly.
+2. A sentence ends at a full stop followed by a space or a line end, or at a colon that ends a line. It also ends at the end of a paragraph: a blank line, a heading, a numbered line (E3) or the end of the file. The last full stop of a paragraph may be left out. A full stop inside a number (`1.5`), inside quotes or inside single quotes (E4.2) ends nothing, nor does the step number that starts a line (E3), nor a colon inside a line. Splitting comes first and never looks at words: `Dr.`, `St.` and `p.m.` outside quotes end a sentence.
+3. A sentence's place is its file, its chapter, its number in that chapter (counting from 1, steps included), and the line and column where it starts. A step starts at its number.
+
+**E3 Numbered steps.** A sentence that ends with a colon owns the numbered steps that follow it. Only "if", "Otherwise", "for each", counting, "while", "depending on", a case and a procedure (E8, E9) may end with a colon.
+1. A step is a line that starts, after any spaces, with a step number and a space. The steps a sentence owns are numbered `1.`, `2.`, `3.` with none missing when the owner is not a step; when the owner is step `N.`, they are `N.1.`, `N.2.` and so on, so `2.1.3.` is the third step owned by step `2.1.`. An "Otherwise" for step `N.` repeats its number (`N. Otherwise, S.`), and the steps an Otherwise owns are numbered afresh under it; only a step after step `N.` can repeat it, so a first step is never `0. Otherwise`. A case never repeats a number: a catch-all case (`N. Otherwise, S.` under "depending on") takes the next case number. Any other number is `G0007`.
+2. Each step is one sentence, which may run onto the lines below it. A list ends at the first sentence that is not numbered at its level or deeper, and at a heading: a step belongs only to an owner in its own chapter, so a numbered line after a heading has no owner unless a colon sentence in that chapter owns it.
+3. A step is a statement, or a case if its owner is "depending on". A definition used as a step is `G0007`. Steps nest as deep as the mapped strict code allows (S3): each owned list adds two levels, and code nested too deeply is the core's `P0008`, reported at the sentence that holds the deepest node. A Say adds two levels below its step, and a Say of a number three, so 48 nested ifs may end in a Say of a text term or a name, and 47 in a Say of a whole number term or name; a longer value in the Say adds the levels of its own operators and phrases.
+4. A colon sentence with no steps after it, and a numbered line with no owner, are `G0007`. When every numbered line under a colon sentence stands where none of its steps belongs (`2.` or `1.1.` where `1.` belongs), the sentence has no steps: its one refusal says so and names the number that belongs there, and those lines give no refusal of their own (E15.3). Under a sentence that has steps, a line out of order is refused at that line. `Do nothing.` as the only step of a list, or as the statement after a comma, is an empty block.
+
+## Words
+
+**E4 Names.** A name is one or more words, each a letter `a` to `z` followed by any letters and digits ("price", "word count", "mp3 player"), or a quoted name (2). Letter case is ignored, and a leading "the" is not part of the name. No word has a built-in meaning as a person or a role: "the caller" is a name like any other.
+1. These words are reserved, and a name holding one is `G0003`: a, an, and, anything, are, arguments, as, at, be, by, contain, contains, contents, divided, does, failure, false, followed, from, giving, if, in, included, is, it, minus, negative, next, no, not, nothing, of, on, or, otherwise, outcome, plus, position, remainder, rest, result, saying, some, starts, success, the, times, to, true, using, whether, with, without, writing. They are the joining words and the first words of the phrases of E6, E7 and E10, apart from "number", "item", "part" and "greater", whose phrases need a second fixed word ("of items in", "at position", "from", "than"); so no name can make a second reading of a phrase. A name holding a number (a word of digits, or a number word of E5) or a limit word (E6) is `G0004`. The first word of a procedure's name may not be the first word of a statement form in E8 or E10, nor `do` (`G0003`), except rename and the near forms (E11.2), which came later: a procedure `rename file` keeps its calls, and beside it the rename sentence and value are `G0006`. A name is checked in that order: reserved words, then numbers and limit words, then whether it exists.
+2. **Quoted names.** A strict name between single quotes names exactly that strict name: `'wordCount'`, `'next_1'`; an option, when it is quoted, is always quoted with its kind: `'Size.Small'`. Rule 1 and the kind-word rule of 3 do not apply inside the quotes. A quoted name is one strict name (S1) of the case strict code wants where it stands: a lower name (a small letter or `_` first) for a local, parameter, field or procedure, and an upper name for a kind, option or constant. `_` alone, a keyword and a word reserved for effects are never names, and `None`, `Some`, `Ok` and `Err` never name a kind or constant, nor an option quoted alone; quoted with its kind, as strict code writes it, an option may be any upper name (`'Choice.None'`). Any other quoted name, and a single quote with no closing one, are `G0003`. A quoted name strict code allows is allowed, a built-in function's name included (`'len'`).
+3. Names live in four sets: kinds (choices and records), adjectives, procedures and values. Values are locals, parameters, fields, options and constants. Options, constants, adjectives and procedures each name one thing in the whole program, and no two of them may share a name (`G0006`); a kind may share a name with anything but another kind, because kinds appear only where a kind is written and after "a new". A procedure may not have a built-in's spoken name (E7.1, `G0006`), nor be named `'main'`, which names the program's own `main` (E14.2, `G0006`); a quoted constant may not be a kind's strict name (`G0006`), since it maps to that name itself; two choices may share an option's name only when each use is quoted with its kind. The io error options of E10.1 count as options here, so a defined option named missing, denied, binary or failed is always quoted with its kind. A local or parameter written in words may not share a name with an option, a constant or an adjective (`G0006`), but it may share a kind's name. A quoted local or parameter names only its strict name and is always written quoted, so it never shares a name in this sense: `'fee_'` beside the constant fee is allowed, while `the fee` as a local is not. The kind words of E5 may not name a kind (`G0006`). Items, counters and bound names are locals. "The arguments" is a fixed phrase (E10), not a name. **New names** never break or change a program that worked before them. The built-ins of the core's list keep their spoken names, so a procedure named with one is `G0006` (`To trim using t (text), giving text:`, case `e4-procedure-named-like-a-built-in`). "To lower" stays `G0003` (case `e4-procedure-named-to-lower`): it holds the reserved word "to", and the reserved-word check of E4.1 rightly runs before the built-in-name check, so trim, not to lower, is the `G0006` case. A built-in added to the core later is not reserved (R11): a procedure may have its spoken name, and a call through that name reaches the procedure; where the program defines no such procedure, the call reaches the built-in, which English finds in the same lookup as the core's built-ins. An English synonym or phrase added later never adds a reserved word (E4.1). Where it would give a sentence a second reading, a reading of the whole sentence through the program's own names and the core's built-ins wins, whatever words the synonym spans: `Greet using the result of trim using " Bo ".` keeps its one reading beside a synonym for "greet using the result of trim". Two synonyms with one spelling give a sentence that uses them two readings (`G0002`). A synonym lands only when, with every reading kept, it gives no sentence of the regression corpus a second reading and changes none of its strict code, say-back or output. The corpus is every accepted program in `conformance/` and in these cases (each `.pap` file, folder or `says:` program, and its `.papx` or `strict:` code), every program of the guide with its English drafts, and every example run; `crates/pappaya-cli/tests/new_names.rs` checks it with a test-only synonym, which only a test build can add. A later built-in or synonym can become reserved only in a later edition, with a migration a program opts into.
+4. **Scopes.** A local made by a sentence of the main file that is not a step exists from that sentence to the end of the program's statements. A local made by a step exists from that step to the end of its list, including the steps nested under that step and under the steps after it. A local made by the statement after a comma exists only in that statement. A parameter exists in its procedure's steps, an item or counter only in its loop, and a case's bound names only in its case. A definition exists everywhere. Using a name where it does not exist is `G0005`. A local reused in its own scope is the core's `E0113`.
+
+**E5 Terms and kinds.** Each slot of a form takes one kind of value.
+- **Whole numbers:** digits, with an optional `-` directly before them (`-3`, `1200`), or the number words zero to ninety-nine (`twenty-one` or `twenty one`). "A" and "an" are never numbers. A comma with a digit directly before and after it, anywhere outside quotes, is `G0003`. A number outside the core's Int (S1) is `G0003`.
+- **Decimals:** digits, `.`, digits, with an optional `-` directly before them (`1.5`, `-0.25`). A decimal that is not finite as a core Float is `G0003`.
+- **Text:** characters between double quotes on one line, with the core's escapes `\n`, `\t`, `\"` and `\\` (S1); any other `\`, and any character the core refuses, is `G0003`. Every other character is kept as written, control characters such as a tab included, as the core keeps them. Text is exact: case and spaces are kept, and two texts are the same only when every character is.
+- **True or false:** the words `true` and `false`.
+- Times of day, dates and lengths of time are not terms: `5 pm` and `1 pm` are `G0003`, and `midnight` or `noon` is a name like any other.
+
+The kinds are: number, decimal, text, true or false, nothing, io error (E10), a choice kind, a record kind, `list of K` with K in the plural, `optional K` for a value that may be missing, and `K or failure of E` for a result that holds a K or fails with an E. The plurals are: numbers, decimals, texts, true or false values, nothing values, io errors, a defined kind with s added to its last word (es after s, x, z, ch or sh, and ies for a y after a consonant), `lists of K`, and `optional` before the plural of K. A quoted kind's plural is the quoted kind and `values`: `list of 'Number' values`. A result kind inside another kind is put in round brackets and keeps its singular: `list of (number or failure of text)`. Two kinds with one plural are `G0006`.
+
+Every value has one kind, and every slot, operand, list item, field, argument and change takes one kind. A value of the wrong kind is `G0009` in these places: "plus" with text on both sides, "followed by" with anything but text on either side, "add" to a text, "the number of items in" anything but a list, "the number of characters in" anything but a text, an empty list of a written kind given where a list of another kind is wanted, however many brackets and values it is wrapped in, a call statement that would drop a failure, and a note missing where E7.2 or E14.5 needs one. Everywhere else it is the core's own code and rule, reported at the sentence (E15.2): for example `E0100 (R1)`, `E0115 (R8)` for "for each" over a text, and `E0116 (R1)` for an item of a text.
+
+## Values and conditions
+
+**E6 Comparisons and conditions.** A comparison has one exact boundary. These phrases follow "is" or "are" in a condition.
+
+| Phrase, where N is a value | Strict | Is N itself included? |
+|---|---|---|
+| more than N, over N, greater than N | `> n` | no |
+| less than N, fewer than N, under N | `< n` | no |
+| at least N, no less than N, no fewer than N, N or more | `>= n` | yes |
+| at most N, no more than N, up to N, N or less, N or fewer | `<= n` | yes |
+| exactly N, or N alone | `== n` | yes |
+
+1. The limit words are: more, less, fewer, over, under, least, most, up, exactly, once and twice.
+2. A comparison may be followed by its **boundary note**: `(N is not included)` for the first two rows and `(N is included)` for the next two, where N is written as in the comparison. A note whose N differs from the comparison's is `G0003`, and a note that contradicts its phrase gives the sentence two meanings (`G0002`). A note, like everything in round brackets, is never split by the form around it.
+3. The conditions are:
+
+| Condition | Strict |
+|---|---|
+| `X is P`, `X are P`, with a phrase P from the table | `x OP n` |
+| `X is not V`, `X are not V` | `x != v` |
+| `X is W`, `X is not W`, with an adjective W (E9) | `is_w(x)`, `not is_w(x)` |
+| `X contains Y`, `X does not contain Y` | `contains(x, y)`, `not contains(x, y)` |
+| `X starts with Y`, `X does not start with Y` | `starts_with(x, y)`, `not starts_with(x, y)` |
+| `X is a digit`, `X is not a digit` | `is_digit(x)`, `not is_digit(x)` |
+| `X is true`, `X is false`, for a value X of kind true or false | `x`, `not x` |
+| `(C) is false`, for a condition C | `not (c)` |
+| `true`, `false` | `true`, `false` |
+| `C and D`, `C or D` | `c and d`, `c or d` |
+
+After a plain "is", `true` and `false` are the tests of the table; as N after "exactly", or as V after "is not", they are values compared with `==` and `!=`.
+
+4. Conditions are grouped with round brackets: `(the fee is more than 50 and the fee is less than 80) or the fee is 0`. A chain of one joining word groups from the left. A condition that joins with both "and" and "or" outside brackets is `G0002`.
+5. Both sides of a comparison are of one kind: numbers, decimals or texts for the ordering rows, and any one kind for "exactly" and "is not". Text is ordered character by character (R1).
+
+**E7 Values.** A value is a term (E5), a name, or one of these.
+
+| Value | Strict |
+|---|---|
+| `V as text` | `to_string(v)` |
+| `the number of items in L`, `the number of characters in T` | `len(l)`, `len(t)` |
+| `A plus B`, `A minus B`, `A times B`, `A divided by B`, `the remainder of A divided by B` | `a + b`, `a - b`, `a * b`, `a / b`, `a % b` |
+| `the negative of V` | `-(v)` |
+| `A followed by B` | `a + b`, for two texts |
+| `the F of V` | `v.f` |
+| `the item at position P in L`, then `(counting from 0)` or no note | `l[p]` |
+| `the part of T from A to B (B is not included)` | `substring(t, a, b)` |
+| `the number written in T` (an optional number) | `parse_int(t)` |
+| `the number written in T, or Y if there is none`, only as the whole value of let or start, with or without a written kind; Y is worked out only when T holds no number | the number pattern of E14.7 |
+| `a new K with F1 V1, F2 V2 and F3 V3`, or `a new K` for a record with no fields | `K { f1: v1, f2: v2, f3: v3 }`, `K {}` |
+| `O`, or `O with V1 and V2` for an option that holds values | `K.O`, `K.O(v1, v2)` |
+| `some V`, `no value` | `Some(v)`, `None` |
+| `success with V`, `success`, `failure with V` | `Ok(v)`, `Ok(())`, `Err(v)` |
+| `nothing` | `()` |
+| `whether C` | the condition C as a value |
+| `the result of P using V1, V2 and V3`, `the result of P`, with or without `(stopping on failure)` | `p(v1, v2, v3)`, or `p(v1, v2, v3)?` with the note |
+| `the outcome of P using V1, V2 and V3`, `the outcome of P` | `p(v1, v2, v3)` |
+| `the success of V` | `v?` |
+| `a list of V1, V2 and V3`, `an empty list`, `an empty list of KINDS` | `[v1, v2, v3]`, `[]` |
+
+1. A procedure P is one defined in the program, or a built-in function of the core said as its strict name with `_` read as a space: `the result of to lower using the name`, `the result of split using the line and ","`. A built-in's spoken name is not a name: E4.1 and E12.3 do not apply to it. Built-ins that take a handle are said only by E10. An argument for an `inout` or `sink` parameter gets its marker from the parameter (R5), and the arguments must match the parameters in number, or the reading is not valid (E11.1).
+2. `the part of T from A to B` always has its note, and one that differs is `G0003`. Whole numbers divided take `(the remainder is dropped)` after B, or are `G0009`; on decimals it is `G0003`. `(counting from N)` with N not 0 is `G0003`.
+3. `a list of V` holds one value, with "and" before the last of several. `an empty list of KINDS` writes the kind on the local it makes (`let n: List[T] = [];`); inside the value of a let or start that has no kind of its own, the local is given the whole kind of its value when every part of it is known (`some (an empty list of numbers)` gives `let n: Option[List[Int]] = Some([]);`, and `a list of (some (an empty list of numbers))` gives `let n: List[Option[List[Int]]] = [Some([])];`). Where the list's own kind reaches no name and no declared kind, as in `the number of items in` or `for each`, nothing keeps it, even inside a let or start (`Let the n be the number of items in (an empty list of numbers).` keeps the count's kind, not the list's, and so does `the number of items in (a list of (some (an empty list of numbers)))`), and it is `G0003`. When the core refuses a value because it cannot infer its kind (its `E0112`), it names one value: the value it reads with no kind wanted, such as the whole value of a let or start with no written kind or the list a count or a for each is given, or, in an is whose two sides together leave a part open, the left side. That `E0112` becomes `G0003` only when the value it names is the written empty list or still holds it, and otherwise stays `E0112`. A value holds the written list when it is built from it with `some`, `success with`, `failure with` and `a list of`, or takes it back out of one: `the item at position P in` out of `a list of`, and `the success of` out of `success with`. At a position written as a whole number, the item taken out holds it only when the item there does. At a position known only when the program runs, it holds it only when every item holds a written empty list of the same kind, and an item or a success taken out of it in turn holds it only when every item supplies one: each has an item at that position that holds it, or each is a success that holds it. This holds whichever part is open, the list's own kind or another part of the value holding it, such as the other side of an outcome: `Let the v be (failure with (a list of (an empty list of numbers) and (a list of 1))).` is `G0003`, though the list's kind is known; `Let the v (nothing or failure of list of numbers) be failure with (an empty list of numbers).` is accepted, its written kind closing the other side; `Let the v be (failure with (the item at position 0 in (an empty list of numbers))).` is `E0112`, since the item taken out no longer holds the list; and `If (failure with (an empty list of numbers)) is (failure with (a list of 1)), say "same".` is `G0003`, while the same is with its sides swapped is `E0112`. Without brackets, a list or a `whether C` is only the whole value of a statement's slot; anywhere else it is written in brackets (`some (a list of 1 and 2)`), or it is `G0003`.
+4. **Grouping**, from loosest to tightest: "followed by"; "plus" and "minus"; "times" and "divided by"; "as text"; then terms, names and every other phrase of the table, the remainder included. These six are the operators; every other row of E7 and E10 is a phrase. Operators of one level group from the left, so "8 minus 3 minus 1" is (8 minus 3) minus 1. Round brackets group a value: `(8 minus 3) times 2`. Each slot of a phrase holds a term, a name, another phrase, or a value in brackets: `the age of the p as text` is `(the age of the p) as text`.
+
+## Forms
+
+**E8 Statements.** A statement is a sentence of its own, a step, or the part after the comma in "if", "Otherwise", "for each", counting, "while" and a case. "Depending on" is never the part after a comma (`G0007`). In the shapes, S is a statement, C a condition, V a value, N and I names, L a list, P a procedure, and PL a place: N, `the F of PL` or `the item at position Q in PL`.
+
+| Form | Exact English | Strict |
+|---|---|---|
+| let | `Let N be V.`, `Let N (K) be V.` | `let n = v;`, `let n: T = v;` |
+| start | `Start N at V.`, `Start N (K) at V.` | `var n = v;`, `var n: T = v;` |
+| set | `Set PL to V.` | `pl = v;` |
+| add | `Add V to PL.`, `Increase PL by V.`, where each position in PL is a term or a name (`G0003` otherwise) | `pl = pl + v;` for a number or decimal; `push(inout pl, v);` for a list, or `let add_K = v; push(inout pl, add_K);` when V names PL's local |
+| for each | `For each I in L, S.` or `For each I in L:` with steps | `for i in l { s }` |
+| counting | `For each I from A to B, S.` or with steps, with the note of E12.5 after B or none (any other note is `G0003`) | `var next_K = a; let last_K = b; var going_K = next_K <= last_K; while going_K { let i = next_K; s if next_K == last_K { going_K = false; } else { next_K = next_K + 1; } }` |
+| while | `While C, S.` or `While C:` with steps | `while c { s }` |
+| if | `If C, S.` or `If C:` with steps, then optionally `Otherwise, S2.` or `Otherwise:` with steps | `if c { s }`, `if c { s } else { s2 }`, and `else if` for a chain |
+| depending on | `Depending on V:` with one case per step | `match v { … }` |
+| call | `P using V1, V2 and V3.`, `P.` | `p(v1, v2, v3);`, or `p(v1, v2, v3)?;` (E14.5) |
+| work out | `Work out V.` | `v;` |
+| stop | `Stop.` | `return;`, or `return Ok(());` in a function that gives `nothing or failure of E` |
+| give back | `Give back V.` | `return v;`, or `return Ok(v);` when V is of the success kind of a function that gives a result |
+| do nothing | `Do nothing.` | an empty block |
+
+A case is `if it is PAT, S.`, `if it is PAT:` with steps, or `Otherwise, S.` for `_`, at any position; cases are tried in order (R7). The patterns are: a term (`3 =>`, `"a" =>`, `true =>`); `O` and `O with B1 and B2` (`K.O`, `K.O(b1, b2)`); `some B`, `no value`, `success with B` and `failure with B` (`Some(b)`, `None`, `Ok(b)`, `Err(b)`). Each B is a new name, or `anything` for `_`.
+
+1. Set or add on a local made by let, an item, a counter, a parameter that is not changed or taken (E9), a constant or an option is `E0200` (R4), found before mapping.
+2. An "if" directly after the comma of another "if" is `G0002`: it could mean `If C and D, S.` or an "if" inside an "if". No meaning is chosen, and no reading is listed (E11.3): an "if" inside an "if" is not one sentence. An "if" that is the whole statement after the comma of an "Otherwise" is a chain: `If C, S. Otherwise, if D, S2. Otherwise, S3.`
+3. **Where Otherwise belongs.** A sentence that starts with "Otherwise" belongs to the last sentence before it at its own level: for an unnumbered Otherwise, the last unnumbered sentence, a definition or a refused sentence included; for `N. Otherwise`, step `N.`. The steps that sentence owns come between them. That sentence must be an "if", or a chain ending in one, with no otherwise yet, in the Otherwise's own chapter: a heading ends an if, so an Otherwise after a heading belongs to no if. Anything else is `G0007`, whose message says that an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level. In a "depending on" list, a step with the next number that starts with "Otherwise" is a case instead.
+4. `Give back failure with V.` fails, `Give back success with (failure with V).` gives back `Ok(Err(v))`, and `Give back (failure with V).` is `G0003`. "Give back" is only in a procedure with "giving", a procedure that propagates io errors (E14.5), or a program that gives back a kind (E9). "Stop" is only where the success kind is nothing: a procedure without "giving" or giving `nothing or failure of E`, and the program's statements when it gives back no kind or `nothing or failure of E`. "Do nothing" is only a whole body. Anything else is `G0007`.
+5. A case needs every option of a choice, both true and false, both "some" and "no value", or both "success" and "failure", or else an Otherwise; a number or a text always needs an Otherwise (the core's `E0105`). A case's statement may not hold a semicolon.
+6. **Two one-line forms** join parts with a semicolon outside quotes and brackets. `If C, S; otherwise, S2.` is the two sentences `If C, S.` and `Otherwise, S2.` `Depending on V: CASE; CASE; …` on one line, each case written as a step without its number, is `Depending on V:` with those cases as its steps. The say-back never writes them.
+
+**E9 Definitions.** Each definition is made once in the program (`G0006`) and is never a step (`G0007`). K, K1 and K2 are kinds written as in E5.
+
+| Form | Exact English | Strict |
+|---|---|---|
+| choices | `Each K is one of: O1, O2 or O3.`, with `O (K1 and K2)` for an option that holds values | `enum K { O1, O2(T1, T2), O3 }` |
+| record | `Each K has: F1 (K1), F2 (K2) and F3 (K3).`, `Each K has no fields.` | `struct K { f1: T1, f2: T2, f3: T3 }`, `struct K {}` |
+| constant | `The N is V.` | `let N = v;` |
+| adjective | `Each K is W when C.` | `function is_w(it: T) -> Bool { return c; }` |
+| procedure | `To P:`, `To P using N1 (K1) and N2 (K2):`, either ending `, giving K:` | `function p(n1: T1, n2: T2) -> T { s }` |
+| program | `The program gives back K.` | `main`'s result type `T` |
+
+1. A choice has one or more options, with "or" before the last. A constant's V is one literal term (anything else is `G0003`).
+2. An adjective's W is one or more words without quotes, compared ignoring case and runs of spaces. Its words follow E4.1 (a reserved word is `G0003`, a number or limit word `G0004`), and W may not be `a digit` (`G0003`). "It" in C stands for the value, and C may use "it", constants, options and other adjectives (anything else is `G0005`).
+3. A parameter's kind may be followed by `, changed` for an `inout` parameter or `, taken` for a `sink` parameter: `prices (list of numbers, changed)`. A procedure with "giving" gives back a value of kind K on every path (the core's `E0119`). Its steps may use its parameters, constants and options, and call any procedure, itself included.
+
+**E10 Input and output.** A program reaches outside itself only through these sentences and values. The core's handles (R18) never appear in English: the mapping adds them (E14.4). Below, `out`, `err`, `in` and `fs` are the handles of type Stdout, Stderr, Stdin and Fs.
+
+| Form | Exact English | Strict |
+|---|---|---|
+| say | `Say V.`, `Print V.`, `Show V.` | `print(out, v);` for text; `print(out, to_string(v));` for a whole number |
+| say on standard error | `Say V on standard error.` | `print(err, …);` as for say |
+| say without a line end | `Say V without a line end.`, `Say V on standard error without a line end.` | `write(out, …);`, `write(err, …);` |
+| ask | `Ask "Q" and call the answer N.` | `print(out, "Q"); let n = answer_K(in)?;` |
+| read a line | `Read a line and call it N.` | `let n = answer_K(in)?;` |
+| read the rest | `Read the rest of the input and call it N.` | `let n = read_all(in)?;` |
+| read a file | `Read the file T and call it N.` | `let n = read_file(fs, t)?;` |
+| write a file | `Write V to the file T.` | `write_file(fs, t, v)?;` |
+| rename a file | `Rename the file T to U.` | `rename_file(fs, t, u)?;` |
+| values | `the next line of the input`, `the rest of the input` | `read_line(in)`, `read_all(in)` |
+| | `the contents of the file T`, `the outcome of writing V to the file T` | `read_file(fs, t)`, `write_file(fs, t, v)` |
+| | `the outcome of renaming the file T to U` | `rename_file(fs, t, u)` |
+| | `the outcome of saying V`, with `on standard error` and `without a line end` as for say | `print(out, …)`, `print(err, …)`, `write(…)` |
+| | `the arguments`, a list of texts, used only in the program's own statements (`G0007` elsewhere) | `main`'s `List[String]` parameter |
+
+1. The io error kind is the core's `IoError`, with the options `missing`, `denied`, `binary` and `failed` (`NotFound`, `Denied`, `NotText`, `Failed`, which E14.2 maps them to), each holding the path as text, or "standard input".
+2. Ask and read a line stop with `failure with failed with "standard input"` when no line is left. The sentences that read, write or rename a file, or read the rest, stop with the core's failure. Each needs a function that gives failure of io error (E14.5); elsewhere it is the core's `E0204`. A failure that reaches the end of the program writes `error: ` and the failure to standard error, with status 1 (R19). A success writes nothing more when it holds nothing, and otherwise writes its value as R19 says.
+3. Say takes text or a whole number; anything else, such as a decimal, a list, true or an option, is the core's `E0100`. A value with no single kind, such as text plus a number, maps as text, so the core reports it.
+
+## Reading
+
+**E11 Reading and refusal.** Each sentence is read against every form in E8 to E10.
+1. Every way of filling a form's slots is tried: every split of the sentence at the form's fixed words outside quotes and brackets, and every split of a condition at "and" and "or". A value is read both as a name and as each phrase of E7 that fits it, and these are separate readings; its operations group only as E7 says. A reading is valid when every slot holds a term of the shape that slot takes (E5, E7), every name in it exists there (E4), every call has as many arguments as its procedure has parameters, handles not counted, and every option as many values as it holds. Kinds are checked after the one meaning is found (E5).
+2. A sentence with exactly one meaning is accepted. Readings that give the same strict code count as one meaning. `greater than N` (E6), `Increase PL by V.` (E8), `Print V.` and `Show V.` (E10) are **near forms**: each reads as the first form of its row, which the say-back writes. Where the same words also read as a call, or through a name or adjective of the program, that reading is kept and the near form's is not (E4.3): beside a procedure `show total`, `Show total.` is its call, whatever local is named total.
+3. A sentence with two or more meanings is `G0002`. No reading is chosen. `G0002`'s message is only `this sentence has more than one meaning`, or `this case has more than one meaning` for a case. After it, the refusal lists each reading, one per line, in the reader's order: the sentence as E15.1 writes it, with round brackets added around each group joined by "and" or "or" that E12.4 brackets in that reading and the sentence does not already hold in brackets, and each comparison whose note contradicts its phrase (E6.2) said as E12.5 says that reading, its value written as in the sentence, so `more than 8 (8 is included)` reads as `more than 8 (8 is not included)` and as `at least 8 (8 is included)`. Each sentence so written is read again whole, every part of it, where the refused one stands. The readings are listed only when each so written has exactly that one meaning, no reading of the sentence or of one so written was dropped at the limit of readings, those read again take no more reading steps together than one sentence and each keeps the other limits of E15.3 alone, and each shows on standard error as written (E15.1). Otherwise none is, as for E8.2. So `If true and true or false, say 1.` lists `If (true and true) or false, say 1.`, then `If true and (true or false), say 1.`
+4. The refusals of E6.4 and E8.2 apply to each reading: a reading that joins with both "and" and "or" outside brackets, or puts an "if" where E8.2 refuses one, counts as two meanings. For "and" and "or", they are the chain grouped from the left and grouped from the right, in that order.
+5. A form **fits** a sentence when the sentence starts with the form's first fixed word and holds its other fixed words, in order, outside quotes and brackets; a call fits only when the sentence starts with a procedure's name, so a call to a procedure that does not exist is `G0001`. A sentence that no form fits is `G0001`, and the first shapes of the **nearest** forms are shown: the forms whose shape starts with the sentence's first word, in the order of the tables here; when there are none, let, if and say. A sentence that some form fits but no reading makes valid takes its code from the first form that fits, in the order of the tables; from that form's first split, taking each slot as short as possible from the left; and from that split's first slot that fails (`G0003`, `G0004` or `G0005`). A value slot whose text starts with a digit, a `-` or a double quote fails as a term (`G0003`); one that holds the fixed words of a phrase of E7 or E10 fails as that phrase (`G0003`); any other fails as a name (`G0003`, `G0004` or `G0005`, by E4.1).
+
+## The say-back
+
+**E12 Say-back.** The say-back is the inverse of the mapping (E14), made with no AI. Each list of strict statements, a function's body or a block, is said from its first statement to its last. At each statement, the runs of table A are tried first; if none applies, the statement is said alone by the first row of table B that its shape **and the types of its parts** select. Values are said by table C. So exactly one sentence is chosen for each tree. Each sentence is meant to read back by E6 to E11 to exactly what it was made from; a strict program for which that fails is a defect in this chapter.
+
+**A. Runs.** These are tried in this order, and each run is said as one sentence:
+
+| Run of strict statements | Said as |
+|---|---|
+| `print(out, T);` on standard output with T a text literal, then, in the same list, `let n = answer_K(in)?;` with no written kind, when the helper is not said (rule 1) | `Ask T and call the answer N.` |
+| the counting of E8, when rule 1 allows it | `For each I from A to B (note), S.` |
+| the number pattern of E14.7, when rule 1 allows it | `Let N be the number written in T, or Y if there is none.` (or `Start`), with `(K)` after N when written |
+| `let add_K = v; push(inout pl, add_K);` where PL's positions are terms or names, V names PL's local, and rule 1 allows the pair | `Add V to PL.` |
+
+**B. Statements.** The first row that applies:
+
+| Strict statement, with the types that choose the row | Said as |
+|---|---|
+| `let n = answer_K(in)?;` with no written kind, when the helper is not said | `Read a line and call it N.` |
+| `let n = read_all(in)?;`, `let n = read_file(fs, t)?;`, with no written kind | `Read the rest of the input and call it N.`, `Read the file T and call it N.` |
+| `let n = v;`, `var n = v;`, with `: T` when written | `Let N be V.`, `Start N at V.`, with `(K)` after N when written |
+| `pl = pl + v;` where PL is a number or decimal whose positions are terms or names | `Add V to PL.` |
+| `pl = v;` | `Set PL to V.` |
+| `push(inout pl, v);` where PL's positions are terms or names and V does not name PL's local | `Add V to PL.` |
+| `print(out, v);` with v text, or `print(out, to_string(v));` with v a whole number; the same with `err` or `write` | `Say V.`, with `on standard error`, `without a line end`, or both |
+| `write_file(fs, t, v)?;` | `Write V to the file T.` |
+| `p(…);` where p gives no result; p a procedure that is not an adjective, or a built-in that no phrase of E6, E7 or E10 says | `P using ….` |
+| `p(…);` where p gives a result, for the same p | `Work out the outcome of P using ….`, so a failure that is dropped is never said as a bare call |
+| `v;` | `Work out V.` |
+| `return;`; `return Ok(());` where the success kind is `Unit` | `Stop.`, except the last one of rule 6 |
+| `return Err(v);` in a function that gives a result | `Give back failure with V.` |
+| `return Ok(Err(v));` | `Give back success with (failure with V).` |
+| `return Ok(v);` where v is of the success kind; `return v;` | `Give back V.` |
+| `if c { s }`, with `else if` and `else` | `If C`, `Otherwise, if D`, `Otherwise`; an empty `else { }` is `Otherwise, do nothing.` |
+| `for i in l { s }`; `while c { s }` | `For each I in L`; `While C` |
+| `match v { … }` | `Depending on V:`, one case per arm in order; `_ =>` is `Otherwise` |
+| an empty block; an empty `main` | `Do nothing.`; no sentence |
+
+**C. Values.** The first row that applies; any other value is said by its own row of E6, E7 or E10.
+
+| Strict value, with the types that choose the row | Said as |
+|---|---|
+| a negative literal (S1.6: `-` directly before the digits); any other `-v`, `- v` or `-(v)` | the literal; `the negative of V` |
+| `a + b`: texts; numbers or decimals | `A followed by B`; `A plus B` |
+| a comparison, `not`, `and`, `or`, `contains`, `starts_with`, `is_digit` or an adjective's `is_w` call: as the condition of an `if` or a `while`; anywhere else | the condition, by rule 5; `whether C`, whose parts are said as conditions with no further "whether" |
+| `p(…)?`; `p(…)` where p gives a result; `p(…)` otherwise; p a procedure that is not an adjective, or a built-in that no phrase of E6, E7 or E10 says | `the result of P (stopping on failure)`; `the outcome of P`; `the result of P` |
+| `v?` otherwise | `the success of V` |
+| `to_string(v)` other than the whole argument of a say | `V as text` |
+| `print(…)` or `write(…)` | `the outcome of saying V`, with the say's own additions |
+| `IoError.NotFound`, `Denied`, `NotText`, `Failed` | `missing`, `denied`, `binary`, `failed` |
+| `K.O`, `K.O(v1, v2)` | `O`, `O with V1 and V2`, with O as `'K.O'` when rule 3 quotes it |
+
+1. **Patterns.** An adjective is a function of exactly the adjective's shape whose `T` is a kind of E5 (a handle is not) and whose condition E9.2 allows (a call is allowed only to another adjective or to a built-in that a phrase of E6 or E7 says), and whose words no local, parameter, option, constant or other procedure shares; any other `is_w` is said as a procedure under its quoted name. The helper is the function named `answer_K` whose body is exactly the helper of E14. It is not said when it has at least one call and every call is the whole value of `let n = answer_K(in)?;` with no written kind, each then said as a read a line or an ask; otherwise it is said as a procedure under its quoted name, and every call to it as a call. `main` called from any procedure, itself included, is said `'main'`.
+   **Made-up names.** A counting, an add pair or a number pattern is said as one sentence only when (a) the names it hides (E14.6) are used nowhere in the function outside its own fixed parts: not in A, B, S, T, Y, V or PL, and not after it; (b) its K is the one E14.6 gives: the smallest number such that no name of its set is the mapped name of a name the say-back writes in the function, where handle parameters and `main`'s list of arguments are never written (E14.1, E14.4); and (c) no later construct of the same shape in the function has a smaller K. Then mapping its sentence gives the same K. Otherwise its statements are said one by one, with the made-up names quoted.
+2. **Sentences.** Each statement and definition is said in the first shape of its row, each sentence on a line of its own. The body of an "if", an "Otherwise", a loop or a case is said inline, after a comma, when it is one sentence, counted after the runs of table A, that is not an "if", a loop or a "depending on"; otherwise it is said with steps, and "depending on" always is. An "Otherwise" is a sentence of its own, numbered like its "if" (E3.1); an empty else block is `Otherwise, do nothing.`, and a missing one is not said. A chain is said as `Otherwise, if`.
+3. **Names.** A value name follows "the", except kinds, options, adjectives, procedures, items, counters, bound names, fields after "with" in a new record, and names in the head of a definition. A strict name is said in words when its words (split at `_`, or before each capital) are a name that E4 accepts, that maps back to it by E14.2, and that no other strict name in the program shares, kinds counted apart from the rest; a defined kind is also quoted when its plural is another kind's, or when its words or plural read as a kind of E5 (`optional number`). Otherwise it is said quoted, and an option, when quoted, always as `'K.O'`. If reading the sentence back by E11.1 still finds a second reading, every name in it is said quoted.
+4. **Values.** Whole numbers in digits; decimals as digits, `.` and digits, the fewest that read back to the same Float, never in exponent form; text in its quotes, with the escapes of E5; kinds as E5 writes them. A local's kind is said exactly when the strict code writes one. A value or a place is said with the fewest brackets that read back to the same tree (E7.4): an operand in brackets when its operator binds more loosely than the one around it, or binds the same and is the right operand; a slot of an E7 phrase in brackets unless it holds a term, a name or `the arguments`; a list or a `whether C` by E7.3. A group of "and" inside "or", or of "or" inside "and", is always in brackets.
+5. **Comparisons.** The first phrase of each row ("more than", "less than", "at least", "at most"); "is" and "is not" for equality, "are" and "are not" when the left side is a list, and "is exactly" for equality with true or false; a value of true or false used as a condition is `V is true`, and its `not` is `V is false`, or `(C) is false` for a condition C; the boundary note always follows the first four rows. Positions add `(counting from 0)`, whole-number division `(the remainder is dropped)`. A counting is said `For each I from A to B (both ends included and worked out once), S.`; when A and B are whole numbers written out and A is more than B, the note is `(nothing runs because A is more than B)`.
+6. **Results.** A procedure that gives `T or failure of io error` and propagates io errors (E14.5) is said with `giving K` for T when T is not itself a result, or no "giving" for nothing; any other result kind is said whole, a result inside it in brackets: `giving (number or failure of text) or failure of io error`. `The program gives back K.` is said exactly when `main`'s result type differs from the one E14.5 gives `main` without that sentence: `Result[Unit, IoError]` when `main` propagates io errors, and none otherwise. A last `return Ok(());` is not said when the mapping would add it to the body without it.
+7. **Order.** With the source map (E13.3), the program is said in its files, chapters and reading order, the main file first and the others by name, each titled chapter under its heading, and a run of table A is one sentence only when no heading or definition stands between its statements. Without it, it is said as one file with no headings: the items in strict order, with `main`'s statements in `main`'s place.
+
+**E13 Round trip.**
+1. For every accepted exact English program T: its say-back is accepted, maps to the same strict code as T, and says back to itself.
+2. For a strict program X that the core accepts, `explain` prints its say-back only if the English checker accepts it and it maps back to X. Otherwise `explain` writes the reason to standard error, prints no program and exits with status 3. The reader's limits (E15.3) apply to the generated English. A strict sum with 257 additions in one value can pass `check`, run and build while its English exceeds the 256-operator limit (`G0010`). Two strict programs are the same when their syntax trees match, ignoring brackets, layout, the order of items, a written `-> Unit`, the name of `main`'s argument list, that list when it is never used, an `else` block whose only statement is an `if` (the same as `else if`), every handle parameter and the argument passed to it, and the names of the handles given to built-ins (their types still count).
+3. **The source map.** The strict code holds all of the program's meaning. The source map, kept with the lock, holds what strict code cannot: the files, the chapter titles, and the file, chapter and sentence of each strict item and statement. For a translated program the lock keeps it; for exact English, elaboration builds it fresh from the `.pap` files on every `check`, `run`, `build` and `explain`. Each construct the mapping makes takes the place of the sentence it came from: its file, its chapter's title (none for an opening chapter with no title, which E15.1 names by its file), the sentence's number in that chapter, and the sentence's line and column. The helper `answer_K` takes the first sentence in reading order that asks, an added `return Ok(());` takes its procedure's head (for `main`, the last statement of the main file), and a handle parameter takes its procedure's head. A say-back made with the map keeps the person's files, chapters and order of definitions and statements, each said by E12, not their wording or line breaks; one made without it follows E12.7. The meaning of the two is the same. **Not built yet:** the map of a translated program, which comes with the lock.
+
+## Mapping
+
+**E14 Mapping to the core.** An accepted program becomes one strict file by these rules and no others.
+1. The file holds the program's choices, then its records, constants, adjectives and procedures, then the helper `answer_K` when used, each in reading order, then `main`. `main` takes, in this order, `args_K: List[String]` when the program uses the arguments or a call to `'main'` passes a list, and `in_0: Stdin`, `out_0: Stdout`, `err_0: Stderr` and `fs_0: Fs` for the handles it uses, itself or through the procedures it calls. It holds the program's statements in reading order.
+2. Locals, parameters, fields and procedures become lower names, their words joined by `_` (`word_count`), and adjective W becomes `is_w`. Kinds, options and constants become each word capitalised and joined (`ShirtSize`, `ExtraLarge`). A mapped name that is a keyword, a reserved word, `main`, a built-in function, or a built-in type or option gets `_` added (`match_`, `Result_`, `main_`); so does a constant whose mapped name is a kind's (`Color_` beside the choice `Color`), as E4.3 lets them share a name. The io error options map as E10.1 says. A quoted name maps to itself, and `'main'` names the program's own `main`.
+3. Kinds: number `Int`, decimal `Float`, text `String`, true or false `Bool`, nothing `Unit`, io error `IoError`, `list of K` `List[T]`, `optional K` `Option[T]`, `K or failure of E` `Result[T, E]`, and a defined kind its mapped name.
+4. **Handles.** A procedure that uses a handle, itself or through a procedure it calls, takes it as a parameter, before its other parameters and in the order of 1; every call passes it. A handle, and `main`'s list of arguments, is named as in 1 with the smallest K from 0 that no other name in the function uses (`out_1` when the function has a local `out_0`).
+5. **Results.** A function gives failure E when its result type is `Result[T, E]`. A procedure whose head names no failure kind **propagates io errors** when its steps use a sentence of E10 that stops on failure, "the success of" a value that may fail with an io error, or a call statement or a noted "the result of" of a procedure that propagates ("the outcome of" one does not); the propagating procedures are the smallest set that satisfies this rule. It then gives `Result[T, IoError]`, with T from its "giving" or `Unit`. `main` does the same unless the program gives back a kind. Inside a function that gives failure E, a call statement of a procedure that gives failure E maps with `?`. "The result of" with `(stopping on failure)` maps with `?`; without it, of a procedure that can fail, it is `G0009`. "The outcome of" never does. A call statement of a procedure that gives a failure, anywhere else, would drop that failure unseen: it is `G0009`, and `Work out the outcome of P using ….` drops it on purpose. A function that gives `Result[Unit, E]` and can reach its end (R9) ends with `return Ok(());`.
+6. **Made-up names** end in `_` and a number: `answer_K` with the helper's `line_K`, and the sets `next_K`, `last_K` and `going_K` for a counting, `add_K` for an add, and `number_K` and `found_K` for a number pattern. For `answer_K`, K is the smallest number from 0 that no name in the program uses. For the others, K is taken in reading order, afresh for each construct: the smallest number from 1 such that no name of the construct's set is the mapped name of a name written in the function, quoted names included, or was made for an earlier construct of the function. E12.1 says when the say-back uses these rows.
+7. **The number pattern.** `Let N be the number written in T, or Y if there is none.` maps to `var number_K = 0; match parse_int(t) { Some(found_K) => { number_K = found_K; } None => { number_K = y; } } let n = number_K;`, with `var n` for start and `let n: T` when N's kind is written. Y runs only when T holds no number.
+
+The helper, added only when used:
+```pap fragment
+function answer_K(in_0: Stdin) -> Result[String, IoError] {
+    match read_line(in_0)? {
+        Some(line_K) => { return Ok(line_K); }
+        None => { return Err(IoError.Failed("standard input")); }
+    }
+}
+```
+
+**E15 Diagnostics.**
+1. A refusal gives its code, its rule as the code tables give it, its place and the sentence: `G0006 (E4) at chapter Prices, sentence 3 (main.pap:7:1): Say "b".` The sentence is written as in the file, on one line: each run of spaces outside a text, and each run of spaces and line ends holding a line end, is one space; a text's other spaces are kept. An opening chapter with no title is named by its file (`main.pap, sentence 2`), and a heading's place is `heading of chapter TITLE`. `G0001` adds the shapes of the nearest forms (E11.5), and `G0002` says that the sentence, or the case, has more than one meaning, then lists its readings (E11.3), which only the text report on standard error carries: `check --json` and the versioned format do not. On standard error, each field of a refusal (its heading, the file name in it included, its message, each shape, each reading and its fix) and each file name in an error is shown before the lines are joined, as a strict diagnostic's source line and file name are: a tab as it is, every other C0 control character and DEL as its Unicode control picture (`␇` for U+0007, `␡` for DEL), and any other control character, the line and paragraph separators U+2028 and U+2029, and every format character of the renderer's list as `�`, so a line end in a file name is `␊` and starts no line. That list is every format character (General_Category Cf) of Unicode 17.0.0 except the zero-width non-joiner U+200C and the zero-width joiner U+200D, which are shown as they are, since they join letters and emoji; a format character first assigned after Unicode 17.0.0 is shown as it is too; `check --json` and the versioned format (`spec/diagnostics-v1.md`) keep every field's characters as they are.
+2. A core diagnostic in the mapped program, a `P` code included, is reported in the same way at the sentence that produced the construct, with its core code and rule, such as `E0105 (R7)`. The one exception to 1: its heading on standard error shows `E15` in their place, `E15 at main.pap, sentence 3 (main.pap:3:1): Add the number written in line to the total.`, while `check --json` and the versioned format keep them.
+3. The reader works in stages: the text (E1, E2); where sentences and steps stand (E3), a colon on a sentence that may own no steps included (only a sentence that starts with if, Otherwise, for, while, depending or to may own steps); the definitions, placed (a procedure head that owns no steps is refused here), then read in passes (their kinds, then their shapes, their heads and their bodies); the statements, each sentence's names and forms, and a colon sentence among them that owns no steps; the kinds of the values (E5's `G0009`); how deep the code nests (S3); and last the core's diagnostics (2) in the mapped program, only when no stage before them refused anything. Each other stage reads only what the stages before it did not refuse. Every sentence is read within the reader's limits, which the Limits table of `spec/pappaya-v0.md` gives (100 round brackets open at once, 256 operators in one value, 1,000,000 reading steps), and a sentence that passes one gets one refusal at that sentence: nesting (`P0008`) before the operator count (`G0010`) before the reading work (`G0011`). The first refusal is the first in reading order of the earliest stage that refused anything: by file, then line, then column; `check`, `run` and `build` choose the same one. The other refusals follow in reading order, those of one sentence by column. A refusal about a condition is placed at the sentence that wrote it, so a problem in an `Otherwise, if` condition is at that sentence, not at the if it continues. A refused sentence defines nothing, and from the stage that refuses it on, the steps it owns are not read; a refusal an earlier stage found in them stays. Heads are read before bodies, so a definition named like an earlier one is `G0006` even when the earlier one's body would be refused. Definitions are read before the statements that use them, so a use of a name a refused sentence would have made is not reported, even one written above that sentence; nor is an Otherwise that would have belonged to a refused if. Reading stops at the program's 50th refusal, its files counted together whether it is one file or a folder, and one last line then says so: `reading stopped after 50 refusals`. The status stays 3. Each sentence a limit refuses (`P0008`, `G0010` or `G0011`) counts as one: the limits bound a sentence, the cap a program. Standard error shows the whole list, then that line when the cap stopped the reading; the versioned format gives each refusal as one object in this order, and `check --json` the first alone.
+4. Each refusal's message says, in the words of exact English and never in strict code's (no `Int`, `var` or `?`), what is wrong: it quotes the words at fault, names kinds as E5 does, and tells the writer nothing to do, except that a refusal of an unknown name whose fix puts a near name in its place asks whether that name was meant. A core diagnostic's message is put into those words too. A sentence that works is shown only on a refusal's last line, `= fix: S`, where S is one sentence that, in the refused sentence's place, is read with no refusal, written on one line as 1 writes a sentence; the versioned format gives it as the refusal's fix.
+5. A refusal names each file as it was supplied (`deep/er/main.pap`; a folder program's files by their names in the folder). An abort report, from `pappaya run` and from a built binary alike, names the program's main file by its own name, never the folders typed before it (`main.pap`), in its place and in `in the running program of main.pap`, so the two print the same bytes from any folder.
+
+## A worked program
+
+**E16** This program, the case `e16-worked-program`, is its own say-back with the source map (E13.3); without the map its say-back is the same with no heading (E12.7). It reads a file of scores, one name and score per line, and reports a grade for each line. It skips blank lines, so a file that ends with a line end reports nothing for the empty line after it.
+
+```pap run
+-- e16-worked-program.pap --
+# Grades
+
+The pass mark is 50.
+
+To grade using score (number), giving text:
+1. If the score is at least 70 (70 is included), give back "merit".
+2. If the score is at least the pass mark (the pass mark is included), give back "pass".
+3. Give back "fail".
+
+To report using line (text):
+1. Let the parts be the result of split words using the line.
+2. If the number of items in the parts is 0, stop.
+3. If the number of items in the parts is not 2, say "skipped: " followed by the line on standard error.
+3. Otherwise:
+3.1. Let the name be the item at position 0 in the parts (counting from 0).
+3.2. Depending on the number written in (the item at position 1 in the parts (counting from 0)):
+3.2.1. If it is some score, say the name followed by ": " followed by the result of grade using score.
+3.2.2. If it is no value, say "not a score: " followed by the line on standard error.
+
+# The class
+
+Depending on the contents of the file "scores.txt":
+1. If it is success with text:
+1.1. For each line in the result of split using text and "\n", report using line.
+2. If it is failure with anything, say "cannot read scores.txt" on standard error.
+-- file scores.txt --
+Ann 72
+Di 55
+Bo 40
+Cy x
+bad
+-- stdout --
+Ann: merit
+Di: pass
+Bo: fail
+-- stderr --
+not a score: Cy x
+skipped: bad
+-- status --
+0
+```
+
+## Refusal codes
+
+| Code | Rule | Meaning |
+| --- | --- | --- |
+| G0001 | E11 | no form fits the sentence |
+| G0002 | E11 | the sentence has two meanings |
+| G0003 | E5 | a term or word is not valid in its slot |
+| G0004 | E4 | a number or limit word inside a name or free words |
+| G0005 | E4 | unknown name |
+| G0006 | E4 | a name or definition given twice |
+| G0007 | E3 | a sentence out of place |
+| G0009 | E5 | a value of the wrong kind that the mapping would hide |
+| G0010 | E15 | more operators in one value than the reader reads |
+| G0011 | E15 | more reading steps for one sentence than the reader takes |
+
+---
+
+From `docs/guide/01-a-first-program.md`:
+
+# A first program
+
+In this chapter you write a short program in English, check it, run it, and build it into a program of its own. Then you make a mistake on purpose and read what Pappaya says about it.
+
+## What you need
+
+You need the `pappaya` command; the README at the top of the repository shows how to install it. That is enough to check and run a program.
+
+To build a program you also need Rust's compiler, `rustc`, at the one release Pappaya is pinned to: the release that the file `rust-toolchain.toml`, at the top of the repository, names. Install it with rustup by running `rustup toolchain install` in your copy of the repository. When that release is missing, `pappaya build` stops and prints the command that installs it. `rustc` in turn needs a linker; on macOS, the Xcode command line tools install one.
+
+## Writing the program
+
+Make a new, empty folder. In it, make a file named `example.pap`: a program in English is a plain text file whose name ends in `.pap`. Write these four lines in it:
+
+```pap run
+-- example.pap --
+Start the total at 0.
+For each number from 1 to 10:
+1. Add the number to the total.
+Say the total.
+-- command --
+pappaya check example.pap
+-- status --
+0
+```
+
+Before running it, ask Pappaya to check it:
+
+`pappaya check example.pap`
+
+A program that passes the check is met with silence: nothing is printed, and the command exits with status:
+
+`0`
+
+The exit status is the number a command gives back when it ends. Status 0 means all went well. In a shell such as bash or zsh, `echo $?` prints the status of the command before it.
+
+Pappaya reads English by fixed rules, with no AI. Each sentence must take one of the shapes Pappaya knows and have exactly one meaning, and every name the program uses must have been made where it is used. The check makes sure of this without running the program.
+
+Here is what the four sentences say, from the top:
+
+- `Start the total at 0.` makes a name, `the total`, and gives it the value 0. A name made with `Start` can be changed later.
+- `For each number from 1 to 10:` repeats the steps under it for each whole number from 1 to 10, both ends included. Each time round, `the number` is that turn's number. A sentence that ends with a colon owns the numbered steps under it.
+- `1. Add the number to the total.` is the one step it owns. It runs ten times, adding each number in turn to the total.
+- `Say the total.` writes the total and then a line end to standard output, which is the terminal unless you send it elsewhere. It has no number, so it is not part of the loop: it runs once, after the loop ends.
+
+## Running the program
+
+`pappaya run` checks the program and then runs it:
+
+```pap run
+-- example.pap --
+Start the total at 0.
+For each number from 1 to 10:
+1. Add the number to the total.
+Say the total.
+-- stdout --
+55
+-- status --
+0
+```
+
+It is run with:
+
+`pappaya run example.pap`
+
+It prints the sum of the numbers from 1 to 10:
+
+`55`
+
+It exits with status:
+
+`0`
+
+## Building the program
+
+`pappaya run` runs the program inside Pappaya. `pappaya build` checks it and then turns it into a native executable, a program of its own for your machine. This is the step that needs the pinned `rustc`.
+
+```pap run
+-- example.pap --
+Start the total at 0.
+For each number from 1 to 10:
+1. Add the number to the total.
+Say the total.
+-- command --
+pappaya build example.pap
+-- stdout --
+55
+-- status --
+0
+```
+
+It is built with:
+
+`pappaya build example.pap`
+
+The build prints nothing. It leaves one new file in the folder, the executable, named `example` after the program's file. Run it from that folder with `./example`. It prints:
+
+`55`
+
+It exits with status:
+
+`0`
+
+## When the checker refuses a program
+
+Change `the total` in the third line to `the totl`, a name that no earlier sentence makes:
+
+```pap refused
+-- example.pap --
+Start the total at 0.
+For each number from 1 to 10:
+1. Add the number to the totl.
+Say the total.
+-- stderr --
+G0005 (E4) at example.pap, sentence 3 (example.pap:3:1): 1. Add the number to the totl.
+  nothing named `the totl` exists here: a name is made in an earlier sentence; did you mean `the total`?
+  = fix: Add the number to the total.
+
+-- status --
+3
+```
+
+Check it with:
+
+`pappaya check example.pap`
+
+It writes to standard error:
+
+See `-- stderr --` in the block above.
+
+It exits with status:
+
+`3`
+
+Status 3 means the checker refused the program. The first line of the refusal says what is wrong and where:
+
+- `G0005` is the refusal's code. `E4` is the rule it comes from: rule E4, on names, in the exact English specification, `spec/english-v0.md`.
+- `sentence 3` is the third sentence of the program.
+- `example.pap:3:1` is the file, then the line and the column where that sentence starts: line 3, column 1.
+- After the colon comes the sentence itself, with its step number.
+
+The indented line says that no earlier sentence made a name `the totl`. The `= fix:` line suggests `the total`. Keep the step number `1.` and replace only the sentence after it.
+
+While the typo remains, `pappaya run` and `pappaya build` report the same refusal and exit with status 3. Neither command runs your program. The earlier executable stays in place.
+
+Put `the total` back. The program checks and runs again. To build it again, copy the repaired `example.pap` into a new empty folder first. The default build protects the existing `example` from being overwritten.
+
+---
+
+From `docs/guide/02-building-a-binary.md`:
+
+# Building a binary you can hand to someone else
+
+In chapter 1 you built the sum program into a native executable, a binary. In this chapter you give the binary a name of your own, see that it runs with no Pappaya and no Rust, and find out what it needs from the machine and where its size is recorded.
+
+You need the same tools as in chapter 1: the `pappaya` command, and the pinned `rustc` to build.
+
+## Naming the binary
+
+Make a new, empty folder, and save chapter 1's program in it as `example.pap`:
+
+```pap run
+-- example.pap --
+Start the total at 0.
+For each number from 1 to 10:
+1. Add the number to the total.
+Say the total.
+-- command --
+pappaya build example.pap -o adder
+-- stdout --
+55
+-- status --
+0
+```
+
+This time, build it with `-o` and a name:
+
+`pappaya build example.pap -o adder`
+
+`-o` is short for output. The build prints nothing, and it leaves exactly one new file in the folder: the binary, named `adder`. Run it from that folder with `./adder`. It prints:
+
+`55`
+
+It exits with status:
+
+`0`
+
+## Running it with no Pappaya and no Rust
+
+The binary is a program of its own: it runs where neither `pappaya` nor `rustc` can be found, so the person you hand it to needs neither.
+
+On macOS and Linux, the guide's test checks this for every example whose `command` block builds it, `adder` included. It copies the binary alone, with any files the example gives, into a new folder outside the repository. It runs it there with an empty environment, as `env -i` makes it, in which only three things are set: a home folder and a temporary folder, both new and empty, and a `PATH` that names one more new folder, which holds only `sh`. So neither `rustc` nor `pappaya` can be found. There, too, the binary must give what the blocks above show.
+
+## The name it gets without `-o`
+
+Build the same program in a new folder, this time without `-o`:
+
+```pap run
+-- example.pap --
+Start the total at 0.
+For each number from 1 to 10:
+1. Add the number to the total.
+Say the total.
+-- command --
+pappaya build example.pap
+-- stdout --
+55
+-- status --
+0
+```
+
+It is built with:
+
+`pappaya build example.pap`
+
+Without `-o`, the binary is named after the program's file, without the `.pap` ending: `example.pap` gives `example`. It is the only new file in the folder. Run it with `./example`. It prints:
+
+`55`
+
+It exits with status:
+
+`0`
+
+If `example` already exists, the default build stops with status 64 and leaves it alone. To rebuild, name the file you want to replace with `-o example`. To keep it, choose a free name with `-o`. Check that name first. An explicit output can replace a file even if it holds your data.
+
+## What the binary needs from the machine
+
+A binary is built for the operating system and the processor of the machine that builds it, and the person you hand it to needs the same pair. A binary built with macOS on Apple silicon, an arm64 processor, needs macOS on Apple silicon; one built with Linux on arm64, with the GNU C library, needs Linux on arm64 with that library. Those two targets, `aarch64-apple-darwin` and `aarch64-unknown-linux-gnu`, are the ones the repository's tests cover. `pappaya build` cannot build for another machine yet; the page [Coming later](coming-later.md) lists that.
+
+The libraries a built program may name are listed, one list for each of those two targets, in [`crates/pappaya-cli/tests/system-libraries`](/crates/pappaya-cli/tests/system-libraries/README.md); for macOS on Apple silicon, the list is [`aarch64-apple-darwin.txt`](/crates/pappaya-cli/tests/system-libraries/aarch64-apple-darwin.txt). On each of the two, a test of the repository builds chapter 1's program, lists its libraries with `otool -L` on macOS or `ldd` on Linux, and fails if the list names a library that is not on the target's own list. The check reads what that tool lists, not what the binary loads while it runs.
+
+## How large the binary is
+
+This page does not print the binary's size, because a number written here could go out of date whenever the compiler changes. The size is measured and recorded instead:
+
+- The row file [`bench/rows/size/chapter-one-sum.row`](/bench/rows/size/chapter-one-sum.row) says what is measured: chapter 1's program, built with `pappaya build` and no flag but the output name.
+- The results file [`bench/results/2026-12-17-be4fa87.txt`](/bench/results/2026-12-17-be4fa87.txt) gives the size in bytes under `row size/chapter-one-sum`, with the commit it was measured at, the machine that built it and its target, `aarch64-apple-darwin`.
+
+[`bench/README.md`](/bench/README.md) explains how a size is measured, and how to measure it again on your own machine.
+
+## Telling someone what the binary does
+
+The person you hand the binary to can run it, but they also need to know what it does. Run `pappaya explain example.pap` in the folder that holds the program: it checks the program and then says it back in exact English, by fixed rules and with no AI. Give them what it prints with the binary.
+
+---
+
+From `docs/guide/03-values-and-names.md`:
+
+# Values and names
+
+A program works with values, such as the number 3, and gives them names so that later sentences can use them. In this chapter you make names in two ways: with `Let`, for a value that stays the same, and with `Start`, for a value that changes. Then you meet three names the checker refuses, and read what it says about each.
+
+You need the same tools as in chapter 1: the `pappaya` command to check and run a program, and the pinned `rustc` to build one.
+
+## Names made with Let and with Start
+
+Make a new, empty folder, and save this program in it as `example.pap`. It counts the fruit in a basket:
+
+```pap run
+-- example.pap --
+Let the apples be 3.
+Let the pears be 5.
+Let the plums be 4.
+Start the total at 0.
+Add the apples to the total.
+Add the pears to the total.
+Add the plums to the total.
+Say the total.
+-- stdout --
+12
+-- status --
+0
+```
+
+Run it with:
+
+`pappaya run example.pap`
+
+It prints how many pieces of fruit there are:
+
+`12`
+
+It exits with status:
+
+`0`
+
+Here is what the sentences say, from the top:
+
+- `Let the apples be 3.` makes a name, `the apples`, and gives it the value 3. A name made with `Let` keeps its value to the end of the program: no later sentence may change it. The next two sentences make `the pears` and `the plums` in the same way.
+- `Start the total at 0.` makes a name, `the total`, and gives it the value 0. A name made with `Start` can change.
+- `Add the apples to the total.` changes the total: it adds the value of `the apples` to it. After the three `Add` sentences, the total is 3 and 5 and 4 added up, which is 12.
+- `Say the total.` writes the total and then a line end to standard output.
+
+A name may have `the` in front of it, as in `the total`, but `the` is not part of the name: `Add apples to total.` would mean the same as `Add the apples to the total.` This chapter always writes `the`. Each name in this chapter is made by a sentence that is not a numbered step, and such a name can be used in every sentence after that one, to the end of the program.
+
+Use `Let` for a value that is fixed, such as the number of apples, and `Start` for a value that will change, such as a running total.
+
+## Giving a name a new value
+
+`Add` is one way to change a name made with `Start`. `Set` is another: it replaces the value with a new one.
+
+```pap run
+-- example.pap --
+Start the score at 10.
+Set the score to 25.
+Say the score.
+-- stdout --
+25
+-- status --
+0
+```
+
+Run it with `pappaya run example.pap`. `Set the score to 25.` puts 25 in place of 10, so it prints:
+
+`25`
+
+It exits with status:
+
+`0`
+
+## Hearing the program said back
+
+`pappaya explain` checks a program and then says it back in exact English, one sentence on each line, by fixed rules and with no AI. Save the fruit program again in a new folder:
+
+```pap run
+-- example.pap --
+Let the apples be 3.
+Let the pears be 5.
+Let the plums be 4.
+Start the total at 0.
+Add the apples to the total.
+Add the pears to the total.
+Add the plums to the total.
+Say the total.
+-- command --
+pappaya explain example.pap
+-- stdout --
+Let the apples be 3.
+Let the pears be 5.
+Let the plums be 4.
+Start the total at 0.
+Add the apples to the total.
+Add the pears to the total.
+Add the plums to the total.
+Say the total.
+-- status --
+0
+```
+
+Ask Pappaya to say it back:
+
+`pappaya explain example.pap`
+
+It prints:
+
+See `-- stdout --` in the block above.
+
+It exits with status:
+
+`0`
+
+Here the say-back is the program exactly as you wrote it. The say-back is how someone who does not write programs can check what a program does.
+
+## Building the program
+
+The fruit program builds into a binary as chapter 1's program did:
+
+```pap run
+-- example.pap --
+Let the apples be 3.
+Let the pears be 5.
+Let the plums be 4.
+Start the total at 0.
+Add the apples to the total.
+Add the pears to the total.
+Add the plums to the total.
+Say the total.
+-- command --
+pappaya build example.pap
+-- stdout --
+12
+-- status --
+0
+```
+
+Build it with:
+
+`pappaya build example.pap`
+
+The build prints nothing and leaves one new file, the binary `example`. Run it with `./example`. It prints:
+
+`12`
+
+It exits with status:
+
+`0`
+
+## When the checker refuses a name
+
+The checker reads every name before anything runs. Here are three names it refuses.
+
+### Changing a name made with Let
+
+This program makes `the x` with `Let` and then tries to change it:
+
+```pap refused
+-- example.pap --
+Let the x be 1.
+Set the x to 5.
+-- stderr --
+E15 at example.pap, sentence 2 (example.pap:2:1): Set the x to 5.
+  the x was made with Let, so it cannot change
+
+-- status --
+3
+```
+
+Check it with:
+
+`pappaya check example.pap`
+
+It writes to standard error:
+
+See `-- stderr --` in the block above.
+
+It exits with status:
+
+`3`
+
+The refusal quotes the sentence that tries the change, sentence 2 on line 2, and the line under it says why. Its heading shows `E15` where a `G` code and its rule stand: the strict code your English becomes refused the change, under its own code `E0200` and rule `R4` in `spec/pappaya-v0.md`, and Pappaya reports it at your sentence in your words. `pappaya check --json` keeps `E0200` and `R4`. To let the value change, make the name with `Start the x at 1.` instead, and the program checks.
+
+### A name that holds a reserved word
+
+Some words join the parts of a sentence, such as `be`, `to`, `of` and `and`. An unquoted name cannot contain these reserved words. This keeps the sentence unambiguous. `the price to pay` holds `to`:
+
+```pap refused
+-- example.pap --
+Let the price to pay be 5.
+Say the price to pay.
+-- stderr --
+G0003 (E5) at example.pap, sentence 1 (example.pap:1:1): Let the price to pay be 5.
+  `the price to pay` uses `to`, a reserved word: exact English keeps it for its own forms, so a name in words cannot hold it
+
+-- status --
+3
+```
+
+Check it with:
+
+`pappaya check example.pap`
+
+It writes to standard error:
+
+See `-- stderr --` in the block above.
+
+It exits with status:
+
+`3`
+
+`G0003` is the code for a word that is not valid where it stands, and `E5` is the rule that code belongs to in `spec/english-v0.md`. The message names the reserved word, `to`. Rule E4 of the same file lists every reserved word. Call it `the price` instead, and the program checks.
+
+### A name that no sentence makes
+
+Change the last sentence of the fruit program to `Say the totl.`:
+
+```pap refused
+-- example.pap --
+Let the apples be 3.
+Let the pears be 5.
+Let the plums be 4.
+Start the total at 0.
+Add the apples to the total.
+Add the pears to the total.
+Add the plums to the total.
+Say the totl.
+-- stderr --
+G0005 (E4) at example.pap, sentence 8 (example.pap:8:1): Say the totl.
+  nothing named `the totl` exists here: a name is made in an earlier sentence; did you mean `the total`?
+  = fix: Say the total.
+
+-- status --
+3
+```
+
+Check it with:
+
+`pappaya check example.pap`
+
+It writes to standard error:
+
+See `-- stderr --` in the block above.
+
+It exits with status:
+
+`3`
+
+As in chapter 1, `G0005` means that no name `the totl` exists where this sentence stands. Rule E4.4 says where each name a program makes exists, so a name made earlier can still be missing at a later point. This time no sentence made it at all: `the totl` is a misspelling of `the total`, and the `= fix:` line shows the sentence that checks.
+
+`pappaya run`, `pappaya explain` and `pappaya build` refuse each of these three programs in the same way as `pappaya check`, with the same lines and status 3. Nothing runs, and `pappaya build` writes no file.
+
+---
+
+From `docs/guide/04-if-and-otherwise.md`:
+
+# If and otherwise
+
+A program often has to choose what to do. In this chapter you write sentences that start with `If`, which do something only when a condition is true, and sentences that start with `Otherwise`, which say what to do when it is false. You compare whole numbers, and see that `more than`, `less than`, `at least` and `at most` each have one exact boundary, and that the say-back always says whether that boundary itself is included. Then you put an if inside an if, find out which if each Otherwise belongs to, and read what the checker says about an Otherwise that belongs to no if.
+
+You need the same tools as in chapter 1: the `pappaya` command to check and run a program, and the pinned `rustc` to build one.
+
+## A pass mark
+
+Make a new, empty folder, and save this program in it as `example.pap`. A score of 50 or more passes:
+
+```pap run
+-- example.pap --
+Let the score be 49.
+If the score is at least 50 (50 is included), say "pass".
+Otherwise, say "fail".
+-- stdout --
+fail
+-- status --
+0
+```
+
+Run it with:
+
+`pappaya run example.pap`
+
+The score is below 50, so it prints:
+
+`fail`
+
+It exits with status:
+
+`0`
+
+Here is what the sentences say, from the top:
+
+- `Let the score be 49.` makes a name, `score`, with the value 49. As in chapter 3, the program writes it `the score`: `the` may come before a name, but it is not part of the name.
+- `If the score is at least 50 (50 is included), say "pass".` is an if. Between `If` and the comma come its condition, `the score is at least 50`, which is either true or false when the program runs, and then the condition's note, `(50 is included)`, which the next section explains. The statement after the comma, `say "pass"`, runs only when the condition is true. `Say` with a text in double quotes writes the text, without the quotes, and then a line end.
+- `Otherwise, say "fail".` belongs to the if just before it. Its statement runs only when that if's condition is false.
+
+So the program writes exactly one of the two texts: `pass` or `fail`.
+
+## Where the boundary lies
+
+Change 49 to 50, so that the score is exactly the pass mark:
+
+```pap run
+-- example.pap --
+Let the score be 50.
+If the score is at least 50 (50 is included), say "pass".
+Otherwise, say "fail".
+-- stdout --
+pass
+-- status --
+0
+```
+
+Run it with `pappaya run example.pap`. It prints:
+
+`pass`
+
+It exits with status:
+
+`0`
+
+Change it to 51 and run it again:
+
+```pap run
+-- example.pap --
+Let the score be 51.
+If the score is at least 50 (50 is included), say "pass".
+Otherwise, say "fail".
+-- stdout --
+pass
+-- status --
+0
+```
+
+It prints:
+
+`pass`
+
+It exits with status:
+
+`0`
+
+`at least 50` is true for 50 itself and for every number above it, so 49 fails, and 50 and 51 both pass. The note in round brackets, `(50 is included)`, says so in words: the boundary, 50, is on the passing side.
+
+These are the comparisons of whole numbers that this chapter teaches. Each follows `is` in a condition, where N is a whole number, such as 50, or a name that holds one. Each of the first four has one exact boundary, N, and a note that may follow it to say on which side N falls; `N` alone is true only for N itself and takes no note:
+
+| Comparison | True when the left side is | Its note |
+|---|---|---|
+| `more than N` | above N | `(N is not included)` |
+| `less than N` | below N | `(N is not included)` |
+| `at least N` | N or above | `(N is included)` |
+| `at most N` | N or below | `(N is included)` |
+| `N` alone | N | none |
+
+Each comparison has other spellings, such as `over N` for `more than N`; rule E6 of `spec/english-v0.md` lists them all.
+
+## Hearing the boundary said back
+
+The note is yours to write or to leave out, and the program means the same either way. A note you write must match its comparison: its value is written as the comparison writes it, and it says `is included` after `at least` and `at most`, and `is not included` after `more than` and `less than`. The checker refuses any other note, and a note after `N` alone. Here is the pass mark with no note, and with the if and its Otherwise on one line. A sentence can end at a full stop followed by a space, not only at the end of a line, so one line can hold two sentences:
+
+```pap run
+-- example.pap --
+Let the score be 50.
+If the score is at least 50, say "pass". Otherwise, say "fail".
+-- command --
+pappaya explain example.pap
+-- stdout --
+Let the score be 50.
+If the score is at least 50 (50 is included), say "pass".
+Otherwise, say "fail".
+-- status --
+0
+```
+
+Ask Pappaya to say it back:
+
+`pappaya explain example.pap`
+
+It prints:
+
+See `-- stdout --` in the block above.
+
+It exits with status:
+
+`0`
+
+The say-back always writes the note after the first four comparisons of the table, so whoever reads it can see that a score of exactly 50 passes. It also writes each sentence on a line of its own, so the Otherwise gets a line of its own, under the if it belongs to.
+
+## An if inside an if
+
+An if can own numbered steps instead of one statement after a comma. As with `For each` in chapter 1, it then ends with a colon and its steps follow it. An Otherwise can own steps in the same way. A step can itself be an if that owns steps, and the steps that step `1.` owns are numbered `1.1.`, `1.2.` and so on. This program puts one if inside another:
+
+```pap run
+-- example.pap --
+Let the x be 2.
+If the x is more than 0:
+1. If the x is 1:
+1.1. Say "one".
+1. Otherwise:
+1.1. Say "more".
+Otherwise, say "none".
+-- stdout --
+more
+-- status --
+0
+```
+
+Run it with `pappaya run example.pap`. It prints:
+
+`more`
+
+It exits with status:
+
+`0`
+
+The program has two ifs and two Otherwise sentences. An Otherwise belongs to the last sentence before it at its own level, with the steps that sentence owns between them. That sentence must be in the Otherwise's own chapter, and it must be an if, or a chain of ifs written with `Otherwise, if`, that has no Otherwise yet. If it is anything else, the checker refuses the Otherwise. Here:
+
+- `1. Otherwise:` repeats the number of step `1.`, so it stands at that step's level and belongs to step 1, `1. If the x is 1:`. Its own step, `1.1. Say "more".`, runs when both of these hold: the x is more than 0, so that the outer if runs its steps, and the x is not 1.
+- `Otherwise, say "none".` has no number, so it belongs to the last sentence before it that has none, `If the x is more than 0:`. The numbered lines between them are that if's steps. Its statement runs when the x is not more than 0.
+
+`the x is 1` is true when the x is exactly 1. Here the x is 2. It is more than 0, so step 1 runs; it is not 1, so the Otherwise of step 1 runs, and the program says `more`. With an x of 1 it says `one`, and with an x of 0 it says `none`.
+
+## When an Otherwise belongs to no if
+
+A program can be split into chapters by headings. A heading is a line made of `#`, one space and a title, such as `# Results`. It starts a chapter, which runs to the next heading or to the end of the file. The sentences before the first heading are the opening chapter, which has no title. An Otherwise belongs only to an if in its own chapter, so a heading ends an if: an Otherwise after the heading cannot belong to an if in the chapter before it.
+
+This program puts a heading between the pass mark's if and its Otherwise:
+
+```pap refused
+-- example.pap --
+Let the score be 49.
+If the score is at least 50 (50 is included):
+1. Say "pass".
+# Results
+Otherwise:
+1. Say "fail".
+-- stderr --
+G0007 (E3) at chapter Results, sentence 1 (example.pap:5:1): Otherwise:
+  an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level
+
+-- status --
+3
+```
+
+Check it with:
+
+`pappaya check example.pap`
+
+It writes to standard error:
+
+See `-- stderr --` in the block above.
+
+It exits with status:
+
+`3`
+
+`G0007` is the code for a sentence out of place, and `E3` is the rule it comes from, on numbered steps, in `spec/english-v0.md`. `chapter Results, sentence 1` says where the Otherwise stands: it is the first sentence of the chapter titled `Results`. The refusals in chapters 1 and 3 named the file instead, `at example.pap`, because their sentences were in the opening chapter. `example.pap:5:1` is line 5, column 1, and after the colon comes the sentence itself, `Otherwise:`. The line under it says what an Otherwise needs: an if before it that has no Otherwise yet, in the same chapter and at the same step level.
+
+`pappaya run`, `pappaya explain` and `pappaya build` refuse the program in the same way, with the same lines and status 3. Nothing runs, and `pappaya build` writes no file. Take the heading out, or move it above the if, and the program checks again.
+
+---
+
+From `docs/guide/05-loops.md`:
+
+# Loops
+
+A loop runs the same statement, or the same steps, once for each turn it takes: once for each number it counts, once for each item of a list, or for as long as a condition is true. A loop can take many turns, one turn or none. In this chapter you count with `For each` from one number to another, and see that both ends are counted and that the say-back says so. You meet a counting that runs nothing, go through a list of words to count them, and repeat steps with `While` for as long as a condition is true.
+
+You need the same tools as in chapter 1: the `pappaya` command to check and run a program, and the pinned `rustc` to build one.
+
+## Counting from 1 to 3
+
+Make a new, empty folder, and save this program in it as `example.pap`:
+
+```pap run
+-- example.pap --
+For each n from 1 to 3, say n.
+-- stdout --
+1
+2
+3
+-- status --
+0
+```
+
+Run it with:
+
+`pappaya run example.pap`
+
+It prints:
+
+See `-- stdout --` in the block above.
+
+It exits with status:
+
+`0`
+
+`For each n from 1 to 3, say n.` is a counting. It runs the statement after the comma, `say n`, once for each whole number from 1 to 3, in order. The name after `For each`, here `n`, is the counter: each time round, it is that turn's number. The counting includes both ends, so 1 is the first number said and 3 is the last.
+
+The counter exists only inside its loop. The say-back writes it without `the`, and this chapter does too; `say the n` would mean the same as `say n`.
+
+A counting can own one statement after a comma, as here, or numbered steps after a colon, as chapter 1's `For each number from 1 to 10:` did. An if in chapter 4 had the same two shapes.
+
+## Hearing the counting said back
+
+Save the same program again in a new folder:
+
+```pap run
+-- example.pap --
+For each n from 1 to 3, say n.
+-- command --
+pappaya explain example.pap
+-- stdout --
+For each n from 1 to 3 (both ends included and worked out once), say n.
+-- status --
+0
+```
+
+Ask Pappaya to say it back:
+
+`pappaya explain example.pap`
+
+It prints:
+
+`For each n from 1 to 3 (both ends included and worked out once), say n.`
+
+It exits with status:
+
+`0`
+
+The say-back writes a note after the ends of the counting, as chapter 4's say-back writes a boundary note after `more than`, `less than`, `at least` and `at most`. `both ends included` says that 1 and 3 are both counted. `worked out once` says that each end is worked out a single time, before the first turn. The note is yours to write or to leave out, and the program means the same either way. A note you write must fit the counting's ends as you wrote them, as the section on a counting that runs nothing shows; the checker refuses any other note, such as a comparison's note like `(3 is included)`.
+
+## The ends are worked out once
+
+This program changes the name its end is worked out from, while it counts:
+
+```pap run
+-- example.pap --
+Start the last at 3.
+For each n from 1 to the last, add 1 to the last.
+Say the last.
+-- stdout --
+6
+-- status --
+0
+```
+
+Run it with `pappaya run example.pap`. It prints:
+
+`6`
+
+It exits with status:
+
+`0`
+
+When the counting starts, `the last` is 3, so the counting runs from 1 to 3. Each turn adds 1 to the last, but the counting worked out its end once, before the first turn, and does not read the last again. It runs three times, and after it the last is 6.
+
+## A counting that runs nothing
+
+A counting counts up, by 1 each turn. When the first end is more than the second, there is no number to count, and its statement never runs:
+
+```pap run
+-- example.pap --
+For each n from 3 to 1, say "never".
+Say "done".
+-- stdout --
+done
+-- status --
+0
+```
+
+Run it with `pappaya run example.pap`. It prints only the line of the sentence after the counting:
+
+`done`
+
+It exits with status:
+
+`0`
+
+Nothing runs from 3 to 1: the counting does not count down. The program goes on with the next sentence, `Say "done".`, which writes `done`.
+
+The say-back gives this counting a different note. Save the program again in a new folder:
+
+```pap run
+-- example.pap --
+For each n from 3 to 1, say "never".
+Say "done".
+-- command --
+pappaya explain example.pap
+-- stdout --
+For each n from 3 to 1 (nothing runs because 3 is more than 1), say "never".
+Say "done".
+-- status --
+0
+```
+
+Ask Pappaya to say it back:
+
+`pappaya explain example.pap`
+
+It prints:
+
+See `-- stdout --` in the block above.
+
+It exits with status:
+
+`0`
+
+For this program the say-back writes the note `(nothing runs because 3 is more than 1)`. A counting's note takes one of two shapes, where A is the first end and B the second:
+
+- `(nothing runs because A is more than B)`, when A and B are both whole numbers written out and A is more than B;
+- `(both ends included and worked out once)`, for every other counting. That includes a counting with a name for an end, such as `the last` above, even when the first end turns out to be more than the second as the program runs.
+
+A note you write names the ends as the counting writes them. `For each n from three to one (nothing runs because three is more than one), say n.` is accepted, and its say-back writes the ends and the note in digits: `For each n from 3 to 1 (nothing runs because 3 is more than 1), say n.` The checker refuses a note that does not fit its counting, such as `(both ends included and worked out once)` after `from 3 to 1`, or `(nothing runs because 3 is more than 1)` after `from three to one`.
+
+## Going through a list
+
+`For each` can also go through a list, one item at a time. This program counts the words in a list of four words:
+
+```pap run
+-- example.pap --
+Let the words be a list of "red", "green", "blue" and "gold".
+Start the count at 0.
+For each word in the words:
+1. Add 1 to the count.
+Say the count.
+-- stdout --
+4
+-- status --
+0
+```
+
+Run it with `pappaya run example.pap`. It prints:
+
+`4`
+
+It exits with status:
+
+`0`
+
+Here is what the sentences say, from the top:
+
+- `Let the words be a list of "red", "green", "blue" and "gold".` makes a name, `words`, whose value is a list of four texts. As in chapter 4, the program writes it `the words`. The items of a list are written after `a list of`. The last two items are joined by `and`, and a comma separates each earlier item from the next, so a list of two texts is written `a list of "red" and "gold"`. A comma before the `and` is refused.
+- `Start the count at 0.` makes a name, `count`, that will change.
+- `For each word in the words:` runs the steps it owns once for each item of the list, in order. The name after `For each`, here `word`, is the item: each time round, it is that turn's item, `"red"`, then `"green"`, then `"blue"`, then `"gold"`. Like a counter, it exists only inside its loop.
+- `1. Add 1 to the count.` runs once for each item, so the count goes up by 1 for each word. The step does not use `word`: it only counts.
+- `Say the count.` has no number, so it runs once, after the loop, and says how many words the list holds.
+
+## Repeating while a condition is true
+
+A counting takes one turn for each number from its first end to its last, and `For each` over a list one turn for each item. `While` repeats instead for as long as a condition is true:
+
+```pap run
+-- example.pap --
+Start the count at 1.
+While the count is at most 3 (3 is included):
+1. Say the count.
+2. Add 1 to the count.
+-- stdout --
+1
+2
+3
+-- status --
+0
+```
+
+Run it with `pappaya run example.pap`. It prints:
+
+See `-- stdout --` in the block above.
+
+It exits with status:
+
+`0`
+
+`While the count is at most 3 (3 is included):` works out its condition before each turn. When the condition is true, the steps it owns run, and then the condition is worked out again. When it is false, the loop ends, and the program goes on after it. The condition is written as an if's condition is in chapter 4, with the same comparisons and the same boundary notes.
+
+Here the count starts at 1. Each turn says the count and then adds 1 to it, so after the third turn the count is 4. `the count is at most 3` is then false, and the loop ends, having written three lines.
+
+In this program it is step 2, `2. Add 1 to the count.`, that makes the condition false in the end. Without that step the count would stay 1, the condition would stay true, and the steps would repeat without end.
+
+A While whose condition is false the first time it is worked out takes no turn: with the count started at 5 instead of 1, this program would write nothing.
+
+Like a counting, a While can own one statement after a comma instead of numbered steps.
+
+---
+
+# The `pappaya` command
+
+## `pappaya --help`
+
+The Pappaya language tool
+
+Usage: pappaya <COMMAND>
+
+Commands:
+  check        Check a Pappaya program (a strict `.papx` file, an exact English `.pap` file or a folder holding `main.pap`) and report diagnostics
+  run          Check, then run a Pappaya program (`.papx`, `.pap` or a folder holding `main.pap`); the arguments after it go to the program
+  build        Check a Pappaya program (a strict `.papx` file, an exact English `.pap` file or a folder holding `main.pap`), then build it into one native program with rustc
+  explain      Check a Pappaya program, then say it back in exact English: a `.pap` file with its chapter headings, a folder holding `main.pap` file by file, each under a `File:` line, or a strict `.papx` file without headings. For strict input, exit 3 without printing a program if the English cannot be checked and read back as the same program
+  fmt          Put strict Pappaya files into the one canonical layout, keeping their meaning
+  conformance  Run a conformance suite and report rule coverage
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+## `pappaya check --help`
+
+Check a Pappaya program (a strict `.papx` file, an exact English `.pap` file or a folder holding `main.pap`) and report diagnostics
+
+Usage: pappaya check [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  
+
+Options:
+      --json                Print diagnostics as one JSON document on standard output (deprecated: `--diagnostics json` gives the versioned format)
+      --diagnostics <FORM>  Write diagnostics to standard error in the versioned format instead of text: `json` is version 1, one JSON object per line, as spec/diagnostics-v1.md gives it [possible values: json]
+  -h, --help                Print help
+
+## `pappaya run --help`
+
+Check, then run a Pappaya program (`.papx`, `.pap` or a folder holding `main.pap`); the arguments after it go to the program
+
+Usage: pappaya run [OPTIONS] <FILE> [ARGS]...
+
+Arguments:
+  <FILE>     
+  [ARGS]...  Arguments for the program's `List[String]` parameter
+
+Options:
+      --diagnostics <FORM>  Write diagnostics, and what the program writes to standard error, in the versioned format instead of text: `json` is version 1, one JSON object per line, as spec/diagnostics-v1.md gives it; it goes before the file, since every argument after the file goes to the program [possible values: json]
+  -h, --help                Print help
+
+## `pappaya build --help`
+
+Check a Pappaya program (a strict `.papx` file, an exact English `.pap` file or a folder holding `main.pap`), then build it into one native program with rustc
+
+Usage: pappaya build [OPTIONS] <FILE>
+
+Arguments:
+  <FILE>  
+
+Options:
+  -o, --output <OUTPUT>     Name the executable to create or replace. Without `-o`, the name must be free. A file builds in the current folder under its name without `.papx` or `.pap`. A folder builds inside itself under its own name. A folder with no name of its own, such as `/`, or whose name ends in `.pap` or `.papx` needs `-o`
+      --emit-rust <DIR>     Also write the generated Rust to DIR. Use a fresh folder because this can replace `program.rs`, `program.map` and `main.rs`
+      --allow-other-rustc   Build with the rustc that RUSTC names, else the first on PATH, instead of the pinned rustc from the rustup root, and say which one ran, except under `--diagnostics json`, which writes nothing but its lines to standard error
+      --diagnostics <FORM>  Write diagnostics to standard error in the versioned format instead of text: `json` is version 1, one JSON object per line, as spec/diagnostics-v1.md gives it [possible values: json]
+  -h, --help                Print help
+
+## `pappaya explain --help`
+
+Check a Pappaya program, then say it back in exact English: a `.pap` file with its chapter headings, a folder holding `main.pap` file by file, each under a `File:` line, or a strict `.papx` file without headings. For strict input, exit 3 without printing a program if the English cannot be checked and read back as the same program
+
+Usage: pappaya explain <FILE>
+
+Arguments:
+  <FILE>  
+
+Options:
+  -h, --help  Print help
+
+## `pappaya fmt --help`
+
+Put strict Pappaya files into the one canonical layout, keeping their meaning
+
+Usage: pappaya fmt [OPTIONS] [PATHS]...
+
+Arguments:
+  [PATHS]...  Files, or folders to search for `.papx` files
+
+Options:
+      --check  Change nothing; show a diff for each file that is not formatted, and exit 1 if any
+      --stdin  Format standard input and write the result to standard output
+  -h, --help   Print help
+
+## `pappaya conformance --help`
+
+Run a conformance suite and report rule coverage
+
+Usage: pappaya conformance [OPTIONS] <DIR>
+
+Arguments:
+  <DIR>  
+
+Options:
+      --spec <SPEC>  The spec the suite must cover, relative to the current directory [default: spec/pappaya-v0.md]
+  -h, --help         Print help
+
+## `pappaya help help`
+
+Print this message or the help of the given subcommand(s)
+
+Usage: pappaya help [COMMAND]...
+
+Arguments:
+  [COMMAND]...  Print help for the subcommand(s)
+
+---
+
+# One refused program for each refusal code
+
+## G0001 (E11): no form fits the sentence
+
+From `spec/english-conformance/e11-nearest-forms.pap`:
+
+```pap refused
+-- e11-nearest-forms.pap --
+Set the x.
+-- stderr --
+G0001 (E11) at e11-nearest-forms.pap, sentence 1 (e11-nearest-forms.pap:1:1): Set the x.
+  no form of exact English fits this sentence
+  = try: Set PL to V.
+
+-- status --
+3
+```
+
+## G0002 (E11): the sentence has two meanings
+
+From `spec/english-conformance/e8-if-after-if-comma.pap`:
+
+```pap refused
+-- e8-if-after-if-comma.pap --
+Let the x be 1.
+If the x is 1, if the x is 2, say "x".
+-- stderr --
+G0002 (E11) at e8-if-after-if-comma.pap, sentence 2 (e8-if-after-if-comma.pap:2:1): If the x is 1, if the x is 2, say "x".
+  this sentence has more than one meaning
+
+-- status --
+3
+```
+
+## G0003 (E5): a term or word is not valid in its slot
+
+From `spec/english-conformance/e5-bad-escape.pap`:
+
+```pap refused
+-- e5-bad-escape.pap --
+Say "a\qb".
+-- stderr --
+G0003 (E5) at e5-bad-escape.pap, sentence 1 (e5-bad-escape.pap:1:1): Say "a\qb".
+  `"a\qb"` is not a text exact English reads: a text ends with a double quote, and its only escapes are \n, \t, \" and \\
+
+-- status --
+3
+```
+
+## G0004 (E4): a number or limit word inside a name or free words
+
+From `spec/english-conformance/e4-number-in-name.pap`:
+
+```pap refused
+-- e4-number-in-name.pap --
+Let the top 3 be 5.
+-- stderr --
+G0004 (E4) at e4-number-in-name.pap, sentence 1 (e4-number-in-name.pap:1:1): Let the top 3 be 5.
+  `the top 3` cannot name something new: a new name is "the" and words, none of them a reserved word, a number or a limit word
+
+-- status --
+3
+```
+
+## G0005 (E4): unknown name
+
+From `spec/english-conformance/e4-unknown-name.pap`:
+
+```pap refused
+-- e4-unknown-name.pap --
+Say the total.
+-- stderr --
+G0005 (E4) at e4-unknown-name.pap, sentence 1 (e4-unknown-name.pap:1:1): Say the total.
+  nothing named `the total` exists here: a name is made in an earlier sentence
+
+-- status --
+3
+```
+
+## G0006 (E4): a name or definition given twice
+
+From `spec/english-conformance/e4-local-shares-a-constant.pap`:
+
+```pap refused
+-- e4-local-shares-a-constant.pap --
+The limit is 3.
+Let the limit be 4.
+-- stderr --
+G0006 (E4) at e4-local-shares-a-constant.pap, sentence 2 (e4-local-shares-a-constant.pap:2:1): Let the limit be 4.
+  limit already names a constant, an option or an adjective, so it cannot name this too
+
+-- status --
+3
+```
+
+## G0007 (E3): a sentence out of place
+
+From `spec/english-conformance/e3-step-without-owner.pap`:
+
+```pap refused
+-- e3-step-without-owner.pap --
+1. Say "a".
+-- stderr --
+G0007 (E3) at e3-step-without-owner.pap, sentence 1 (e3-step-without-owner.pap:1:1): 1. Say "a".
+  this numbered line has no sentence ending in a colon to own it
+
+-- status --
+3
+```
+
+## G0009 (E5): a value of the wrong kind that the mapping would hide
+
+From `spec/english-conformance/e7-division-without-its-note.pap`:
+
+```pap refused
+-- e7-division-without-its-note.pap --
+Say 7 divided by 2.
+-- stderr --
+G0009 (E5) at e7-division-without-its-note.pap, sentence 1 (e7-division-without-its-note.pap:1:1): Say 7 divided by 2.
+  dividing whole numbers drops the remainder, and nothing in this sentence says so
+  = fix: Say 7 divided by 2 (the remainder is dropped).
+
+-- status --
+3
+```
+
+## G0010 (E15): more operators in one value than the reader reads
+
+From `spec/english-conformance/e15-a-value-past-256-operators.pap`:
+
+```pap refused
+-- e15-a-value-past-256-operators.pap --
+Say (((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))))) plus ((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus (1 plus 1)))))))) plus (((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))))) plus ((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus (1 plus 1)))))))).
+-- stderr --
+G0010 (E15) at e15-a-value-past-256-operators.pap, sentence 1 (e15-a-value-past-256-operators.pap:1:1): Say (((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))))) plus ((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus (1 plus 1)))))))) plus (((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))))) plus ((((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))))) plus (((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1)))) plus ((((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus 1))) plus (((1 plus 1) plus (1 plus 1)) plus ((1 plus 1) plus (1 plus (1 plus 1)))))))).
+  this value has more than 256 operators: reading stopped at its 257th, "plus"
+
+-- status --
+3
+```
+
+## G0011 (E15): more reading steps for one sentence than the reader takes
+
+From `spec/english-conformance/e15-a-sentence-past-a-million-reading-steps.pap`:
+
+```pap refused
+-- e15-a-sentence-past-a-million-reading-steps.pap --
+Let the xs be a list of 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 and 1.
+-- stderr --
+G0011 (E15) at e15-a-sentence-past-a-million-reading-steps.pap, sentence 1 (e15-a-sentence-past-a-million-reading-steps.pap:1:1): Let the xs be a list of 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 and 1.
+  reading this sentence takes more than 1,000,000 steps
+
+-- status --
+3
+```

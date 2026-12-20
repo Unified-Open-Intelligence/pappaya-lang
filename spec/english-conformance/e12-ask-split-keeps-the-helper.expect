@@ -1,0 +1,12 @@
+rule: E12
+input: hello
+expect: accept
+says: To 'answer_0', giving text:
+says: 1. Depending on the success of (the next line of the input):
+says: 1.1. If it is some 'line_0', give back 'line_0'.
+says: 1.2. If it is no value, give back failure with (failed with "standard input").
+says: Say "Name?".
+says: Let the name (text) be the result of 'answer_0' (stopping on failure).
+says: Say "hi " followed by the name.
+output: Name?
+output: hi hello

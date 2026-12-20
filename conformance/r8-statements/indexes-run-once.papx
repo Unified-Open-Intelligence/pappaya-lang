@@ -1,0 +1,16 @@
+function next(inout n: Int) -> Int {
+    n = n + 1;
+    return n;
+}
+
+function add(inout x: Int, by: Int) {
+    x = x + by;
+}
+
+function main() -> Int {
+    var count = 0;
+    var grid = [[0, 0], [0, 0]];
+    grid[next(inout count) - 1][next(inout count) - 1] = 5;
+    add(inout grid[next(inout count) - 2][next(inout count) - 3], 20);
+    return count * 10 + grid[0][1] + grid[1][1];
+}

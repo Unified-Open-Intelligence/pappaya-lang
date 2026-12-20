@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: E0100 (R1) at e9-program-gives-back-a-failure-of-a-number.pap, sentence 2 (e9-program-gives-back-a-failure-of-a-number.pap:2:1): Give back failure with 5.
+message: this place needs a nothing or failure of text, but the value here is a nothing or failure of number
+control: Give back failure with "5".

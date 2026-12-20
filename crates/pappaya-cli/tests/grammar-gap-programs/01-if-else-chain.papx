@@ -1,0 +1,30 @@
+enum Day {
+    Weekday,
+    Weekend,
+}
+
+function ticket_price(age: Int, day: Day) -> Int {
+    if age < 3 {
+        return 0;
+    } else if age < 13 {
+        return 600;
+    } else if age >= 65 {
+        return 700;
+    }
+    match day {
+        Day.Weekday => {
+            return 1000;
+        }
+        Day.Weekend => {
+            return 1200;
+        }
+    }
+}
+
+function main(out: Stdout) {
+    for age in [2, 8, 30, 70] {
+        let weekday = ticket_price(age, Day.Weekday);
+        let weekend = ticket_price(age, Day.Weekend);
+        print(out, "age " + to_string(age) + ": " + to_string(weekday) + " cents on a weekday, " + to_string(weekend) + " at the weekend");
+    }
+}

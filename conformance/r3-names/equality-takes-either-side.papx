@@ -1,0 +1,5 @@
+function main() -> List[Bool] {
+    let missing = [None] == [Some(1)];
+    let present = [Some(1)] != [None];
+    return [missing, present];
+}

@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0007 (E3) at e15-refused-head-before-its-replacement.pap, sentence 1 (e15-refused-head-before-its-replacement.pap:1:1): To draw.
+message: a procedure's head ends with a colon, and its numbered steps follow it
+control: Draw.

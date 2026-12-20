@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-number-written-in-a-number.pap, sentence 1 (e7-number-written-in-a-number.pap:1:1): Depending on the number written in 5:
+message: this place needs text, but the value here is a number
+control: Depending on the number written in "5":

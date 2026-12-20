@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: E0111 (R8) at e5-number-compared-with-true.pap, sentence 2 (e5-number-compared-with-true.pap:2:1): If the c is true, say "x".
+message: a condition is true or false, but this is a number
+control: If the c is 1, say "x".

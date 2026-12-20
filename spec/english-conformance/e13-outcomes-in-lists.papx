@@ -1,0 +1,14 @@
+function ping(out: Stdout) {
+    print(out, "ping");
+}
+function half(n: Int) -> Result[Int, String] {
+    if n % 2 == 1 { return Err("odd"); }
+    return Ok(n / 2);
+}
+function main(out: Stdout) {
+    let rs = [half(4), half(3)];
+    let first = rs[0];
+    if first == Ok(2) and half(5) != Ok(1) { ping(out); }
+    let us = [ping(out), ping(out)];
+    print(out, to_string(len(us)));
+}

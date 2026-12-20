@@ -1,0 +1,7 @@
+rule: E10
+expect: accept
+says: Say the number of items in the arguments.
+strict: function main(args_0: List[String], out_0: Stdout) {
+strict:     print(out_0, to_string(len(args_0)));
+strict: }
+output: 0

@@ -1,0 +1,7 @@
+struct Entry { remainder: Int, negative: Int }
+function main(out: Stdout) {
+    let b = Entry { remainder: 1, negative: 2 };
+    print(out, to_string(b.remainder));
+    print(out, to_string(7 % 2));
+    print(out, to_string(-(b.negative)));
+}

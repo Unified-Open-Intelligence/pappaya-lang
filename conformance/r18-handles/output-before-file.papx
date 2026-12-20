@@ -1,0 +1,8 @@
+function main(out: Stdout, fs: Fs) -> Result[Unit, IoError] {
+    write(out, "before write ");
+    write_file(fs, "note.txt", "kept")?;
+    write(out, "before read ");
+    let text = read_file(fs, "note.txt")?;
+    print(out, text);
+    return Ok(());
+}

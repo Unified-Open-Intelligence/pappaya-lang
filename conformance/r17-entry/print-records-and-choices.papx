@@ -1,0 +1,5 @@
+struct Item { name: String, count: Int }
+
+function main() -> List[Item] {
+    return [Item { count: 1, name: "a" }];
+}

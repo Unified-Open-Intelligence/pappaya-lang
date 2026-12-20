@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0007 (E3) at e15-the-arguments-in-an-otherwise-if-refused-at-its-own-line.pap, sentence 4 (e15-the-arguments-in-an-otherwise-if-refused-at-its-own-line.pap:4:1): 1. Otherwise, if the number of items in the arguments is 0, say 2.
+message: the arguments can be used only in the program's own statements
+control: Otherwise, if the number of items in (a list of "one") is 0, say 2.

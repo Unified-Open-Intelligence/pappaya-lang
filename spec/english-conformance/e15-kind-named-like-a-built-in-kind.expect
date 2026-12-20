@@ -1,0 +1,10 @@
+rule: E15
+expect: refuse
+diagnostic: E0113 (R11) at e15-kind-named-like-a-built-in-kind.pap, sentence 1 (e15-kind-named-like-a-built-in-kind.pap:1:1): Each 'List' has: value ('List').
+message: 'List' is the name of a kind built into the core, so no kind the program defines can have it
+diagnostic: E0106 (R1) at e15-kind-named-like-a-built-in-kind.pap, sentence 1 (e15-kind-named-like-a-built-in-kind.pap:1:1): Each 'List' has: value ('List').
+message: 'List' is the name of a kind built into the core, which this kind cannot share
+diagnostic: E0113 (R11) at e15-kind-named-like-a-built-in-kind.pap, sentence 2 (e15-kind-named-like-a-built-in-kind.pap:2:1): Each 'Option' has no fields.
+message: 'Option' is the name of a kind built into the core, so no kind the program defines can have it
+diagnostic: E0113 (R11) at e15-kind-named-like-a-built-in-kind.pap, sentence 3 (e15-kind-named-like-a-built-in-kind.pap:3:1): Each 'Result' has: value (number).
+message: 'Result' is the name of a kind built into the core, so no kind the program defines can have it

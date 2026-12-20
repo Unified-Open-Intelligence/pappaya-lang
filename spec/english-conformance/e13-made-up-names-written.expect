@@ -1,0 +1,11 @@
+rule: E13
+expect: accept
+says: Start the xs at a list of 1.
+says: For each i from 1 to 2 (both ends included and worked out once):
+says: 1. Add the number of items in the xs to the xs.
+says: 2. Let the k be the number written in (i as text), or 0 if there is none.
+says: 3. Say the k.
+says: Say the number of items in the xs.
+output: 1
+output: 2
+output: 3

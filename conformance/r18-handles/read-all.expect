@@ -1,0 +1,3 @@
+rule: R18
+stdin: the quick\nbrown fox\n
+expect: value Ok("the quick\nbrown fox\n")

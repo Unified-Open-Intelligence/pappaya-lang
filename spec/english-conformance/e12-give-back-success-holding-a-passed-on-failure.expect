@@ -1,0 +1,6 @@
+rule: E12
+expect: accept
+says: The program gives back (number or failure of true or false) or failure of text.
+says: Give back success with (the success of (failure with "x")).
+error: error: x
+status: 1

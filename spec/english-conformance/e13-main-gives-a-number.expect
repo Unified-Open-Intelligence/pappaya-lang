@@ -1,0 +1,5 @@
+rule: E13
+expect: accept
+says: The program gives back number.
+says: Give back 42.
+output: 42

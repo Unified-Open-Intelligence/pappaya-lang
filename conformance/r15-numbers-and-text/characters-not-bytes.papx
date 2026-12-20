@@ -1,0 +1,3 @@
+function main() -> List[Int] {
+    return [len("héllo"), len(chars("日本"))];
+}

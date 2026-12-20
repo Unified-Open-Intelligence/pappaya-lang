@@ -1,0 +1,5 @@
+function main(inp: Stdin, fs: Fs) -> Result[Unit, IoError] {
+    read_all(inp)?;
+    write_file(fs, "a.txt", "b");
+    return Ok(());
+}

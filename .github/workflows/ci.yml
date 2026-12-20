@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      head:
+        description: The full 40-character SHA expected at the tip of the branch the run is dispatched on
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: fmt, clippy, test, conformance, required tests, vulnerabilities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      CARGO_TERM_COLOR: always
+      RUST_BACKTRACE: 1
+      CARGO_NET_RETRY: 10
+      RUSTUP_MAX_RETRIES: 10
+    steps:
+      - name: actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check that the checkout is the head the run was dispatched for
+        env:
+          EXPECTED: ${{ inputs.head }}
+        run: |
+          checked_out=$(git rev-parse HEAD)
+          printf 'expected %s\nchecked out %s\n' "$EXPECTED" "$checked_out"
+          [ "$checked_out" = "$EXPECTED" ]
+      - name: Install the toolchain rust-toolchain.toml pins
+        run: |
+          rustup toolchain install
+          rustc --version
+      - name: Swatinem/rust-cache v2.9.3
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install the osv-scanner release ci/osv-scanner.txt pins
+        shell: bash
+        run: |
+          ci/osv-scanner.sh "$RUNNER_TEMP/osv-scanner"
+          printf '%s\n' "$RUNNER_TEMP/osv-scanner" >> "$GITHUB_PATH"
+      - name: The six steps of ci/steps.sh
+        shell: bash
+        run: ci/steps.sh

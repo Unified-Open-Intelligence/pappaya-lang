@@ -1,0 +1,5 @@
+function main(out: Stdout) -> Int {
+    print(out, "kept");
+    let big = 9223372036854775807;
+    return big + 1;
+}

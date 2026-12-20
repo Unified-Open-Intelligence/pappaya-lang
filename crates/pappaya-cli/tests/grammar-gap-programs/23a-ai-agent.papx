@@ -1,0 +1,69 @@
+enum Role {
+    User,
+    Assistant,
+    Tool,
+}
+
+struct Message {
+    role: Role,
+    text: String,
+}
+
+enum Reply {
+    Answer(String),
+    CallTool(String, String),
+}
+
+function scripted_model(history: List[Message]) -> Reply {
+    let last = history[len(history) - 1];
+    match last.role {
+        Role.User => {
+            return Reply.CallTool("weather", "Lisbon");
+        }
+        Role.Tool => {
+            if contains(last.text, "rain") {
+                return Reply.CallTool("calendar", "move picnic");
+            }
+            return Reply.Answer("Rain is forecast, so the picnic is moved (" + last.text + ").");
+        }
+        Role.Assistant => {
+            return Reply.Answer("I have nothing to add.");
+        }
+    }
+}
+
+function run_tool(name: String, input: String) -> Result[String, String] {
+    if name == "weather" {
+        return Ok("rain in " + input);
+    }
+    if name == "calendar" {
+        return Ok("done: " + input);
+    }
+    return Err("no tool named " + name);
+}
+
+function agent(question: String, step_limit: Int, out: Stdout) -> Result[String, String] {
+    var history = [Message { role: Role.User, text: question }];
+    var steps = 0;
+    while steps < step_limit {
+        steps = steps + 1;
+        match scripted_model(history) {
+            Reply.Answer(text) => {
+                return Ok(text);
+            }
+            Reply.CallTool(name, input) => {
+                print(out, "step " + to_string(steps) + ": " + name + "(" + input + ")");
+                let result = run_tool(name, input)?;
+                push(inout history, Message { role: Role.Assistant, text: "calling " + name });
+                push(inout history, Message { role: Role.Tool, text: result });
+            }
+        }
+    }
+    return Err("no answer after " + to_string(step_limit) + " steps");
+}
+
+function main(out: Stdout) -> Result[Unit, String] {
+    let answer = agent("Can we picnic in Lisbon tomorrow?", 5, out)?;
+    print(out, answer);
+    return Ok(());
+}

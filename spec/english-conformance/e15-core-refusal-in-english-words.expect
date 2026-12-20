@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: E0100 (R1) at e15-core-refusal-in-english-words.pap, sentence 3 (e15-core-refusal-in-english-words.pap:3:1): Add the number written in line to the total.
+message: plus needs two numbers or two decimals, but here it has a number and an optional number, and a value that may be missing is not used as it is
+control: Depending on the number written in line: if it is some n, add n to the total; if it is no value, do nothing.

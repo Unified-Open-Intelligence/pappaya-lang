@@ -1,0 +1,5 @@
+rule: E14
+expect: refuse
+diagnostic: G0009 (E5) at e14-call-drops-a-failure.pap, sentence 4 (e14-call-drops-a-failure.pap:4:1): Check using 9.
+message: this call would drop the procedure's failure unseen
+control: Work out the outcome of check using 9.

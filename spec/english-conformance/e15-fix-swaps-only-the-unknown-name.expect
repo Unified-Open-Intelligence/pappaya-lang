@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-fix-swaps-only-the-unknown-name.pap, sentence 2 (e15-fix-swaps-only-the-unknown-name.pap:2:1): For each totl from the totl to 3, say the totl.
+message: nothing named `the totl` exists here: a name is made in an earlier sentence; did you mean `the total`?
+fix: For each totl from the total to 3, say the totl.

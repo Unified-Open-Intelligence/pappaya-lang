@@ -1,0 +1,2 @@
+rule: R18
+expect: error E0124

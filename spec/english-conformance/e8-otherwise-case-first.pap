@@ -1,0 +1,4 @@
+Let the n be 3.
+Depending on the n:
+1. Otherwise, say "other".
+2. If it is 3, say "three".

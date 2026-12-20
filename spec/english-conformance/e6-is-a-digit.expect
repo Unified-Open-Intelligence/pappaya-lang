@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the c be "7".
+says: If the c is a digit, say "digit".
+strict: function main(out_0: Stdout) {
+strict:     let c = "7";
+strict:     if is_digit(c) { print(out_0, "digit"); }
+strict: }
+output: digit

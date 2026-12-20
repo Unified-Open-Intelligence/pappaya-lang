@@ -1,0 +1,7 @@
+function f(n: Int) -> Int {
+    return n * 2;
+}
+
+function main() -> Int {
+    return f(true, 1);
+}

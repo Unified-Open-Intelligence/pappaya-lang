@@ -1,0 +1,5 @@
+function main(out: Stdout) {
+    let hit = contains("abc", "a");
+    let both = 1 < 2 and hit;
+    if both { print(out, "yes"); }
+}

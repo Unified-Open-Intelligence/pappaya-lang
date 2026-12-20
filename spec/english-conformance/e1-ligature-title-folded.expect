@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter FF (e1-ligature-title-folded.pap:3:1): # FF
+message: two chapters are titled ﬀ and FF, and letter case does not count in a title

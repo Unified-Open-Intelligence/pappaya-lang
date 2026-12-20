@@ -1,0 +1,6 @@
+To check using n (number), giving nothing or failure of text:
+1. If the n is more than 3, give back failure with "big".
+The program gives back nothing or failure of text.
+Work out the outcome of check using 5.
+Check using 1.
+Say "done".

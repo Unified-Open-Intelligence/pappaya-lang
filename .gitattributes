@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.pdf binary
+*.bin binary
+*.log -text
+Cargo.lock linguist-generated=true
+conformance/s1-lexical/carriage-return-in-string.papx -text -eol -whitespace
+docs/agents/llms.txt -whitespace

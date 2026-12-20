@@ -1,0 +1,4 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-if-with-no-condition.pap, sentence 2 (e11-if-with-no-condition.pap:2:1): If.
+message: a value is missing here

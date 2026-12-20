@@ -1,0 +1,6 @@
+program: bench/programs/index-sum.papx
+input: none
+sizes: 4000 8000 16000 32000
+command: pappaya run {program} {size}
+unit: times
+bar: under 2.5

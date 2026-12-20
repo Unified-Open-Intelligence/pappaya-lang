@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0005 (E4) at e11-every-refusal.pap, sentence 1 (e11-every-refusal.pap:1:1): Say the b.
+message: nothing named `the b` exists here: a name is made in an earlier sentence
+control: Let the c be 1.
+diagnostic: G0005 (E4) at e11-every-refusal.pap, sentence 2 (e11-every-refusal.pap:2:1): Say the c.
+message: nothing named `the c` exists here: a name is made in an earlier sentence

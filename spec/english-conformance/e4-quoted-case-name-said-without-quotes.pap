@@ -1,0 +1,4 @@
+Let the x (optional text) be some "a".
+Depending on the x:
+1. If it is some 'n', say the n.
+2. If it is no value, say "none".

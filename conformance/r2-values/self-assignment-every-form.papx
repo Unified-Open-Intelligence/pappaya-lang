@@ -1,0 +1,37 @@
+struct R { xs: List[Int] }
+
+enum C { A(List[Int]), B }
+
+function same(inout r: R) {
+    r = r;
+    r.xs = r.xs;
+}
+
+function main() -> Int {
+    var xs = [1];
+    xs = xs;
+    xs = (xs);
+    var r = R { xs: [2, 3] };
+    r = r;
+    r.xs = r.xs;
+    same(inout r);
+    var grid = [[4, 5, 6]];
+    grid[0] = grid[0];
+    grid[0][1] = grid[0][1];
+    var c = C.A([7, 8, 9, 10]);
+    c = c;
+    var i = 0;
+    while i < 2 {
+        xs = xs;
+        r = r;
+        i = i + 1;
+    }
+    match c {
+        C.A(ys) => {
+            return len(xs) + len(r.xs) * 10 + len(grid[0]) * 100 + len(ys) * 1000;
+        }
+        C.B => {
+            return 0;
+        }
+    }
+}

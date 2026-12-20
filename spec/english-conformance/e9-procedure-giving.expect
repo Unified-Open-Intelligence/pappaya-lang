@@ -1,0 +1,20 @@
+rule: E9
+expect: accept
+says: To total using prices (list of numbers), giving number:
+says: 1. Start the sum at 0.
+says: 2. For each p in the prices, add p to the sum.
+says: 3. Give back the sum.
+says: Let the xs be a list of 1, 2 and 3.
+says: Say the result of total using the xs.
+strict: function total(prices: List[Int]) -> Int {
+strict:     var sum = 0;
+strict:     for p in prices {
+strict:         sum = sum + p;
+strict:     }
+strict:     return sum;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     let xs = [1, 2, 3];
+strict:     print(out_0, to_string(total(xs)));
+strict: }
+output: 6

@@ -1,0 +1,7 @@
+function main() -> List[List[List[Int]]] {
+    let row = [1, 2];
+    var xs = [row, row];
+    let before = xs;
+    xs[0][1] = 9;
+    return [[row], xs, before];
+}

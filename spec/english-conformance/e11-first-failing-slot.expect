@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0004 (E4) at e11-first-failing-slot.pap, sentence 1 (e11-first-failing-slot.pap:1:1): Let the top 2 be the y.
+message: `the top 2` cannot name something new: a new name is "the" and words, none of them a reserved word, a number or a limit word
+control: Let the top2 be 1.

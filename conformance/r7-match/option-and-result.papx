@@ -1,0 +1,27 @@
+function or_zero(o: Option[Int]) -> Int {
+    match o {
+        Some(n) => {
+            return n;
+        }
+        None => {
+            return 0;
+        }
+    }
+}
+
+function or_minus(r: Result[Int, String]) -> Int {
+    match r {
+        Ok(n) => {
+            return n;
+        }
+        Err(_) => {
+            return -1;
+        }
+    }
+}
+
+function main() -> List[Int] {
+    let none: Option[Int] = None;
+    let bad: Result[Int, String] = Err("no");
+    return [or_zero(Some(5)), or_zero(none), or_minus(Ok(7)), or_minus(bad)];
+}

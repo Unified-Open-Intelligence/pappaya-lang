@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter ꭰ (e1-cherokee-titles-are-one.pap:3:1): # ꭰ
+message: two chapters are titled Ꭰ and ꭰ, and letter case does not count in a title

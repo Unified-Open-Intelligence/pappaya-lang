@@ -1,0 +1,3 @@
+var COUNT = 0;
+
+function main() {}

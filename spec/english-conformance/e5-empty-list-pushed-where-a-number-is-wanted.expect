@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: E0100 (R1) at e5-empty-list-pushed-where-a-number-is-wanted.pap, sentence 2 (e5-empty-list-pushed-where-a-number-is-wanted.pap:2:1): Push using the xs and (an empty list of texts).
+message: this place needs a number, but the value here is an empty list
+control: Push using the xs and 2.

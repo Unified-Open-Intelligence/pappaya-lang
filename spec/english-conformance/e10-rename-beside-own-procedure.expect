@@ -1,0 +1,12 @@
+rule: E10
+expect: accept
+says: To rename file using x (text) and y (text):
+says: 1. Say the x followed by " to " followed by the y.
+says: Rename file using "a.txt" and "b.txt".
+strict: function rename_file(out_0: Stdout, x: String, y: String) {
+strict:     print(out_0, x + " to " + y);
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     rename_file(out_0, "a.txt", "b.txt");
+strict: }
+output: a.txt to b.txt

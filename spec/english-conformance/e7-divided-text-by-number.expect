@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-divided-text-by-number.pap, sentence 1 (e7-divided-text-by-number.pap:1:1): Say "a" divided by 2.
+message: divided by needs two numbers or two decimals, but here it has text and a number
+control: Say 4 divided by 2 (the remainder is dropped).

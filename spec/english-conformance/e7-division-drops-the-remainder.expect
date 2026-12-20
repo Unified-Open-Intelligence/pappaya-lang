@@ -1,0 +1,13 @@
+rule: E7
+expect: accept
+says: Say 7 divided by 2 (the remainder is dropped).
+says: Say 7 divided by -2 (the remainder is dropped).
+says: Say the remainder of -7 divided by 2.
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(7 / 2));
+strict:     print(out_0, to_string(7 / -2));
+strict:     print(out_0, to_string(-7 % 2));
+strict: }
+output: 3
+output: -3
+output: -1

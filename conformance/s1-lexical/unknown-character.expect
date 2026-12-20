@@ -1,0 +1,2 @@
+rule: S1
+expect: error P0003

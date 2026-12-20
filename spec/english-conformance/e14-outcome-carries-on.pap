@@ -1,0 +1,8 @@
+To check using n (number), giving number or failure of text:
+1. If the n is 12, give back failure with "twelve".
+2. Give back the n.
+To run, giving nothing or failure of text:
+1. Let the v be the outcome of check using 12.
+2. Say "carried on".
+The program gives back nothing or failure of text.
+Work out the result of run (stopping on failure).

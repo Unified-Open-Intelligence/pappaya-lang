@@ -1,0 +1,2 @@
+rule: R19
+expect: exit 0

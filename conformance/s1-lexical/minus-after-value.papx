@@ -1,0 +1,4 @@
+function main() -> List[Int] {
+    let x = 5;
+    return [x-1, -1];
+}

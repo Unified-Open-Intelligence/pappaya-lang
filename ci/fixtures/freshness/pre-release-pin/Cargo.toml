@@ -1,0 +1,13 @@
+[package]
+name = "freshness-pre-release"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+hex = ">=0.4.3, <=0.5.0-alpha.1"
+
+[workspace]

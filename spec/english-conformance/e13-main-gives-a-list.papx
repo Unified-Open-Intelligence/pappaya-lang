@@ -1,0 +1,3 @@
+function main() -> Result[List[Int], String] {
+    return Ok([1, 2]);
+}

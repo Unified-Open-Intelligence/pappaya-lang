@@ -1,0 +1,4 @@
+function main() -> String {
+    let s = "abc";
+    return s[0];
+}

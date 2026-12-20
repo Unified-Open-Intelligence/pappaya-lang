@@ -1,0 +1,3 @@
+function main() -> List[String] {
+    return ["plain", "a\nb", "say \"hi\"", "back\\slash", "tab\t"];
+}

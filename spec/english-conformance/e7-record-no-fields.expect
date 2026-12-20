@@ -1,0 +1,11 @@
+rule: E7
+expect: accept
+says: Each marker has no fields.
+says: Let the m be a new marker.
+says: Say "made".
+strict: struct Marker {}
+strict: function main(out_0: Stdout) {
+strict:     let m = Marker {};
+strict:     print(out_0, "made");
+strict: }
+output: made

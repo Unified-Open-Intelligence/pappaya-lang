@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-readings-past-the-limit-after-a-comma.pap, sentence 1 (e11-readings-past-the-limit-after-a-comma.pap:1:1): If true, let the v be whether (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false) and (true and true or false).
+message: this sentence has more than one meaning
+control: If true, let the v be whether ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false) and ((true and true) or false).

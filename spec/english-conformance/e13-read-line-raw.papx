@@ -1,0 +1,8 @@
+function main(inp: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    let l = read_line(inp)?;
+    match l {
+        Some(t) => { print(out, t); }
+        None => { print(out, "end"); }
+    }
+    return Ok(());
+}

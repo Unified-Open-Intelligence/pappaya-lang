@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: E0100 (R1) at e15-plus-on-a-value-that-may-be-missing.pap, sentence 2 (e15-plus-on-a-value-that-may-be-missing.pap:2:1): Say the n plus 1.
+message: plus needs two numbers or two decimals, but here it has an optional number and a number, and a value that may be missing is not used as it is
+control: Depending on the n: if it is some v, say v plus 1; if it is no value, say "none".

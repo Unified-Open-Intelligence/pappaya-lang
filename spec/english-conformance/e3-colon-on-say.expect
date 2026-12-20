@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-colon-on-say.pap, sentence 1 (e3-colon-on-say.pap:1:1): Say "a":
+message: only an if, an Otherwise, a for each, a while, a depending on, a case or a procedure ends with a colon, and this sentence is none of them
+control: If true:

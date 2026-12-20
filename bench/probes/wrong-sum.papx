@@ -1,0 +1,125 @@
+function main(input: Stdin) -> Result[Int, IoError] {
+    var sum = 0;
+    var reading = true;
+    while reading {
+        match read_line(input)? {
+            Some(line) => {
+                match parse_int(line) {
+                    Some(number) => {
+                        var step = 0;
+                        while step <= 10 {
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            sum = sum + number;
+                            step = step + 1;
+                        }
+                    }
+                    None => {
+                        return Ok(-1);
+                    }
+                }
+            }
+            None => {
+                reading = false;
+            }
+        }
+    }
+    return Ok(sum);
+}

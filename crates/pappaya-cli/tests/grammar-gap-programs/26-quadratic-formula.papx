@@ -1,0 +1,150 @@
+enum Roots {
+    Two(Float, Float),
+    One(Float),
+    NoRealRoots(Float, Float),
+    NotQuadratic,
+}
+
+function absolute(x: Float) -> Float {
+    if x < 0.0 {
+        return -x;
+    }
+    return x;
+}
+
+function square_root(x: Float) -> Float {
+    if x != x or x < 0.0 {
+        return 0.0 / 0.0;
+    }
+    if x == 0.0 or x == 1.0 / 0.0 {
+        return x;
+    }
+    var guess = x;
+    var next = (guess + x / guess) / 2.0;
+    while absolute(next - guess) > 0.000000000001 * next {
+        guess = next;
+        next = (guess + x / guess) / 2.0;
+    }
+    return next;
+}
+
+let TwoTo64 = 18446744073709551616.0;
+
+function exponent_of(x: Float) -> Int {
+    var v = absolute(x);
+    if v != v or v == 0.0 or v == 1.0 / 0.0 {
+        return 0;
+    }
+    var e = 0;
+    while v >= TwoTo64 {
+        v = v / TwoTo64;
+        e = e + 64;
+    }
+    while v >= 2.0 {
+        v = v / 2.0;
+        e = e + 1;
+    }
+    while v < 1.0 / TwoTo64 {
+        v = v * TwoTo64;
+        e = e - 64;
+    }
+    while v < 1.0 {
+        v = v * 2.0;
+        e = e - 1;
+    }
+    return e;
+}
+
+function power_of_two(n: Int) -> Float {
+    var value = 1.0;
+    var left = n;
+    while left >= 64 {
+        value = value * TwoTo64;
+        left = left - 64;
+    }
+    while left > 0 {
+        value = value * 2.0;
+        left = left - 1;
+    }
+    while left <= -64 {
+        value = value / TwoTo64;
+        left = left + 64;
+    }
+    while left < 0 {
+        value = value / 2.0;
+        left = left + 1;
+    }
+    return value;
+}
+
+function scaled(x: Float, n: Int) -> Float {
+    if n > 1023 {
+        return x * power_of_two(n - 1023) * power_of_two(1023);
+    }
+    if n < -1022 {
+        return x * power_of_two(n + 1022) * power_of_two(-1022);
+    }
+    return x * power_of_two(n);
+}
+
+function split_halves(x: Float) -> List[Float] {
+    let scaled = 134217729.0 * x;
+    let high = scaled - (scaled - x);
+    return [high, x - high];
+}
+
+function product_error(x: Float, y: Float, product: Float) -> Float {
+    let xs = split_halves(x);
+    let ys = split_halves(y);
+    return ((xs[0] * ys[0] - product) + xs[0] * ys[1] + xs[1] * ys[0]) + xs[1] * ys[1];
+}
+
+function discriminant_of(a: Float, b: Float, c: Float) -> Float {
+    let square = b * b;
+    let four_a = 4.0 * a;
+    let product = four_a * c;
+    return (square - product) + (product_error(b, b, square) - product_error(four_a, c, product));
+}
+
+function solve(a: Float, b: Float, c: Float) -> Roots {
+    if a == 0.0 {
+        return Roots.NotQuadratic;
+    }
+    if c == 0.0 {
+        if b == 0.0 {
+            return Roots.One(0.0);
+        }
+        return Roots.Two(-b / a, 0.0);
+    }
+    let k = (exponent_of(c) - exponent_of(a)) / 2;
+    if b != 0.0 and 2 * exponent_of(b) - exponent_of(a) - exponent_of(c) > 120 {
+        return Roots.Two(-b / a, c / -b);
+    }
+    var top = exponent_of(a) + 2 * k;
+    if b != 0.0 and exponent_of(b) + k > top {
+        top = exponent_of(b) + k;
+    }
+    if c != 0.0 and exponent_of(c) > top {
+        top = exponent_of(c);
+    }
+    let x = scaled(a, 2 * k - top);
+    let y = scaled(b, k - top);
+    let z = scaled(c, -top);
+    let discriminant = discriminant_of(x, y, z);
+    if discriminant < 0.0 {
+        return Roots.NoRealRoots(scaled(-y / (2.0 * x), k), scaled(square_root(-discriminant) / (2.0 * x), k));
+    }
+    if discriminant == 0.0 {
+        return Roots.One(scaled(-y / (2.0 * x), k));
+    }
+    let root = square_root(discriminant);
+    var larger = -0.5 * (y + root);
+    if y < 0.0 {
+        larger = -0.5 * (y - root);
+    }
+    return Roots.Two(scaled(larger / x, k), scaled(z / larger, k));
+}
+
+function main() -> List[Roots] {
+    return [solve(1.0, -3.0, 2.0), solve(1.0, 2.0, 1.0), solve(1.0, 2.0, 5.0), solve(0.0, 1.0, 1.0), solve(2.0, -7.0, 3.0), solve(1.0, 10000000000000000.0, 1.0), solve(1.0, 100000001.0, 2500000050000000.0), solve(power_of_two(1000), 0.0, -power_of_two(-1000))];
+}

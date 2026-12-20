@@ -1,0 +1,13 @@
+[package]
+name = "freshness-feature"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+hex = { version = "0.4", features = ["benchmarks"] }
+
+[workspace]

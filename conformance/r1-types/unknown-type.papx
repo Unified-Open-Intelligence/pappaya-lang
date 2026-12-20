@@ -1,0 +1,4 @@
+function show(x: Thing) {
+}
+
+function main() {}

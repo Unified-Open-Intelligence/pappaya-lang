@@ -1,0 +1,5 @@
+rule: E9
+expect: refuse
+diagnostic: G0007 (E3) at e9-definition-in-a-step.pap, sentence 2 (e9-definition-in-a-step.pap:2:1): 1. The limit is 3.
+message: a definition is never a numbered step, and this one is written as a step
+control: Let the limit be 3.

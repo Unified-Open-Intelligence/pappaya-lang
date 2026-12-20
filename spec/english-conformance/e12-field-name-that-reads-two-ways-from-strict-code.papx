@@ -1,0 +1,14 @@
+enum Fruit {
+    Apple,
+    RedApple,
+}
+
+struct Box {
+    tag: Fruit,
+    tag_red: Fruit,
+}
+
+function main(out_0: Stdout) {
+    let parcel = Box { tag: Fruit.RedApple, tag_red: Fruit.Apple };
+    print(out_0, "packed");
+}

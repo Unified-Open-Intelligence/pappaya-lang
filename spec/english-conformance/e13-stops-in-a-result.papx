@@ -1,0 +1,15 @@
+function check(n: Int) -> Result[Unit, String] {
+    if n > 3 { return Err("big"); }
+    if n == 0 { return Ok(()); }
+    return Ok(());
+}
+function repeat() -> Result[Unit, String] {
+    return Ok(());
+    return Ok(());
+}
+function main(out: Stdout) {
+    match check(0) {
+        Ok(_) => { print(out, "ok"); }
+        Err(e) => { print(out, e); }
+    }
+}

@@ -1,0 +1,2 @@
+rule: R4
+expect: error E0200

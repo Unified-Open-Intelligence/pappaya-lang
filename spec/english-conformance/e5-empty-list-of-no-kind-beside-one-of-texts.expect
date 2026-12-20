@@ -1,0 +1,7 @@
+rule: E5
+expect: refuse
+diagnostic: E0112 (R3) at e5-empty-list-of-no-kind-beside-one-of-texts.pap, sentence 1 (e5-empty-list-of-no-kind-beside-one-of-texts.pap:1:1): Say (the number of items in (an empty list)) plus (the number of items in (an empty list of texts)).
+message: the kind of this value cannot be worked out
+control: Say (the number of items in (a list of 1)) plus (the number of items in (a list of "a")).
+diagnostic: G0003 (E5) at e5-empty-list-of-no-kind-beside-one-of-texts.pap, sentence 1 (e5-empty-list-of-no-kind-beside-one-of-texts.pap:1:1): Say (the number of items in (an empty list)) plus (the number of items in (an empty list of texts)).
+message: nothing here keeps the kind of an empty list of texts: only a name made with it or a place that wants a declared kind keeps it

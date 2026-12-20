@@ -1,0 +1,6 @@
+200 hello, visitor 1
+200 hello, visitor 2
+200 hello, ada
+200 ping
+404 no page at /missing
+405 DELETE is not allowed

@@ -1,0 +1,6 @@
+To check age using age (number), giving number or failure of text:
+1. If the age is less than 0, give back failure with "negative".
+2. Give back the age.
+Depending on the outcome of check age using -1:
+1. If it is success with years, say years.
+2. If it is failure with why, say why.

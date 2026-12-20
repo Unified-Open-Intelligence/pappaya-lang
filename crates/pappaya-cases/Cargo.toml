@@ -1,0 +1,19 @@
+[package]
+name = "pappaya-cases"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "pappaya-cases"
+path = "src/main.rs"
+
+[lib]
+name = "pappaya_cases"
+path = "src/lib.rs"
+
+[dependencies]
+clap.workspace = true

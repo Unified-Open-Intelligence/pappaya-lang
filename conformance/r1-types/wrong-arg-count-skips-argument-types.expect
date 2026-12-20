@@ -1,0 +1,3 @@
+rule: R1
+expect: error E0103
+at: 6:12

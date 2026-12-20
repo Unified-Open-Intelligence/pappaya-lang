@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0004 (E4) at e4-field-name-with-a-number-word.pap, sentence 1 (e4-field-name-with-a-number-word.pap:1:1): Each box has: price two (number) and tag (text).
+message: `price two` has a number or a limit word in it, which the name of a field cannot have
+control: Each box has: price2 (number) and tag (text).

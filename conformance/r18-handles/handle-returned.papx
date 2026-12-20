@@ -1,0 +1,6 @@
+function pass(out: Stdout) -> Stdout {
+    return pass(out);
+}
+
+function main() {
+}

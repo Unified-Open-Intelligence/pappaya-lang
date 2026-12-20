@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-two-empty-lists-compared-the-other-way.pap, sentence 1 (e5-two-empty-lists-compared-the-other-way.pap:1:1): If (an empty list of texts) is (an empty list of numbers), say "no".
+message: an empty list of numbers is given where a list of texts is wanted
+control: If (a list of 1) is (an empty list of numbers), say "no".

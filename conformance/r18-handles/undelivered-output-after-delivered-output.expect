@@ -1,0 +1,4 @@
+rule: R18
+stdin: go\n
+expect: exit 0
+stdout: first\nsecond\n

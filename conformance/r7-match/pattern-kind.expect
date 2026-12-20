@@ -1,0 +1,3 @@
+rule: R7
+expect: error E0118
+at: 4:9

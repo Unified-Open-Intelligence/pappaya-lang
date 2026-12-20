@@ -1,0 +1,10 @@
+function check(n: Int) {
+    if n > 0 {
+        return;
+    }
+}
+
+function main() {
+    check(1);
+    check(0);
+}

@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-otherwise-numbered-as-a-new-step.pap, sentence 3 (e3-otherwise-numbered-as-a-new-step.pap:3:1): 2. Otherwise, say "right".
+message: an Otherwise repeats the number of the If it belongs to, and that number is 1.
+control: If true, say "right".

@@ -1,0 +1,11 @@
+enum Packet {
+    Sample(Int, Int, Int, Int, Int, Int, Int, Int, Int),
+    Empty,
+}
+function main(out: Stdout) {
+    let packet = Packet.Sample(1, 2, 3, 4, 5, 6, 7, 8, 9);
+    match packet {
+        Packet.Sample(a, b, c, d, e, f, g, h, i) => { print(out, to_string(a + i)); }
+        Packet.Empty => { print(out, "empty"); }
+    }
+}

@@ -1,0 +1,5 @@
+The price is 1.
+Let the found be some 2.
+Depending on the found:
+1. If it is some price, say "x".
+2. If it is no value, say "none".

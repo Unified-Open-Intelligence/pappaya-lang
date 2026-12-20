@@ -1,0 +1,4 @@
+Start the sum at 0.
+Let the prices be a list of 3, 5 and 7.
+For each p in the prices, add p to the sum.
+Say the sum.

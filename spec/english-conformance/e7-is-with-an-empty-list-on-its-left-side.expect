@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0003 (E5) at e7-is-with-an-empty-list-on-its-left-side.pap, sentence 1 (e7-is-with-an-empty-list-on-its-left-side.pap:1:1): If (failure with (an empty list of numbers)) is (failure with (a list of 1)), say "same".
+message: nothing here keeps the kind of an empty list of numbers: only a name made with it or a place that wants a declared kind keeps it
+control: If (an empty list of numbers) is (a list of 1), say "same".

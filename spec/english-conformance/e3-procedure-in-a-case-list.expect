@@ -1,0 +1,5 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-procedure-in-a-case-list.pap, sentence 2 (e3-procedure-in-a-case-list.pap:2:1): 1. To show:
+message: a definition is never a numbered step, and this one is written as a step
+control: Otherwise:

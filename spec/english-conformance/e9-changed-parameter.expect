@@ -1,0 +1,16 @@
+rule: E9
+expect: accept
+says: To bump using n (number, changed):
+says: 1. Add 1 to the n.
+says: Start the x at 1.
+says: Bump using the x.
+says: Say the x.
+strict: function bump(inout n: Int) {
+strict:     n = n + 1;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     var x = 1;
+strict:     bump(inout x);
+strict:     print(out_0, to_string(x));
+strict: }
+output: 2

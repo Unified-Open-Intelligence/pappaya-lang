@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-numbered-definition-owning-steps.pap, sentence 2 (e3-numbered-definition-owning-steps.pap:2:1): 1. To greet using who (text):
+message: a definition is never a numbered step, and this one is written as a step

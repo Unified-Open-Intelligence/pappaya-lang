@@ -1,0 +1,5 @@
+program: examples/csv-total.papx
+input: none
+command: pappaya build {program} -o {work}/program
+unit: ms
+cache: warm

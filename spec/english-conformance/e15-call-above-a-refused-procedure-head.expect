@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: G0003 (E5) at e15-call-above-a-refused-procedure-head.pap, sentence 2 (e15-call-above-a-refused-procedure-head.pap:2:1): To draw using x (blob):
+message: `blob` is not a kind exact English knows, and changed or taken follow a parameter's kind only when the procedure changes or takes the value
+control: To draw using x (number):

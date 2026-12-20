@@ -1,0 +1,2 @@
+rule: R4
+expect: fix E0200

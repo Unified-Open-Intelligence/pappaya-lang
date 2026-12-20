@@ -1,0 +1,4 @@
+function main(fs: Fs) -> Result[Unit, IoError] {
+    write_file(fs, "b.txt", "kept")?;
+    return rename_file(fs, "a.txt", "b.txt");
+}

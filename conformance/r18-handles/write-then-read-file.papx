@@ -1,0 +1,5 @@
+function main(fs: Fs) -> Result[String, IoError] {
+    write_file(fs, "notes.txt", "first")?;
+    write_file(fs, "notes.txt", "second")?;
+    return read_file(fs, "notes.txt");
+}

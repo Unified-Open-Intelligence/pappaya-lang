@@ -1,0 +1,4 @@
+function main() -> List[Float] {
+    let z = 0.0;
+    return [1.0 / z, -1.0 / z, z / z];
+}

@@ -1,0 +1,6 @@
+rule: E15
+expect: refuse
+diagnostic: G0007 (E3) at e15-procedure-do-nothing-beside-a-step-before-an-unknown-name-in-main.pap, sentence 4 (e15-procedure-do-nothing-beside-a-step-before-an-unknown-name-in-main.pap:4:1): 2. Do nothing.
+message: Do nothing is only a whole body, and here it stands beside other statements
+diagnostic: G0005 (E4) at e15-procedure-do-nothing-beside-a-step-before-an-unknown-name-in-main.pap, sentence 1 (e15-procedure-do-nothing-beside-a-step-before-an-unknown-name-in-main.pap:1:1): Say the missingthing.
+message: nothing named `the missingthing` exists here: a name is made in an earlier sentence

@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Let the big be 10000000000000000.0.
+says: Let the small be 0.0001.
+says: Say "ok".
+output: ok

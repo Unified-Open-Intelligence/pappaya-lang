@@ -1,0 +1,5 @@
+function main() -> Bool {
+    let p = [];
+    let q = [1];
+    return [p, q] == [q, p];
+}

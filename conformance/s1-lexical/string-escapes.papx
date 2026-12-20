@@ -1,0 +1,3 @@
+function main() -> String {
+    return "tab\tquote\"slash\\line\n";
+}

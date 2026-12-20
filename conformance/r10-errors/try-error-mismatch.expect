@@ -1,0 +1,2 @@
+rule: R10
+expect: error E0204

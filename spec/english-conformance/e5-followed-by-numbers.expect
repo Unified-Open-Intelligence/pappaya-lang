@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-followed-by-numbers.pap, sentence 1 (e5-followed-by-numbers.pap:1:1): Say 1 followed by 2.
+message: followed by joins two texts, but here the sides are a number and a number
+fix: Say 1 as text followed by 2 as text.

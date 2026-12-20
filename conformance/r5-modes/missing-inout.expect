@@ -1,0 +1,2 @@
+rule: R5
+expect: fix E0202

@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: E0100 (R1) at e5-plus-text-and-number.pap, sentence 2 (e5-plus-text-and-number.pap:2:1): Say the s plus 1.
+message: plus needs two numbers or two decimals, but here it has text and a number
+control: Say the s followed by 1 as text.

@@ -1,0 +1,16 @@
+spec/english-v0.md
+docs/guide/01-a-first-program.md
+docs/guide/02-building-a-binary.md
+docs/guide/03-values-and-names.md
+docs/guide/04-if-and-otherwise.md
+docs/guide/05-loops.md
+spec/english-conformance/e11-nearest-forms.pap
+spec/english-conformance/e8-if-after-if-comma.pap
+spec/english-conformance/e5-bad-escape.pap
+spec/english-conformance/e4-number-in-name.pap
+spec/english-conformance/e4-unknown-name.pap
+spec/english-conformance/e4-local-shares-a-constant.pap
+spec/english-conformance/e3-step-without-owner.pap
+spec/english-conformance/e7-division-without-its-note.pap
+spec/english-conformance/e15-a-value-past-256-operators.pap
+spec/english-conformance/e15-a-sentence-past-a-million-reading-steps.pap

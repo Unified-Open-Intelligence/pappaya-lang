@@ -1,0 +1,23 @@
+FROM docker.io/library/rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578
+ARG DEBIAN_SNAPSHOT=20261215T000000Z
+RUN cat > /etc/apt/sources.list.d/debian.sources <<EOF
+Types: deb
+URIs: https://snapshot.debian.org/archive/debian/$DEBIAN_SNAPSHOT
+Suites: trixie trixie-updates
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+Check-Valid-Until: no
+
+Types: deb
+URIs: https://snapshot.debian.org/archive/debian-security/$DEBIAN_SNAPSHOT
+Suites: trixie-security
+Components: main
+Signed-By: /usr/share/keyrings/debian-archive-keyring.pgp
+Check-Valid-Until: no
+EOF
+RUN apt-get update --error-on=any \
+    && apt-get install --yes --no-install-recommends curl git jq procps \
+    && apt-get clean \
+    && rustup component add rustfmt clippy \
+    && git config --system --add safe.directory /work/pappaya
+RUN --mount=type=bind,target=/opt/pins /opt/pins/osv-scanner.sh /usr/local/bin

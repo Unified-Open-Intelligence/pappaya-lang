@@ -1,0 +1,5 @@
+rule: E13
+expect: accept
+says: Work out the next line of the input.
+says: Say "x".
+output: x

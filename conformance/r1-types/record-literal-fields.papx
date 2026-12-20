@@ -1,0 +1,5 @@
+struct P { x: Int, y: Int }
+
+function main() -> P {
+    return P { x: 1 };
+}

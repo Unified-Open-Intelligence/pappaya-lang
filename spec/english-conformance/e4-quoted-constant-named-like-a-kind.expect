@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0006 (E4) at e4-quoted-constant-named-like-a-kind.pap, sentence 2 (e4-quoted-constant-named-like-a-kind.pap:2:1): The 'Color' is 5.
+message: this name is already defined
+control: The 'Shade' is 5.

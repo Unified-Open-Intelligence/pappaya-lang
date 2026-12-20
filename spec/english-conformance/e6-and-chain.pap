@@ -1,0 +1,4 @@
+Let the n be 2.
+Let the positive be whether the n is more than 0.
+Let the small be whether the n is less than 5.
+If the positive is true and the small is true and the n is not 3, say "ok".

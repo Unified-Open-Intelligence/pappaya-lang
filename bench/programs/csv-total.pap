@@ -1,0 +1,52 @@
+To describe using problem (io error), giving text:
+1. Depending on the problem:
+1.1. If it is missing with path, give back "cannot find " followed by path.
+1.2. If it is denied with path, give back "not allowed to read " followed by path.
+1.3. If it is binary with path, give back path followed by " is not UTF-8 text".
+1.4. If it is failed with path, give back "cannot read " followed by path.
+To 'column_of' using header (text) and name (text), giving number or failure of text:
+1. Let the names be the result of split using the header and ",".
+2. Start the 'position' at 0.
+3. While the 'position' is less than the number of items in the names (the number of items in the names is not included):
+3.1. If the result of trim using (the item at position the 'position' in the names (counting from 0)) is the name, give back the 'position'.
+3.2. Add 1 to the 'position'.
+4. Give back failure with ("there is no column named " followed by the name).
+To 'number_in' using cells (list of texts), column (number) and row (number), giving number or failure of text:
+1. Let the place be "row " followed by the row as text.
+2. Depending on the result of get using the cells and the column:
+2.1. If it is some cell:
+2.1.1. Let the amount be the result of trim using cell.
+2.1.2. Depending on the number written in the amount:
+2.1.2.1. If it is some number, give back number.
+2.1.2.2. If it is no value:
+2.1.2.2.1. Let the quoted be "\"" followed by the amount followed by "\"".
+2.1.2.2.2. Give back failure with (the place followed by ": " followed by the quoted followed by " is not a whole number").
+2.2. If it is no value, give back failure with (the place followed by " has too few cells").
+To unquoted using line (text) and row (number), giving text or failure of text:
+1. If the line contains "\"", give back failure with ("row " followed by the row as text followed by ": quoted cells are not supported").
+2. Give back the line.
+To total using text (text) and name (text), giving number or failure of text:
+1. Let the rows be the result of split using the text and "\n".
+2. Let the header be the result of unquoted using (the item at position 0 in the rows (counting from 0)) and 1 (stopping on failure).
+3. Let the column be the result of 'column_of' using the header and the name (stopping on failure).
+4. Start the sum at 0.
+5. Start the row at 1.
+6. While the row is less than the number of items in the rows (the number of items in the rows is not included):
+6.1. Let the trimmed be the result of trim using (the item at position the row in the rows (counting from 0)).
+6.2. Let the line be the result of unquoted using the trimmed and (the row plus 1) (stopping on failure).
+6.3. If the line is not "":
+6.3.1. Let the cells be the result of split using the line and ",".
+6.3.2. Let the number be the result of 'number_in' using the cells, the column and (the row plus 1) (stopping on failure).
+6.3.3. Depending on the result of checked add using the sum and the number:
+6.3.3.1. If it is some bigger, set the sum to bigger.
+6.3.3.2. If it is no value, give back failure with "the total is too large for an Int".
+6.4. Add 1 to the row.
+7. Give back the sum.
+The program gives back nothing or failure of text.
+If the number of items in the arguments is not 2, give back failure with "usage: csv-total.papx FILE COLUMN".
+Depending on the contents of the file (the item at position 0 in the arguments (counting from 0)):
+1. If it is success with text:
+1.1. Let the sum be the result of total using text and (the item at position 1 in the arguments (counting from 0)) (stopping on failure).
+1.2. Say the sum.
+1.3. Stop.
+2. If it is failure with problem, give back failure with (the result of describe using problem).

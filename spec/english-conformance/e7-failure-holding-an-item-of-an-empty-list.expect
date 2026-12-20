@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0112 (R3) at e7-failure-holding-an-item-of-an-empty-list.pap, sentence 1 (e7-failure-holding-an-item-of-an-empty-list.pap:1:1): Let the v be (failure with (the item at position 0 in (an empty list of numbers))).
+message: the kind of this value cannot be worked out
+control: Let the v (number or failure of number) be (failure with (the item at position 0 in (a list of 1))).

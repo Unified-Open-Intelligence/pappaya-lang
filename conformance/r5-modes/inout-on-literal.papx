@@ -1,0 +1,3 @@
+function main() {
+    push(inout [1], 2);
+}

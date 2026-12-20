@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-name-of-a-refused-let-used-later.pap, sentence 1 (e5-name-of-a-refused-let-used-later.pap:1:1): Let the xs (list of texts) be an empty list of numbers.
+message: an empty list of numbers is given where a list of texts is wanted
+control: Let the xs be the result of join using (an empty list of texts) and "".

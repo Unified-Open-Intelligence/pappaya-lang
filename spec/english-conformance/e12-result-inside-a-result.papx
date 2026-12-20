@@ -1,0 +1,12 @@
+function check(inp: Stdin) -> Result[Result[Int, String], IoError] {
+    let t = read_all(inp)?;
+    if t == "" { return Ok(Err("empty")); }
+    return Ok(Ok(len(t)));
+}
+function main(inp: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    match check(inp)? {
+        Ok(n) => { print(out, to_string(n)); }
+        Err(e) => { print(out, e); }
+    }
+    return Ok(());
+}

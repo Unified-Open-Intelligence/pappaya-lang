@@ -1,0 +1,2 @@
+rule: R15
+expect: value [5e-324, 0.0]

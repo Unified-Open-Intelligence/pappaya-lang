@@ -1,0 +1,7 @@
+rule: E1
+expect: refuse
+diagnostic: G0001 (E11) at e1-heading-needs-a-space.pap, sentence 1 (e1-heading-needs-a-space.pap:1:1): #Prices Say "hi".
+message: no form of exact English fits this sentence
+shape: Let N be V.
+shape: If C, S.
+shape: Say V.

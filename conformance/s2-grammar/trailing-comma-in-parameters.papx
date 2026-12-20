@@ -1,0 +1,5 @@
+function twice(n: Int,) -> Int {
+    return n * 2;
+}
+
+function main() {}

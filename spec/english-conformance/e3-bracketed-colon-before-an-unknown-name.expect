@@ -1,0 +1,6 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-bracketed-colon-before-an-unknown-name.pap, sentence 2 (e3-bracketed-colon-before-an-unknown-name.pap:2:1): (If true):
+message: only an if, an Otherwise, a for each, a while, a depending on, a case or a procedure ends with a colon, and this sentence is none of them
+diagnostic: G0005 (E4) at e3-bracketed-colon-before-an-unknown-name.pap, sentence 1 (e3-bracketed-colon-before-an-unknown-name.pap:1:1): Say the missingthing.
+message: nothing named `the missingthing` exists here: a name is made in an earlier sentence

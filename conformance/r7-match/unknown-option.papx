@@ -1,0 +1,11 @@
+enum Reply { Spoken(String), Silent }
+
+function main() {
+    let r = Reply.Silent;
+    match r {
+        Reply.Loud => {
+        }
+        _ => {
+        }
+    }
+}

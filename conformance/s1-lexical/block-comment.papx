@@ -1,0 +1,4 @@
+function main() -> Int {
+    /* one */
+    return 1;
+}

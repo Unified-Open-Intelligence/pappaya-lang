@@ -1,0 +1,25 @@
+# Grades
+
+The pass mark is 50.
+
+To grade using score (number), giving text:
+1. If the score is at least 70 (70 is included), give back "merit".
+2. If the score is at least the pass mark (the pass mark is included), give back "pass".
+3. Give back "fail".
+
+To report using line (text):
+1. Let the parts be the result of split words using the line.
+2. If the number of items in the parts is 0, stop.
+3. If the number of items in the parts is not 2, say "skipped: " followed by the line on standard error.
+3. Otherwise:
+3.1. Let the name be the item at position 0 in the parts (counting from 0).
+3.2. Depending on the number written in (the item at position 1 in the parts (counting from 0)):
+3.2.1. If it is some score, say the name followed by ": " followed by the result of grade using score.
+3.2.2. If it is no value, say "not a score: " followed by the line on standard error.
+
+# The class
+
+Depending on the contents of the file "scores.txt":
+1. If it is success with text:
+1.1. For each line in the result of split using text and "\n", report using line.
+2. If it is failure with anything, say "cannot read scores.txt" on standard error.

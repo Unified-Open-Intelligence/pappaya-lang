@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-parameter-upper.pap, sentence 1 (e4-quoted-parameter-upper.pap:1:1): To draw using 'Price' (number):
+message: 'Price' starts with a capital letter, and a quoted name for a parameter starts with a small letter or _
+control: To draw using 'price' (number):

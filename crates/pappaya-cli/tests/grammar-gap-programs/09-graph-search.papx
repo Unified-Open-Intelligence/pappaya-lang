@@ -1,0 +1,83 @@
+let Unvisited = -1;
+
+function index_of(names: List[String], name: String) -> Option[Int] {
+    var i = 0;
+    while i < len(names) {
+        if names[i] == name {
+            return Some(i);
+        }
+        i = i + 1;
+    }
+    return None;
+}
+
+function shortest_path(edges: List[List[Int]], start: Int, goal: Int) -> List[Int] {
+    var came_from: List[Int] = [];
+    for _unused in edges {
+        push(inout came_from, Unvisited);
+    }
+    came_from[start] = start;
+    var queue = [start];
+    var head = 0;
+    while head < len(queue) {
+        let here = queue[head];
+        head = head + 1;
+        for next in edges[here] {
+            if came_from[next] == Unvisited {
+                came_from[next] = here;
+                push(inout queue, next);
+            }
+        }
+    }
+    if came_from[goal] == Unvisited {
+        return [];
+    }
+    var backwards = [goal];
+    var at = goal;
+    while at != start {
+        at = came_from[at];
+        push(inout backwards, at);
+    }
+    var path: List[Int] = [];
+    var i = len(backwards) - 1;
+    while i >= 0 {
+        push(inout path, backwards[i]);
+        i = i - 1;
+    }
+    return path;
+}
+
+function route(names: List[String], edges: List[List[Int]], from: String, to: String) -> String {
+    match index_of(names, from) {
+        None => {
+            return "no stop named " + from;
+        }
+        Some(start) => {
+            match index_of(names, to) {
+                None => {
+                    return "no stop named " + to;
+                }
+                Some(goal) => {
+                    let path = shortest_path(edges, start, goal);
+                    if len(path) == 0 {
+                        return "no way from " + from + " to " + to;
+                    }
+                    var stops: List[String] = [];
+                    for stop in path {
+                        push(inout stops, names[stop]);
+                    }
+                    return join(stops, " -> ");
+                }
+            }
+        }
+    }
+}
+
+function main(out: Stdout) {
+    let names = ["home", "park", "school", "shop", "library", "island"];
+    let edges = [[1, 3], [0, 2], [1, 4], [0, 4], [2, 3], []];
+    print(out, route(names, edges, "home", "library"));
+    print(out, route(names, edges, "school", "shop"));
+    print(out, route(names, edges, "home", "island"));
+    print(out, route(names, edges, "home", "moon"));
+}

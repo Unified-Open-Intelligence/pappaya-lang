@@ -1,0 +1,15 @@
+rule: E3
+expect: accept
+says: Let the x be 1.
+says: If the x is 1:
+says: 1. Say "a".
+says: 2. Say "b".
+strict: function main(out_0: Stdout) {
+strict:     let x = 1;
+strict:     if x == 1 {
+strict:         print(out_0, "a");
+strict:         print(out_0, "b");
+strict:     }
+strict: }
+output: a
+output: b

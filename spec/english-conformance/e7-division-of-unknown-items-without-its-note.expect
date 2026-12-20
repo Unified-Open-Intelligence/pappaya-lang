@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: G0009 (E5) at e7-division-of-unknown-items-without-its-note.pap, sentence 1 (e7-division-of-unknown-items-without-its-note.pap:1:1): Let the d (number) be (the item at position 0 in (an empty list)) divided by (the item at position 0 in (an empty list)).
+message: dividing whole numbers drops the remainder, and nothing in this sentence says so
+fix: Let the d (number) be (the item at position 0 in (an empty list)) divided by (the item at position 0 in (an empty list)) (the remainder is dropped).

@@ -1,0 +1,5 @@
+enum Reply { Spoken(String), Silent }
+
+function main() -> List[Reply] {
+    return [Reply.Spoken("hi"), Reply.Silent];
+}

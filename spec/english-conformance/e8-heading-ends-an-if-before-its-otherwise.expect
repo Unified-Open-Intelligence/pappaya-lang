@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0007 (E3) at chapter B, sentence 1 (e8-heading-ends-an-if-before-its-otherwise.pap:4:1): Otherwise:
+message: an Otherwise must follow an if that has no Otherwise yet, in the same chapter at the same step level
+control: If 1 is not 1:

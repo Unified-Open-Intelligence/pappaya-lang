@@ -1,0 +1,10 @@
+rule: E13
+expect: accept
+says: Each entry has: 'remainder' (number) and 'negative' (number).
+says: Let the b be a new entry with 'remainder' 1 and 'negative' 2.
+says: Say the 'remainder' of the b.
+says: Say the remainder of 7 divided by 2.
+says: Say the negative of (the 'negative' of the b).
+output: 1
+output: 1
+output: -2

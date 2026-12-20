@@ -1,0 +1,4 @@
+rule: R19
+expect: abort R0001
+at: 4:12
+stdout: partial

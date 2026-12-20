@@ -1,0 +1,5 @@
+function main(inp: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    let t: String = read_all(inp)?;
+    write(out, t);
+    return Ok(());
+}

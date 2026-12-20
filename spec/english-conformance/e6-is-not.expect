@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the n be 4.
+says: If the n is not 5, say "yes".
+strict: function main(out_0: Stdout) {
+strict:     let n = 4;
+strict:     if n != 5 { print(out_0, "yes"); }
+strict: }
+output: yes

@@ -1,0 +1,8 @@
+rule: E12
+file: a.txt hi
+expect: accept
+says: The program gives back nothing or failure of io error.
+says: Work out the success of (the contents of the file "a.txt").
+says: Give back failure with (failed with "x").
+error: error: IoError.Failed("x")
+status: 1

@@ -1,0 +1,114 @@
+The program gives back number or failure of io error.
+Start the sum at 0.
+Start the reading at true.
+While the reading is true:
+1. Depending on the success of (the next line of the input):
+1.1. If it is some line:
+1.1.1. Depending on the number written in line:
+1.1.1.1. If it is some number:
+1.1.1.1.1. Start the step at 0.
+1.1.1.1.2. While the step is less than 10 (10 is not included):
+1.1.1.1.2.1. Add number to the sum.
+1.1.1.1.2.2. Add number to the sum.
+1.1.1.1.2.3. Add number to the sum.
+1.1.1.1.2.4. Add number to the sum.
+1.1.1.1.2.5. Add number to the sum.
+1.1.1.1.2.6. Add number to the sum.
+1.1.1.1.2.7. Add number to the sum.
+1.1.1.1.2.8. Add number to the sum.
+1.1.1.1.2.9. Add number to the sum.
+1.1.1.1.2.10. Add number to the sum.
+1.1.1.1.2.11. Add number to the sum.
+1.1.1.1.2.12. Add number to the sum.
+1.1.1.1.2.13. Add number to the sum.
+1.1.1.1.2.14. Add number to the sum.
+1.1.1.1.2.15. Add number to the sum.
+1.1.1.1.2.16. Add number to the sum.
+1.1.1.1.2.17. Add number to the sum.
+1.1.1.1.2.18. Add number to the sum.
+1.1.1.1.2.19. Add number to the sum.
+1.1.1.1.2.20. Add number to the sum.
+1.1.1.1.2.21. Add number to the sum.
+1.1.1.1.2.22. Add number to the sum.
+1.1.1.1.2.23. Add number to the sum.
+1.1.1.1.2.24. Add number to the sum.
+1.1.1.1.2.25. Add number to the sum.
+1.1.1.1.2.26. Add number to the sum.
+1.1.1.1.2.27. Add number to the sum.
+1.1.1.1.2.28. Add number to the sum.
+1.1.1.1.2.29. Add number to the sum.
+1.1.1.1.2.30. Add number to the sum.
+1.1.1.1.2.31. Add number to the sum.
+1.1.1.1.2.32. Add number to the sum.
+1.1.1.1.2.33. Add number to the sum.
+1.1.1.1.2.34. Add number to the sum.
+1.1.1.1.2.35. Add number to the sum.
+1.1.1.1.2.36. Add number to the sum.
+1.1.1.1.2.37. Add number to the sum.
+1.1.1.1.2.38. Add number to the sum.
+1.1.1.1.2.39. Add number to the sum.
+1.1.1.1.2.40. Add number to the sum.
+1.1.1.1.2.41. Add number to the sum.
+1.1.1.1.2.42. Add number to the sum.
+1.1.1.1.2.43. Add number to the sum.
+1.1.1.1.2.44. Add number to the sum.
+1.1.1.1.2.45. Add number to the sum.
+1.1.1.1.2.46. Add number to the sum.
+1.1.1.1.2.47. Add number to the sum.
+1.1.1.1.2.48. Add number to the sum.
+1.1.1.1.2.49. Add number to the sum.
+1.1.1.1.2.50. Add number to the sum.
+1.1.1.1.2.51. Add number to the sum.
+1.1.1.1.2.52. Add number to the sum.
+1.1.1.1.2.53. Add number to the sum.
+1.1.1.1.2.54. Add number to the sum.
+1.1.1.1.2.55. Add number to the sum.
+1.1.1.1.2.56. Add number to the sum.
+1.1.1.1.2.57. Add number to the sum.
+1.1.1.1.2.58. Add number to the sum.
+1.1.1.1.2.59. Add number to the sum.
+1.1.1.1.2.60. Add number to the sum.
+1.1.1.1.2.61. Add number to the sum.
+1.1.1.1.2.62. Add number to the sum.
+1.1.1.1.2.63. Add number to the sum.
+1.1.1.1.2.64. Add number to the sum.
+1.1.1.1.2.65. Add number to the sum.
+1.1.1.1.2.66. Add number to the sum.
+1.1.1.1.2.67. Add number to the sum.
+1.1.1.1.2.68. Add number to the sum.
+1.1.1.1.2.69. Add number to the sum.
+1.1.1.1.2.70. Add number to the sum.
+1.1.1.1.2.71. Add number to the sum.
+1.1.1.1.2.72. Add number to the sum.
+1.1.1.1.2.73. Add number to the sum.
+1.1.1.1.2.74. Add number to the sum.
+1.1.1.1.2.75. Add number to the sum.
+1.1.1.1.2.76. Add number to the sum.
+1.1.1.1.2.77. Add number to the sum.
+1.1.1.1.2.78. Add number to the sum.
+1.1.1.1.2.79. Add number to the sum.
+1.1.1.1.2.80. Add number to the sum.
+1.1.1.1.2.81. Add number to the sum.
+1.1.1.1.2.82. Add number to the sum.
+1.1.1.1.2.83. Add number to the sum.
+1.1.1.1.2.84. Add number to the sum.
+1.1.1.1.2.85. Add number to the sum.
+1.1.1.1.2.86. Add number to the sum.
+1.1.1.1.2.87. Add number to the sum.
+1.1.1.1.2.88. Add number to the sum.
+1.1.1.1.2.89. Add number to the sum.
+1.1.1.1.2.90. Add number to the sum.
+1.1.1.1.2.91. Add number to the sum.
+1.1.1.1.2.92. Add number to the sum.
+1.1.1.1.2.93. Add number to the sum.
+1.1.1.1.2.94. Add number to the sum.
+1.1.1.1.2.95. Add number to the sum.
+1.1.1.1.2.96. Add number to the sum.
+1.1.1.1.2.97. Add number to the sum.
+1.1.1.1.2.98. Add number to the sum.
+1.1.1.1.2.99. Add number to the sum.
+1.1.1.1.2.100. Add number to the sum.
+1.1.1.1.2.101. Add 1 to the step.
+1.1.1.2. If it is no value, give back -1.
+1.2. If it is no value, set the reading to false.
+Give back the sum.

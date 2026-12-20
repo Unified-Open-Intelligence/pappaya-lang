@@ -1,0 +1,9 @@
+rule: E4
+expect: accept
+says: Let the mp3 be 5.
+says: Say the mp3.
+strict: function main(out_0: Stdout) {
+strict:     let mp3 = 5;
+strict:     print(out_0, to_string(mp3));
+strict: }
+output: 5

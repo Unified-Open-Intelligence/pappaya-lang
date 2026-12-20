@@ -1,0 +1,4 @@
+run_aborts_when_standard_output_is_gone
+every_program_behaves_the_same_interpreted_and_built
+eval::tests::summing_a_list_by_index_copies_no_list_items_at_any_size
+env::tests::each_lookup_compares_at_most_two_names_at_100_000_and_200_000_locals

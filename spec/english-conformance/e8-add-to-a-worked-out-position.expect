@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0003 (E5) at e8-add-to-a-worked-out-position.pap, sentence 2 (e8-add-to-a-worked-out-position.pap:2:1): Add 1 to the item at position (0 plus 0) in the xs.
+message: each position in the place of an add is a term or a name, and this one is worked out
+control: Add 1 to the item at position 0 in the xs.

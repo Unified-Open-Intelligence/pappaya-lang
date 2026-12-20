@@ -1,0 +1,4 @@
+function main() -> Int {
+    let xs = [1];
+    return xs[-1];
+}

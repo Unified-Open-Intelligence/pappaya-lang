@@ -1,0 +1,19 @@
+rule: E9
+expect: accept
+says: To check age using age (number), giving number or failure of text:
+says: 1. If the age is less than 0 (0 is not included), give back failure with "negative".
+says: 2. Give back the age.
+says: Depending on the outcome of check age using -1:
+says: 1. If it is success with years, say years.
+says: 2. If it is failure with why, say why.
+strict: function check_age(age: Int) -> Result[Int, String] {
+strict:     if age < 0 { return Err("negative"); }
+strict:     return Ok(age);
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     match check_age(-1) {
+strict:         Ok(years) => { print(out_0, to_string(years)); }
+strict:         Err(why) => { print(out_0, why); }
+strict:     }
+strict: }
+output: negative

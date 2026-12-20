@@ -1,0 +1,6 @@
+Each size is one of: small or large.
+Let the size be small.
+Depending on the size:
+1. If it is small, say "a".
+2. If it is small, say "b".
+3. If it is large, say "c".

@@ -1,0 +1,1 @@
+If (failure with (an empty list of numbers)) is (failure with (a list of 1)), say "same".

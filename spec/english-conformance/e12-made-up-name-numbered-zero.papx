@@ -1,0 +1,6 @@
+function main(out: Stdout) {
+    var xs = [1];
+    let add_0 = xs[0];
+    push(inout xs, add_0);
+    print(out, to_string(len(xs)));
+}

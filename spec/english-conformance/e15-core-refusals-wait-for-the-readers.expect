@@ -1,0 +1,4 @@
+rule: E15
+expect: refuse
+diagnostic: G0005 (E4) at e15-core-refusals-wait-for-the-readers.pap, sentence 1 (e15-core-refusals-wait-for-the-readers.pap:1:1): Say the unknown.
+message: nothing named `the unknown` exists here: a name is made in an earlier sentence

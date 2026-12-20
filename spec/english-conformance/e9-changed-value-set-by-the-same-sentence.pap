@@ -1,0 +1,5 @@
+To bump using n (number, changed), giving number:
+1. Add 1 to the n.
+2. Give back 1.
+Start the x at 1.
+Set the x to the result of bump using the x.

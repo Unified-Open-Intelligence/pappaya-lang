@@ -1,0 +1,4 @@
+function main() {
+    var names: List[String] = [];
+    push(names, "a");
+}

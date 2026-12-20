@@ -1,0 +1,5 @@
+To fib using n (number), giving number:
+1. If the n is less than 2 (2 is not included), give back the n.
+2. Give back the result of fib using (the n minus 1) plus the result of fib using (the n minus 2).
+The program gives back number.
+Give back the result of fib using 32.

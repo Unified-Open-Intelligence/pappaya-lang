@@ -1,0 +1,11 @@
+rule: E4
+expect: accept
+says: Each size is one of: small or large.
+says: Let the size be small.
+says: If the size is small, say "S".
+strict: enum Size { Small, Large }
+strict: function main(out_0: Stdout) {
+strict:     let size = Size.Small;
+strict:     if size == Size.Small { print(out_0, "S"); }
+strict: }
+output: S

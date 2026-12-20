@@ -1,0 +1,16 @@
+rule: E12
+argument: x
+argument: y
+argument: z
+expect: accept
+says: Start the 'next_2' at 1.
+says: Let the 'last_2' be the number of items in the arguments.
+says: Start the 'going_2' at whether the 'next_2' is at most the 'last_2' (the 'last_2' is included).
+says: While the 'going_2' is true:
+says: 1. Let the n be the 'next_2'.
+says: 2. Say the n.
+says: 3. If the 'next_2' is the 'last_2', set the 'going_2' to false.
+says: 3. Otherwise, add 1 to the 'next_2'.
+output: 1
+output: 2
+output: 3

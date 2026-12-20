@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-empty-list-of-io-errors-for-lists-of-decimals.pap, sentence 1 (e5-empty-list-of-io-errors-for-lists-of-decimals.pap:1:1): Let the xs (list of lists of decimals) be an empty list of io errors.
+message: an empty list of io errors is given where a list of lists of decimals is wanted
+control: Let the xs (list of lists of decimals) be an empty list of lists of decimals.

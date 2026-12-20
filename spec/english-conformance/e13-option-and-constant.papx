@@ -1,0 +1,6 @@
+let X = 1;
+enum A { X, Y }
+function main(out: Stdout) {
+    let v = A.X;
+    if v == A.X { print(out, to_string(X)); }
+}

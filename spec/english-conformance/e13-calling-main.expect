@@ -1,0 +1,7 @@
+rule: E13
+expect: accept
+says: To repeat:
+says: 1. 'main'.
+says: 2. 'main'.
+says: Say "hi".
+output: hi

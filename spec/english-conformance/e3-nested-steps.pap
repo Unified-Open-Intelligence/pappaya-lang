@@ -1,0 +1,6 @@
+Start the due at 0.
+Let the patients be a list of 1, 7 and 9.
+If the due is 0:
+1. For each p in the patients:
+1.1. If p is more than 5, add 1 to the due.
+2. Say the due.

@@ -1,0 +1,14 @@
+rule: E7
+expect: accept
+says: Let the x (optional number) be no value.
+says: Depending on the x:
+says: 1. If it is some n, say n.
+says: 2. If it is no value, say "none".
+strict: function main(out_0: Stdout) {
+strict:     let x: Option[Int] = None;
+strict:     match x {
+strict:         Some(n) => { print(out_0, to_string(n)); }
+strict:         None => { print(out_0, "none"); }
+strict:     }
+strict: }
+output: none

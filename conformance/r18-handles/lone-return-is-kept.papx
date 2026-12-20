@@ -1,0 +1,10 @@
+function main(input: Stdin, out: Stdout) -> Result[Unit, IoError] {
+    match read_line(input)? {
+        Some(line) => {
+            print(out, to_string(len(line)));
+        }
+        None => {
+        }
+    }
+    return Ok(());
+}

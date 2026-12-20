@@ -1,0 +1,6 @@
+Depending on the contents of the file "nope.txt":
+1. If it is success with text, say text.
+2. If it is failure with problem:
+2.1. Depending on the problem:
+2.1.1. If it is missing with path, say "missing: " followed by path.
+2.1.2. Otherwise, say "other".

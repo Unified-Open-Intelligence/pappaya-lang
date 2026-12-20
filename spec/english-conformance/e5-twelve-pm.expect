@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0003 (E5) at e5-twelve-pm.pap, sentence 1 (e5-twelve-pm.pap:1:1): Let the end be 12 pm.
+message: in `12 pm` a number has words after it: a time, a date or a unit is not a kind of exact English yet
+control: Let the end be "12 pm".

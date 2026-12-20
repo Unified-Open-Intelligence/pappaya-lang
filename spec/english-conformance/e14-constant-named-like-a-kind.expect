@@ -1,0 +1,11 @@
+rule: E14
+expect: accept
+says: Each color is one of: red or green.
+says: The 'Color_' is 5.
+says: Say the 'Color_'.
+strict: enum Color { Red, Green }
+strict: let Color_ = 5;
+strict: function main(out_0: Stdout) {
+strict:     print(out_0, to_string(Color_));
+strict: }
+output: 5

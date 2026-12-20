@@ -1,0 +1,16 @@
+function main(out: Stdout) {
+    var t = "a";
+    t = t + to_string(2 + 3);
+    var f = 1.5;
+    f = f + 1.0;
+    var n = 4;
+    n = n + n * 2;
+    let xs = [1, 2];
+    let ys = [1, 2];
+    let same = xs == ys;
+    let ready = same and xs != [];
+    if ready and f > 2.0 {
+        let message = t + " " + to_string(n);
+        print(out, message);
+    }
+}

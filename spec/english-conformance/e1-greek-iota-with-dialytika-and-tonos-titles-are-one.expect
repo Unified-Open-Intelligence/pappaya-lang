@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter Ϊ́ (e1-greek-iota-with-dialytika-and-tonos-titles-are-one.pap:3:1): # Ϊ́
+message: two chapters are titled ΐ and Ϊ́, and letter case does not count in a title

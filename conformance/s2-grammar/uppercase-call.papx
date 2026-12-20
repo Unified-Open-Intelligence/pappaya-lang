@@ -1,0 +1,5 @@
+struct P { x: Int }
+
+function main() {
+    let p = P(1);
+}

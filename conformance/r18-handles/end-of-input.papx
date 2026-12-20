@@ -1,0 +1,3 @@
+function main(input: Stdin) -> Result[Option[String], IoError] {
+    return read_line(input);
+}

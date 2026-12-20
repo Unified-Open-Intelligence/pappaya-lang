@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0100 (R1) at e10-say-a-list.pap, sentence 2 (e10-say-a-list.pap:2:1): Say the xs.
+message: this place needs text, but the value here is a list of numbers
+control: Say the item at position 0 in the xs.

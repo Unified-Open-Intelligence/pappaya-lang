@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Let the 'blue_contains_the_green' be "a".
+says: Let the red be "a".
+says: If the red contains the 'blue_contains_the_green', say "yes".
+output: yes

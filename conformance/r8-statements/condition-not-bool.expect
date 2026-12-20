@@ -1,0 +1,2 @@
+rule: R8
+expect: error E0111

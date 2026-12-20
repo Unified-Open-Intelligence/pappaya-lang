@@ -1,0 +1,4 @@
+rule: E1
+expect: refuse
+diagnostic: G0006 (E4) at heading of chapter PRICES (e1-same-title-in-another-case.pap:3:1): # PRICES
+message: two chapters are titled Prices and PRICES, and letter case does not count in a title

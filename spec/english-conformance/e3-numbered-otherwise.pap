@@ -1,0 +1,7 @@
+Let the x be 2.
+If the x is more than 0:
+1. If the x is 1:
+1.1. Say "one".
+1. Otherwise:
+1.1. Say "more".
+Otherwise, say "none".

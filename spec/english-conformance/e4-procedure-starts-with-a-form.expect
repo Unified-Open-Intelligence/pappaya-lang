@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-procedure-starts-with-a-form.pap, sentence 1 (e4-procedure-starts-with-a-form.pap:1:1): To say hello:
+message: this procedure cannot be named so: a procedure's name is plain words that do not begin like a form of exact English and hold no reserved word
+control: To greet hello:

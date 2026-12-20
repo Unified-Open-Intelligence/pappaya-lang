@@ -1,0 +1,5 @@
+rule: E15
+expect: refuse
+diagnostic: E0100 (R1) at e15-core-code-at-sentence.pap, sentence 3 (e15-core-code-at-sentence.pap:3:1): Say the x plus the b.
+message: plus needs two numbers or two decimals, but here it has a number and text
+control: Say the x as text followed by the b.

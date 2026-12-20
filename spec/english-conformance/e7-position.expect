@@ -1,0 +1,11 @@
+rule: E7
+expect: accept
+says: Start the xs at a list of 4, 5 and 6.
+says: Set the item at position 0 in the xs (counting from 0) to 9.
+says: Say the item at position 0 in the xs (counting from 0).
+strict: function main(out_0: Stdout) {
+strict:     var xs = [4, 5, 6];
+strict:     xs[0] = 9;
+strict:     print(out_0, to_string(xs[0]));
+strict: }
+output: 9

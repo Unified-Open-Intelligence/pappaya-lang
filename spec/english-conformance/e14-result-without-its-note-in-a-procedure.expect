@@ -1,0 +1,5 @@
+rule: E14
+expect: refuse
+diagnostic: G0009 (E5) at e14-result-without-its-note-in-a-procedure.pap, sentence 5 (e14-result-without-its-note-in-a-procedure.pap:5:1): 1. Let the v be the result of check using 12.
+message: this procedure can fail, and the result of it does not say what happens when it does
+fix: Let the v be the result of check using 12 (stopping on failure).

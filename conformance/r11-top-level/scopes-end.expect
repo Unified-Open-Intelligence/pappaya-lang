@@ -1,0 +1,2 @@
+rule: R11
+expect: value 2

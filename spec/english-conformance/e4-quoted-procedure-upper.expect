@@ -1,0 +1,5 @@
+rule: E4
+expect: refuse
+diagnostic: G0003 (E5) at e4-quoted-procedure-upper.pap, sentence 1 (e4-quoted-procedure-upper.pap:1:1): To 'Draw':
+message: 'Draw' starts with a capital letter, and a quoted name for a procedure starts with a small letter or _
+control: To 'draw':

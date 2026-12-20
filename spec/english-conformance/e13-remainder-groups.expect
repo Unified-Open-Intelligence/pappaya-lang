@@ -1,0 +1,6 @@
+rule: E13
+expect: accept
+says: Say the remainder of (10 divided by 3 (the remainder is dropped)) divided by 2.
+says: Say the remainder of 10 divided by 3 divided by 2 (the remainder is dropped).
+output: 1
+output: 0

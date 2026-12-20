@@ -1,0 +1,11 @@
+rule: E10
+expect: accept
+says: Read the file "no such file.txt" and call it the note.
+says: Say "never".
+strict: function main(out_0: Stdout, fs_0: Fs) -> Result[Unit, IoError] {
+strict:     let note = read_file(fs_0, "no such file.txt")?;
+strict:     print(out_0, "never");
+strict:     return Ok(());
+strict: }
+error: error: IoError.NotFound("no such file.txt")
+status: 1

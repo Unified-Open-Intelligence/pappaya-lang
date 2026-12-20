@@ -1,0 +1,9 @@
+function read(x: Int) -> Int {
+    return x;
+}
+
+function main() -> Int {
+    var x = 1;
+    read(sink x);
+    return x;
+}

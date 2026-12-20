@@ -1,0 +1,2 @@
+rule: R17
+expect: error E0121

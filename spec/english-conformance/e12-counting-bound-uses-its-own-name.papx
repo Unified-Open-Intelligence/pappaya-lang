@@ -1,0 +1,10 @@
+function main(out_0: Stdout) {
+    var next_1 = 1;
+    let last_1 = next_1;
+    var going_1 = next_1 <= last_1;
+    while going_1 {
+        let n = next_1;
+        print(out_0, to_string(n));
+        if next_1 == last_1 { going_1 = false; } else { next_1 = next_1 + 1; }
+    }
+}

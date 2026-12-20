@@ -1,0 +1,5 @@
+struct Empty {}
+
+function main() -> Empty {
+    return Empty {};
+}

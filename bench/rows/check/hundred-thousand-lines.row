@@ -1,0 +1,4 @@
+program: generated, 100000 lines
+input: none
+command: pappaya check {program}
+unit: ms

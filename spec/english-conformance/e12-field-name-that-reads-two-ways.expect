@@ -1,0 +1,13 @@
+rule: E12
+expect: accept
+says: Each fruit is one of: apple or red apple.
+says: Each box has: tag (fruit) and tag red (fruit).
+says: Let the parcel be a new box with 'tag' red apple and 'tag_red' apple.
+says: Say "packed".
+strict: enum Fruit { Apple, RedApple }
+strict: struct Box { tag: Fruit, tag_red: Fruit }
+strict: function main(out_0: Stdout) {
+strict:     let parcel = Box { tag: Fruit.RedApple, tag_red: Fruit.Apple };
+strict:     print(out_0, "packed");
+strict: }
+output: packed

@@ -1,0 +1,8 @@
+struct P { x: Int }
+
+function main() -> Int {
+    var p = P { x: 1 };
+    var q = p;
+    q.x = 2;
+    return p.x;
+}

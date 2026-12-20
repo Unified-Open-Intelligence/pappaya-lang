@@ -1,0 +1,5 @@
+rule: E10
+expect: refuse
+diagnostic: E0116 (R1) at e10-arguments-at-a-text-position.pap, sentence 1 (e10-arguments-at-a-text-position.pap:1:1): Say the item at position "a" in the arguments.
+message: a position is a whole number, but this is text
+control: Say the item at position 0 in the arguments.

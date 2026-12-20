@@ -1,0 +1,17 @@
+rule: E11
+expect: accept
+says: To show using red (number), green (number) and blue (number):
+says: 1. Say the red.
+says: To pair using apple (number), berry (number), cherry (number), damson (number), elder (number), fig (number), grape (number), hazel (number) and iris (number), giving number:
+says: 1. Give back the apple.
+says: Show using (the result of pair using 1, 2, 3, 4, 5, 6, 7, 8 and 9), 19 and 20.
+strict: function show(out_0: Stdout, red: Int, green: Int, blue: Int) {
+strict:     print(out_0, to_string(red));
+strict: }
+strict: function pair(apple: Int, berry: Int, cherry: Int, damson: Int, elder: Int, fig: Int, grape: Int, hazel: Int, iris: Int) -> Int {
+strict:     return apple;
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     show(out_0, pair(1, 2, 3, 4, 5, 6, 7, 8, 9), 19, 20);
+strict: }
+output: 1

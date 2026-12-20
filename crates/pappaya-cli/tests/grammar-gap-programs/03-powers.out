@@ -1,0 +1,7 @@
+2 to the power 10 is 1024
+3 to the power 13 is 1594323
+2 to the power 62 is 4611686018427387904
+2 to the power 63 does not fit in an Int
+-2 to the power 63 is -9223372036854775808
+2 to the power -1 is not computed: power takes no negative exponent
+1 to the power -1 is not computed: power takes no negative exponent

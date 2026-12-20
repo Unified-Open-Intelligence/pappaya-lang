@@ -1,0 +1,4 @@
+Let the n be 1.
+Depending on the n:
+1. If it is 1, say 1.
+1. Otherwise, say 2.

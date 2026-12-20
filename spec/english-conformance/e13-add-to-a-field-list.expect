@@ -1,0 +1,7 @@
+rule: E13
+expect: accept
+says: Each bag has: items (list of numbers).
+says: Start the b at a new bag with items (a list of 3).
+says: Add the number of items in (the items of the b) to the items of the b.
+says: Say the number of items in (the items of the b).
+output: 2

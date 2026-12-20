@@ -1,0 +1,5 @@
+rule: E8
+expect: refuse
+diagnostic: G0007 (E3) at e8-give-back-outside.pap, sentence 1 (e8-give-back-outside.pap:1:1): Give back 1.
+message: Give back belongs only in a procedure that gives a kind, or in a program that gives back a kind, and this one gives back nothing
+control: Stop.

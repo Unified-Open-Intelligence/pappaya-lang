@@ -1,0 +1,23 @@
+[package]
+name = "pappaya-english"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pappaya-check = { path = "../pappaya-check" }
+pappaya-diag = { path = "../pappaya-diag" }
+pappaya-syntax = { path = "../pappaya-syntax" }
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+pappaya-fixtures = { path = "../pappaya-fixtures" }
+pappaya-english = { path = ".", features = ["test-measures"] }
+pappaya-rust = { path = "../pappaya-rust" }
+pulldown-cmark.workspace = true
+
+[features]
+test-measures = []
+test-names = ["pappaya-check/test-names"]

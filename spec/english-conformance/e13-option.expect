@@ -1,0 +1,12 @@
+rule: E13
+expect: accept
+says: Let the x (optional number) be no value.
+says: Let the y be some 3.
+says: Depending on the y:
+says: 1. If it is some n, say n.
+says: 2. If it is no value, do nothing.
+says: Depending on the x:
+says: 1. If it is some anything, say "some".
+says: 2. If it is no value, say "none".
+output: 3
+output: none

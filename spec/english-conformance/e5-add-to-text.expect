@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-add-to-text.pap, sentence 2 (e5-add-to-text.pap:2:1): Add "b" to the s.
+message: Add works on a number, a decimal or a list, not a text
+control: Set the s to the s followed by "b".

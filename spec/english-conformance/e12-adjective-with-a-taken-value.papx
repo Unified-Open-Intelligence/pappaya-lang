@@ -1,0 +1,2 @@
+function is_big(sink it: Int) -> Bool { return it > 0; }
+function main(out: Stdout) { print(out, "a"); }

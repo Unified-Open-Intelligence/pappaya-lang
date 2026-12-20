@@ -1,0 +1,7 @@
+rule: E11
+expect: refuse
+diagnostic: G0002 (E11) at e11-two-readings-listed.pap, sentence 1 (e11-two-readings-listed.pap:1:1): If true and true or false, say 1.
+message: this sentence has more than one meaning
+reading: If (true and true) or false, say 1.
+reading: If true and (true or false), say 1.
+control: If (true and true) or false, say 1.

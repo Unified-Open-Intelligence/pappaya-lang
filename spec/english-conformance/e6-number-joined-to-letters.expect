@@ -1,0 +1,5 @@
+rule: E6
+expect: refuse
+diagnostic: G0003 (E5) at e6-number-joined-to-letters.pap, sentence 1 (e6-number-joined-to-letters.pap:1:1): Let the t be 5pm.
+message: `5pm` joins a number to other letters: a number stands alone, and a time or a unit is not a kind of exact English
+control: Let the t be "5pm".

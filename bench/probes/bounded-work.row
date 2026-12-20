@@ -1,0 +1,6 @@
+program: bench/probes/bounded-work.papx
+input: 1000 lines, each the line count
+command: {binary}
+unit: ns per operation
+operations per line: 1000
+check: the sum of the line numbers, 1000 times

@@ -1,0 +1,13 @@
+rule: E8
+expect: accept
+says: To pause:
+says: 1. Do nothing.
+says: Pause.
+says: Say "ok".
+strict: function pause() {
+strict: }
+strict: function main(out_0: Stdout) {
+strict:     pause();
+strict:     print(out_0, "ok");
+strict: }
+output: ok

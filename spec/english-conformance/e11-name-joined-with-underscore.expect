@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0003 (E5) at e11-name-joined-with-underscore.pap, sentence 1 (e11-name-joined-with-underscore.pap:1:1): Let word_count be 5.
+message: `word_count` is not a word exact English reads: an underscore is not a letter from a to z or a digit, and a name of other characters is quoted
+control: Let 'word_count' be 5.

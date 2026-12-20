@@ -1,0 +1,57 @@
+function power(base: Int, exponent: Int) -> Option[Int] {
+    if exponent < 0 {
+        return None;
+    }
+    var result = 1;
+    var factor = base;
+    var left = exponent;
+    while left > 0 {
+        if left % 2 == 1 {
+            match checked_mul(result, factor) {
+                Some(next) => {
+                    result = next;
+                }
+                None => {
+                    return None;
+                }
+            }
+        }
+        left = left / 2;
+        if left > 0 {
+            match checked_mul(factor, factor) {
+                Some(next) => {
+                    factor = next;
+                }
+                None => {
+                    return None;
+                }
+            }
+        }
+    }
+    return Some(result);
+}
+
+function show(base: Int, exponent: Int) -> String {
+    let name = to_string(base) + " to the power " + to_string(exponent);
+    if exponent < 0 {
+        return name + " is not computed: power takes no negative exponent";
+    }
+    match power(base, exponent) {
+        Some(value) => {
+            return name + " is " + to_string(value);
+        }
+        None => {
+            return name + " does not fit in an Int";
+        }
+    }
+}
+
+function main(out: Stdout) {
+    print(out, show(2, 10));
+    print(out, show(3, 13));
+    print(out, show(2, 62));
+    print(out, show(2, 63));
+    print(out, show(-2, 63));
+    print(out, show(2, -1));
+    print(out, show(1, -1));
+}

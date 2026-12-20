@@ -1,0 +1,11 @@
+rule: E9
+expect: accept
+says: The page limit is 8.
+says: Let the page be 9.
+says: If the page is more than the page limit (the page limit is not included), say "too many".
+strict: let PageLimit = 8;
+strict: function main(out_0: Stdout) {
+strict:     let page = 9;
+strict:     if page > PageLimit { print(out_0, "too many"); }
+strict: }
+output: too many

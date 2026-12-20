@@ -1,0 +1,26 @@
+Each size is one of: small, medium or large.
+Each reply is one of: spoken (text) or silent.
+Each patient has: name (text) and age (number).
+Each number is big when it is more than 50 (50 is not included).
+Let the width be 1200.
+If the width is not big, say "a small width".
+Let the patient be a new patient with name "Ann" and age 4.
+Say the age of the patient.
+Start the count at 0.
+Add 1 to the count.
+Start the names (list of texts) at an empty list.
+Add "a" to the names.
+Let the table (list of lists of texts) be a list of the names.
+Let the outcomes (list of (number or failure of text)) be a list of (success with 1).
+Let the r be spoken with "hi".
+Depending on the r:
+1. If it is spoken with t, say t.
+2. If it is silent, say "quiet".
+If "abc" does not start with "x", say "no x".
+If "a" is not a digit, say "not a digit".
+Let the gap be "\t".
+Say "careful" on standard error without a line end.
+Say "back\\slash".
+Write "hi" to the file "a.txt".
+Read the file "a.txt" and call it the note.
+Say the note.

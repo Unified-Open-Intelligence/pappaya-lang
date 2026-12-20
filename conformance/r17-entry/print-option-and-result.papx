@@ -1,0 +1,8 @@
+struct Both { options: List[Option[Int]], results: List[Result[Int, Bool]] }
+
+function main() -> Both {
+    let none: Option[Int] = None;
+    let ok: Result[Int, Bool] = Ok(1);
+    let err: Result[Int, Bool] = Err(false);
+    return Both { options: [Some(3), none], results: [ok, err] };
+}

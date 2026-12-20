@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the paid be false.
+says: If the paid is false, say "unpaid".
+strict: function main(out_0: Stdout) {
+strict:     let paid = false;
+strict:     if not paid { print(out_0, "unpaid"); }
+strict: }
+output: unpaid

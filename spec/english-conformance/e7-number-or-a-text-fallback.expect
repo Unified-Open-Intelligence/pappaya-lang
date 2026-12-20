@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-number-or-a-text-fallback.pap, sentence 1 (e7-number-or-a-text-fallback.pap:1:1): Let the first be the number written in "42", or "none" if there is none.
+message: this place needs a number, but the value here is text
+control: Let the first be the number written in "42", or 0 if there is none.

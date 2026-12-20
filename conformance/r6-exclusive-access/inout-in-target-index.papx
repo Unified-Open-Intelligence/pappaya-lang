@@ -1,0 +1,8 @@
+function first(inout xs: List[Int]) -> Int {
+    return 0;
+}
+
+function main() {
+    var xs = [1];
+    xs[first(inout xs)] = 4;
+}

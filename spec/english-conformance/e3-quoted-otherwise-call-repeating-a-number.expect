@@ -1,0 +1,4 @@
+rule: E3
+expect: refuse
+diagnostic: G0007 (E3) at e3-quoted-otherwise-call-repeating-a-number.pap, sentence 5 (e3-quoted-otherwise-call-repeating-a-number.pap:5:1): 1. 'otherwise'.
+message: steps count up by one from 1 under their owner, and this step stands where 2. belongs

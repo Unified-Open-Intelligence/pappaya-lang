@@ -1,0 +1,4 @@
+rule: R19
+expect: exit 1
+stdout: partial
+stderr: error: stopped\n

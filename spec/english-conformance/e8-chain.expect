@@ -1,0 +1,11 @@
+rule: E8
+expect: accept
+says: Let the n be 2.
+says: If the n is 1, say "one".
+says: Otherwise, if the n is 2, say "two".
+says: Otherwise, say "many".
+strict: function main(out_0: Stdout) {
+strict:     let n = 2;
+strict:     if n == 1 { print(out_0, "one"); } else if n == 2 { print(out_0, "two"); } else { print(out_0, "many"); }
+strict: }
+output: two

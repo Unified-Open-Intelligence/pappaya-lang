@@ -1,0 +1,58 @@
+To describe using problem (io error), giving text:
+1. Depending on the problem:
+1.1. If it is missing with path, give back "cannot find " followed by path.
+1.2. If it is denied with path, give back "not allowed to read " followed by path.
+1.3. If it is binary with path, give back path followed by " is not UTF-8 text".
+1.4. If it is failed with path, give back "cannot read " followed by path.
+Each report has: rows (number) and problems (number).
+To 'problem_in' using line (text), giving optional text:
+1. If the line contains "\"", give back some "quoted cells are not supported".
+2. Let the cells be the result of split using the line and ",".
+3. If the number of items in the cells is not 3:
+3.1. Let the found be the number of items in the cells as text.
+3.2. Give back some ("expected 3 cells (name, email, age), found " followed by the found).
+4. Let the name be the result of trim using (the item at position 0 in the cells (counting from 0)).
+5. Let the email be the result of trim using (the item at position 1 in the cells (counting from 0)).
+6. Let the age be the result of trim using (the item at position 2 in the cells (counting from 0)).
+7. If the name is "", give back some "the name is empty".
+8. If the email does not contain "@", give back some ("\"" followed by the email followed by "\" is not an email address").
+9. Depending on the number written in the age:
+9.1. If it is some years:
+9.1.1. If years is less than 0 (0 is not included) or years is more than 150 (150 is not included):
+9.1.1.1. Let the problem be "age " followed by the age followed by " is outside 0 to 150".
+9.1.1.2. Give back some the problem.
+9.2. If it is no value, give back some ("age \"" followed by the age followed by "\" is not a whole number").
+10. Give back no value.
+To counted using count (number) and what (text), giving text:
+1. If the count is 1, give back "1 " followed by the what.
+2. Give back the count as text followed by " " followed by the what followed by "s".
+To check rows using rows (list of texts) and path (text), giving report:
+1. Start the report at a new report with rows 0 and problems 0.
+2. Start the row at 1.
+3. While the row is less than the number of items in the rows (the number of items in the rows is not included):
+3.1. Let the line be the result of trim using (the item at position the row in the rows (counting from 0)).
+3.2. If the line is not "":
+3.2.1. Add 1 to the rows of the report.
+3.2.2. Depending on the result of 'problem_in' using the line:
+3.2.2.1. If it is some problem:
+3.2.2.1.1. Add 1 to the problems of the report.
+3.2.2.1.2. Say the path followed by ":" followed by (the row plus 1) as text followed by ": " followed by problem on standard error.
+3.2.2.2. If it is no value, do nothing.
+3.3. Add 1 to the row.
+4. Give back the report.
+To validate using text (text) and path (text), giving nothing or failure of text:
+1. Let the rows be the result of split using the text and "\n".
+2. Let the header be the result of trim using (the item at position 0 in the rows (counting from 0)).
+3. If the header is not "name,email,age", give back failure with (the path followed by " must start with the header name,email,age").
+4. Let the report be the result of check rows using the rows and the path.
+5. Let the count be the result of counted using (the rows of the report) and "row".
+6. If the problems of the report is more than 0 (0 is not included):
+6.1. Let the bad be the problems of the report as text followed by " of " followed by the count.
+6.2. Give back failure with (the path followed by ": " followed by the bad followed by " invalid").
+7. Say the path followed by ": " followed by the count followed by ", all valid".
+The program gives back nothing or failure of text.
+If the number of items in the arguments is not 1, give back failure with "usage: validate.pap FILE".
+Let the path be the item at position 0 in the arguments (counting from 0).
+Depending on the contents of the file the path:
+1. If it is success with text, give back the outcome of validate using text and the path.
+2. If it is failure with problem, give back failure with (the result of describe using problem).

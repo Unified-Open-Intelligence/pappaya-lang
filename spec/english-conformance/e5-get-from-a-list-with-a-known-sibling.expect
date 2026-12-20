@@ -1,0 +1,5 @@
+rule: E5
+expect: refuse
+diagnostic: G0009 (E5) at e5-get-from-a-list-with-a-known-sibling.pap, sentence 1 (e5-get-from-a-list-with-a-known-sibling.pap:1:1): Let the n (optional list of texts) be the result of get using (a list of (an empty list of numbers) and (a list of 1)) and 0.
+message: an empty list of numbers is given where a list of texts is wanted
+control: Let the n (optional list of texts) be the result of get using (a list of (an empty list of texts) and (a list of "1")) and 0.

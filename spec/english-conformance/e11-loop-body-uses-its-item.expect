@@ -1,0 +1,5 @@
+rule: E11
+expect: refuse
+diagnostic: G0005 (E4) at e11-loop-body-uses-its-item.pap, sentence 2 (e11-loop-body-uses-its-item.pap:2:1): For each y in the xs, say y plus the zed.
+message: nothing named `the zed` exists here: a name is made in an earlier sentence
+control: For each y in the xs, say y plus 1.

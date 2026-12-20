@@ -1,0 +1,5 @@
+rule: E7
+expect: refuse
+diagnostic: E0100 (R1) at e7-text-as-text.pap, sentence 1 (e7-text-as-text.pap:1:1): Say "a" as text.
+message: this place needs a number, but the value here is text
+control: Say 1 as text.

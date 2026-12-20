@@ -1,0 +1,9 @@
+rule: E6
+expect: accept
+says: Let the xs be a list of 1 and 2.
+says: If the xs are not (a list of 1 and 3), say "differ".
+strict: function main(out_0: Stdout) {
+strict:     let xs = [1, 2];
+strict:     if xs != [1, 3] { print(out_0, "differ"); }
+strict: }
+output: differ

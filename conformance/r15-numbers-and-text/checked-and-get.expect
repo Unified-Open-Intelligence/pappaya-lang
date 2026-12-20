@@ -1,0 +1,2 @@
+rule: R15
+expect: value [None, Some(-1), Some(12), Some(7), None]

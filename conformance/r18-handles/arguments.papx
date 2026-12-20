@@ -1,0 +1,4 @@
+function main(out: Stdout, args: List[String]) {
+    write(out, join(args, ","));
+    write(out, "\n");
+}

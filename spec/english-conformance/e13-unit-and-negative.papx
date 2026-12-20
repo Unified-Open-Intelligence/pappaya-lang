@@ -1,0 +1,7 @@
+function main(out: Stdout) -> Unit {
+    let u = ();
+    let x = 4;
+    print(out, to_string(-x));
+    print(out, to_string(-(3)));
+    print(out, to_string(-3));
+}

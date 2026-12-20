@@ -1,0 +1,8 @@
+function add(inout total: Int, n: Int) {
+    total = total + n;
+}
+
+function main() {
+    var a = 1;
+    add(inout a, a);
+}
