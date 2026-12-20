@@ -21,6 +21,8 @@ This document says how Pappaya writes diagnostics for tools: the versioned forma
 - Standard output carries only the program's own output, as it does without the format.
 - Text fields keep their characters as they are, with none of the control pictures the text form shows (E15.1). A character that JSON must escape, or that `check --json` escapes, is written as an escape, which decodes to that same character.
 
+Keep standard output and standard error separate. If the process dies from a signal, the host may write plain text and the stream can end without a valid end record. Treat that stream as incomplete.
+
 ## Objects
 
 Every diagnostic object holds exactly the fields below, each `null` where it does not apply. A new field needs a new version.
@@ -35,11 +37,13 @@ Every diagnostic object holds exactly the fields below, each `null` where it doe
 | `rule` | the registry id of the code's rule, such as `core:R4` or `english:E4` (R16) | `code` is `null` |
 | `file` | the file at fault, named as the text form names it: as supplied for a refusal, by its own name for a run-time abort (R19, E15.5) | no file is at fault |
 | `range` | `{"start":{"line":L,"column":C},"end":{"line":L,"column":C}}`: lines and columns from 1, columns counting characters as R16 says, the end exclusive | the problem has no place in a file |
-| `chapter` | the title of the chapter, as E15.1 names a refusal's place | not an English program, an opening chapter with no title, or a diagnostic at the start of a file |
-| `sentence` | the sentence's number in its chapter, as E15.1 names it | not an English program, a heading, or a diagnostic at the start of a file |
+| `chapter` | the title of the chapter, as E15.1 names a refusal's place | not an English program, an opening chapter with no title, a diagnostic at the start of a file, or a failure with no source sentence |
+| `sentence` | the sentence's number in its chapter, as E15.1 names it | not an English program, a heading, a diagnostic at the start of a file, or a failure with no source sentence |
 | `fix` | `{"message":M,"edits":[{"range":R,"replacement":T}]}`, each `R` a range as above | no fix, or one whose edits cannot be applied mechanically (R16) |
 
-A core diagnostic of an English program is placed at the sentence that made the construct (E15.2); else, when no sentence made it, at the program's last sentence; else, when the program has no sentence at all, at the start of its first file: `file` is that file, `range` runs from line 1, column 1 to line 1, column 1, and `chapter` and `sentence` are `null`.
+When the host cannot write the final outcome of an English program (R19), the `R0005` record names the main file. No sentence performed that write. The `chapter`, `sentence` and `range` fields are `null`. An explicit `Say` that fails instead points at the sentence that wrote it.
+
+A core diagnostic of an English program during checking is placed at the sentence that made the construct (E15.2); else, when no sentence made it, at the program's last sentence; else, when the program has no sentence at all, at the start of its first file: `file` is that file, `range` runs from line 1, column 1 to line 1, column 1, and `chapter` and `sentence` are `null`.
 
 ## Stages
 

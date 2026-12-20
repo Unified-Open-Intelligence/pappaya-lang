@@ -69,7 +69,7 @@ const OUTPUT_SAYS: [&str; 4] = [
 ];
 
 const OBJECTS_PART: &str = "Objects";
-const FILE_START_SAYS: &str = "A core diagnostic of an English program is placed at the sentence that made the construct (E15.2); else, when no sentence made it, at the program's last sentence; else, when the program has no sentence at all, at the start of its first file: `file` is that file, `range` runs from line 1, column 1 to line 1, column 1, and `chapter` and `sentence` are `null`.";
+const FILE_START_SAYS: &str = "A core diagnostic of an English program during checking is placed at the sentence that made the construct (E15.2); else, when no sentence made it, at the program's last sentence; else, when the program has no sentence at all, at the start of its first file: `file` is that file, `range` runs from line 1, column 1 to line 1, column 1, and `chapter` and `sentence` are `null`.";
 
 const ENGLISH_PART: &str = "English refusals";
 const ENGLISH_PART_SAYS: [&str; 2] = [
@@ -1348,6 +1348,15 @@ fn native_json_reports_a_failed_result_write_and_detects_an_unwritable_end_line(
         "the program's outcome could not be written"
     );
     assert_eq!(records[0]["file"], "result.pap");
+    let interpreted = bounded::output(bounded::started(
+        command::pappaya()
+            .current_dir(scratch.dir())
+            .args(["run", "--diagnostics", "json", "result.pap"])
+            .stdout(read_only())
+            .stderr(Stdio::piped()),
+    ));
+    assert_eq!(interpreted.status, failed.status);
+    assert_eq!(native_records(&interpreted), records);
     for field in ["chapter", "sentence", "range"] {
         assert!(records[0][field].is_null(), "{records:?}");
     }
