@@ -3,7 +3,7 @@ use std::process::Command;
 
 fn main() {
     let files = Command::new("git")
-        .args(["ls-files", "-z", "--", "Cargo.toml", "**/Cargo.toml"])
+        .args(["ls-files", "-z"])
         .output()
         .expect("git ls-files starts");
     assert!(files.status.success(), "git ls-files failed");
@@ -13,12 +13,31 @@ fn main() {
             .split_terminator('\0')
             .any(|path| path == "Cargo.toml")
     );
-    for path in paths.split_terminator('\0') {
+    let mut selected = Vec::new();
+    for path in manifest_paths(paths) {
         let text = fs::read_to_string(path).unwrap_or_else(|e| panic!("{path}: {e}"));
         if private_package(&text) {
-            print!("{path}\0");
+            selected.push(path);
         }
     }
+    for path in selected {
+        print!("{path}\0");
+    }
+}
+
+fn manifest_paths(paths: &str) -> impl Iterator<Item = &str> {
+    paths
+        .split_terminator('\0')
+        .filter(|path| *path == "Cargo.toml" || path.ends_with("/Cargo.toml"))
+}
+
+#[test]
+fn a_literal_git_pathspec_cannot_hide_nested_packages() {
+    let paths = "Cargo.toml\0a child/next/Cargo.toml\0bin/Cargo.toml.bak\0xCargo.toml\0";
+    assert_eq!(
+        manifest_paths(paths).collect::<Vec<_>>(),
+        ["Cargo.toml", "a child/next/Cargo.toml"]
+    );
 }
 
 fn private_package(text: &str) -> bool {

@@ -49,7 +49,7 @@ tests() {
     cargo test --workspace --locked --release --no-fail-fast -- ${test_extra[@]+"${test_extra[@]}"} 2>&1 | tee "$out/tests.txt" || return 1
     cargo run --locked --release -p pappaya-cli --example private_packages > "$out/private-packages" || return 1
     while IFS= read -r -d '' manifest; do
-        cargo test --manifest-path "$manifest" --target-dir target/private-suite --locked --release --no-fail-fast 2>&1 | tee -a "$out/tests.txt" || return 1
+        cargo test --manifest-path "$manifest" --target-dir "${CARGO_TARGET_DIR:-$repo/target}/private-suite" --locked --release --no-fail-fast </dev/null 2>&1 | tee -a "$out/tests.txt" || return 1
     done < "$out/private-packages"
 }
 

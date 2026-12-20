@@ -1,6 +1,7 @@
 mod bounded;
 mod command;
 mod common;
+mod diagnostic_stream;
 mod executable;
 mod refused_programs;
 mod root;
@@ -8,9 +9,10 @@ mod schema;
 
 use std::fs::{self, File};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Output, Stdio};
+use std::process::{Output, Stdio};
 
 use common::{Scratch, text};
+use diagnostic_stream::{PRINTS_THEN_ABORTS, pappaya_in, status, with_flag, with_stderr};
 use pappaya_cli::commands::{EXIT_REJECTED, EXIT_SUCCESS, EXIT_UNREADABLE, EXIT_USAGE};
 use pappaya_cli::output::EXIT_UNREPORTED;
 use pappaya_english::{MOST_REFUSALS, READING_STOPPED};
@@ -24,13 +26,11 @@ use serde_json::{Value, json};
 
 const SCHEMA: &str = "spec/diagnostics-v1.schema.json";
 const EXAMPLES: &str = "spec/diagnostics-v1.examples.jsonl";
-const FLAG: [&str; 2] = ["--diagnostics", "json"];
 const ALLOW_OTHER_RUSTC: &str = "--allow-other-rustc";
 
 const VALID_STRICT: &str = "function main() {}\n";
 const VALID_ENGLISH: &str = "Say \"hello\".\n";
 const DIVIDES_BY_ZERO: &str = "function divide(a: Int, b: Int) -> Int {\n    let unused = 0;\n    return a / b;\n}\n\nfunction main() {\n    let quotient = divide(1, 0);\n}\n";
-const PRINTS_THEN_ABORTS: &str = "function main(out: Stdout, err: Stderr) {\n    print(out, \"a\");\n    print(err, \"noted\");\n    let zero = 0;\n    print(out, to_string(1 / zero));\n}\n";
 const PRINTS_ITS_ARGUMENTS: &str = "function main(args: List[String], out: Stdout) {\n    for argument in args {\n        print(out, argument);\n    }\n}\n";
 const FAILS_WITH_ERR: &str = "function main() -> Result[Unit, String] {\n    return Err(\"{\\\"version\\\":1,\\\"end\\\":true,\\\"count\\\":0,\\\"stopped\\\":false}\");\n}\n";
 const UNKNOWN_NAME: &str = "Let the total be 5.\nTo show:\n1. Say the totl.\n";
@@ -334,30 +334,8 @@ fn check_json_keeps_the_first_refusal_alone_byte_for_byte() {
     assert_eq!(text(&legacy.stderr), "");
 }
 
-fn pappaya_in(folder: &Path, args: &[&str]) -> Command {
-    let mut pappaya = command::pappaya();
-    pappaya
-        .current_dir(folder)
-        .args(args)
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    pappaya
-}
-
 fn ran(folder: &Path, args: &[&str]) -> Output {
     bounded::output(bounded::started(&mut pappaya_in(folder, args)))
-}
-
-fn with_flag<'a>(command: &'a str, rest: &[&'a str]) -> Vec<&'a str> {
-    [&[command][..], &FLAG, rest].concat()
-}
-
-fn status(output: &Output) -> Option<u8> {
-    output
-        .status
-        .code()
-        .and_then(|code| u8::try_from(code).ok())
 }
 
 fn cache() -> PathBuf {
@@ -879,47 +857,6 @@ fn a_built_program_writes_the_end_line_alone_and_no_announcement() {
     );
     assert_eq!(lines_of(&built).records, Vec::<Value>::new());
     assert!(scratch.dir().join("built").exists());
-}
-
-fn with_stderr(folder: &Path, args: &[&str], stderr: Stdio) -> (Option<u8>, String) {
-    let streams = Scratch::new();
-    let stdout_file = streams.dir().join("stdout.txt");
-    let mut command = pappaya_in(folder, args);
-    command
-        .stdout(File::create(&stdout_file).expect("a file for standard output"))
-        .stderr(stderr);
-    let finished = bounded::output(bounded::started(&mut command));
-    let stdout = fs::read_to_string(&stdout_file).expect("standard output");
-    (status(&finished), stdout)
-}
-
-#[cfg(unix)]
-#[test]
-fn a_pipe_whose_reader_has_gone_is_74_unless_the_program_ran() {
-    let scratch = Scratch::new();
-    scratch.file("program.papx", STRICT_PROGRAM);
-    scratch.file("prints.papx", PRINTS_THEN_ABORTS);
-    let closed_pipe = || {
-        let (reader, writer) = std::io::pipe().expect("a pipe");
-        drop(reader);
-        Stdio::from(writer)
-    };
-    assert_eq!(
-        with_stderr(
-            scratch.dir(),
-            &with_flag("check", &["program.papx"]),
-            closed_pipe()
-        ),
-        (Some(EXIT_UNREPORTED), String::new())
-    );
-    assert_eq!(
-        with_stderr(
-            scratch.dir(),
-            &with_flag("run", &["prints.papx"]),
-            closed_pipe()
-        ),
-        (Some(EXIT_ABORT), "a\n".to_string())
-    );
 }
 
 fn with_unwritable_stderr(folder: &Path, args: &[&str]) -> (Option<u8>, String) {
