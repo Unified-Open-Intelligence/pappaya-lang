@@ -60,7 +60,7 @@ pappaya-bench = { path = "../pappaya-bench" }
 pappaya-check = { path = "../pappaya-check", features = ["test-names"] }
 pappaya-english = { path = "../pappaya-english", features = ["test-names"] }
 regex.workspace = true
-ra-ap-rustc_lexer = "=0.191.0"
+ra-ap-rustc_lexer = "=0.192.0"
 saphyr.workspace = true
 toml.workspace = true
 unicode-properties.workspace = true
