@@ -75,7 +75,7 @@ impl Inputs {
         std::thread::scope(|scope| {
             let target = if room_for_three_readers(found.rustc) {
                 std::thread::Builder::new()
-                    .spawn_scoped(scope, || target_identity(found.host, found.sysroot))
+                    .spawn_scoped(scope, || read_target(found.host, found.sysroot, true))
                     .ok()
             } else {
                 None
@@ -85,7 +85,7 @@ impl Inputs {
             let sdk = sdk_identity(found.sdk)?;
             let target = match target {
                 Some(worker) => worker.join().expect("the target reader completes"),
-                None => read_target(found.host, found.sysroot, false),
+                None => target_identity(found.host, found.sysroot),
             }?;
             Ok(Inputs {
                 values: [
@@ -293,7 +293,7 @@ fn target_digests(files: &[(PathBuf, u64)]) -> Result<String, BuildError> {
 }
 
 pub fn target_identity(host: &str, sysroot: &Path) -> Result<String, BuildError> {
-    read_target(host, sysroot, true)
+    read_target(host, sysroot, false)
 }
 
 fn read_target(host: &str, sysroot: &Path, parallel: bool) -> Result<String, BuildError> {

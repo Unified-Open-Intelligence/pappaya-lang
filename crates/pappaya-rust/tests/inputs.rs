@@ -1,6 +1,6 @@
 #![cfg(unix)]
 
-use pappaya_rust::inputs::{Codegen, Found, Inputs, Linker};
+use pappaya_rust::inputs::{Codegen, Found, Inputs, Linker, target_identity};
 use std::fs;
 
 #[test]
@@ -49,12 +49,15 @@ fn one_spare_descriptor_still_produces_the_same_manifest() {
         passed: &[],
     };
     let expected = Inputs::read(&found).unwrap();
+    let target = target_identity(found.host, &root).unwrap();
     let mut held: Vec<_> = (0..16).map_while(|_| fs::File::open(&rustc).ok()).collect();
     assert!(held.len() >= 3);
     assert!(fs::File::open(&rustc).is_err());
     drop(held.pop().unwrap());
     let actual = Inputs::read(&found);
+    let constrained = target_identity(found.host, &root);
     drop(held);
     fs::remove_dir_all(&root).unwrap();
     assert_eq!(actual.unwrap(), expected);
+    assert_eq!(constrained.unwrap(), target);
 }

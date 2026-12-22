@@ -54,14 +54,15 @@ pub fn output_with_progress(
     let stderr = drained(child.stderr.take());
     let mut limit = IdleLimit::new(Instant::now(), timeout);
     loop {
+        let status = child.try_wait().expect("the child can be waited for");
+        let drained = stdout.is_finished() && stderr.is_finished();
         let progress = completed();
         if limit.expired(Instant::now(), progress) {
             stop(&mut child);
             panic!("the child or its output made no progress for {timeout:?}");
         }
-        if let Some(status) = child.try_wait().expect("the child can be waited for")
-            && stdout.is_finished()
-            && stderr.is_finished()
+        if let Some(status) = status
+            && drained
         {
             return Output {
                 status,
