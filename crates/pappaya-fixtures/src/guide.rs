@@ -133,12 +133,20 @@ pub fn fence_problem(markdown: &str, range: &Range<usize>) -> Option<&'static st
     }
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct Answer {
+    pub stdout_before: usize,
+    pub stderr_before: usize,
+    pub line: String,
+}
+
 #[derive(Debug, Default, Clone, PartialEq)]
 pub struct Example {
     pub location: String,
     pub language: Language,
     pub program: String,
     pub stdin: Option<String>,
+    pub trace: Vec<Answer>,
     pub args: Option<Vec<String>>,
     pub command: Option<Vec<String>>,
     pub files: Vec<(String, String)>,
@@ -203,6 +211,7 @@ pub enum Kind {
     Program(Language),
     English(String),
     Stdin,
+    Trace,
     Args,
     Command,
     File(String),
@@ -226,6 +235,7 @@ impl Kind {
             Kind::Program(language) => language.block().to_string(),
             Kind::English(case) => format!("pap {case}"),
             Kind::Stdin => "stdin".to_string(),
+            Kind::Trace => "trace".to_string(),
             Kind::Args => "args".to_string(),
             Kind::Command => "command".to_string(),
             Kind::File(name) => format!("file {name}"),
@@ -237,7 +247,7 @@ impl Kind {
     }
 }
 
-pub const KINDS: &str = "the kinds are papx, pap, pap CASE, stdin, args, command, file NAME, stdout, stderr, file-after NAME and status, and stdin, file, stdout, stderr and file-after may end with ` no-newline`";
+pub const KINDS: &str = "the kinds are papx, pap, pap CASE, stdin, trace, args, command, file NAME, stdout, stderr, file-after NAME and status, and stdin, file, stdout, stderr and file-after may end with ` no-newline`";
 
 pub fn kind_of(info: &str) -> Result<(Kind, bool), String> {
     let words: Vec<&str> = info.split(' ').collect();
@@ -245,6 +255,7 @@ pub fn kind_of(info: &str) -> Result<(Kind, bool), String> {
         ["papx"] => (Kind::Program(Language::Strict), None),
         ["pap"] => (Kind::Program(Language::English), None),
         ["pap", case] if is_case_name(case) => (Kind::English(case.to_string()), None),
+        ["trace"] => (Kind::Trace, None),
         ["args"] => (Kind::Args, None),
         ["command"] => (Kind::Command, None),
         ["status"] => (Kind::Status, None),
@@ -469,6 +480,45 @@ pub fn shows_no_run(example: &Example) -> bool {
     checks_only(example) || explains(example)
 }
 
+fn trace(example: &mut Example, text: &str) -> Result<(), String> {
+    if example.language != Language::English {
+        return Err("a trace belongs to an English program".to_string());
+    }
+    let mut stdin = String::new();
+    let mut stdout = String::new();
+    let mut stderr = String::new();
+    for line in text.lines() {
+        let (stream, value) = line.split_once(' ').unwrap_or_default();
+        let value = format!("{value}\n");
+        match stream {
+            "out" => stdout.push_str(&value),
+            "err" => stderr.push_str(&value),
+            "in" if stdout.is_empty() && stderr.is_empty() => {
+                return Err("a trace must show the prompt before the first answer".to_string());
+            }
+            "in" => {
+                stdin.push_str(&value);
+                example.trace.push(Answer {
+                    stdout_before: stdout.len(),
+                    stderr_before: stderr.len(),
+                    line: value,
+                });
+            }
+            _ => {
+                return Err(format!(
+                    "expected out TEXT, err TEXT or in TEXT in the trace, got {line:?}"
+                ));
+            }
+        }
+    }
+    if example.trace.is_empty() {
+        return Err("a trace must give at least one answer".to_string());
+    }
+    set_once(&mut example.stdin, stdin, "standard input")?;
+    set_once(&mut example.stdout, stdout, "standard output")?;
+    set_once(&mut example.stderr, stderr, "standard error")
+}
+
 pub fn fill(example: &mut Example, fence: Fence) -> Result<(), String> {
     let text = match fence.no_newline {
         true => fence
@@ -492,6 +542,7 @@ pub fn fill(example: &mut Example, fence: Fence) -> Result<(), String> {
             example.english.push((case, text));
             Ok(())
         }
+        Kind::Trace => trace(example, &text),
         Kind::Stdin => set_once(&mut example.stdin, text, "standard input"),
         Kind::Args => set_once(
             &mut example.args,
@@ -563,6 +614,15 @@ pub fn examples(page: &str, markdown: &str) -> Result<Vec<Example>, String> {
     {
         return Err(format!(
             "{}: a program given to `pappaya check` or `pappaya explain` reads no standard input",
+            example.location
+        ));
+    }
+    if let Some(example) = found
+        .iter()
+        .find(|e| !e.trace.is_empty() && e.status == Some(3))
+    {
+        return Err(format!(
+            "{}: a refused program cannot have a trace",
             example.location
         ));
     }

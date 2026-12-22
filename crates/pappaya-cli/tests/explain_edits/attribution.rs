@@ -30,7 +30,11 @@ fn owns(operation: &str, sentence: &str) -> bool {
     match operation {
         "1" => saying("the item at position 1 in the xs."),
         "2" => sentence == "Give back the item at position 2 in the scores (counting from 0).",
-        "3" => saying("the item at position 3 in (a list of 10, 20 and 30)."),
+        "3" => {
+            saying("the item at position 3 in (a list of 10, 20 and 30).")
+                || saying("the item at position 3 in the prices.")
+        }
+        "(10 / 0)" => saying("10 divided by 0 (the remainder is dropped)."),
         "(7 / 0)" => {
             saying("7 divided by 0 (the remainder is dropped).")
                 || sentence

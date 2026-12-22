@@ -113,6 +113,18 @@ fn the_verb_follows_the_left_kind_even_in_a_mixed_condition() {
     assert!(grammar(&program, &good.replace("2 is 2", "2 is 3")).is_err());
 }
 
+#[test]
+fn an_incomplete_choice_needs_a_checked_completion_with_the_same_readback_so_far() {
+    let source = "Each size is one of: small or large.\nLet the size be small.\nDepending on the size:\n1. If it is small, say \"S\".\n";
+    let program = read(&english(source)).unwrap();
+    let text = say_back(&program).join("\n");
+    let full = format!("{source}2. If it is large, say \"L\".\n");
+    assert!(grammar(&program, &text).is_err());
+    assert!(grammar_with_completion(&program, &text, Some(source)).is_err());
+    assert!(grammar_with_completion(&program, &text, Some(&full)).is_ok());
+    assert!(grammar_with_completion(&program, &text, Some(&full.replace("S", "X"))).is_err());
+}
+
 fn overlong(line: &str) -> Option<usize> {
     let count = words(line);
     (count > 25).then_some(count)
@@ -260,6 +272,14 @@ fn list_equalities(program: &resolved::Program) -> (usize, usize) {
 }
 
 fn grammar(program: &Program, text: &str) -> Result<(), String> {
+    grammar_with_completion(program, text, None)
+}
+
+fn grammar_with_completion(
+    program: &Program,
+    text: &str,
+    completion: Option<&str>,
+) -> Result<(), String> {
     let files = english(text);
     let back = read(&files).map_err(|err| err.code().to_string())?;
     if !same_program(program, &back) {
@@ -273,7 +293,18 @@ fn grammar(program: &Program, text: &str) -> Result<(), String> {
         {
             return Ok(());
         }
-        Err(_) => return Err("cannot check the kinds of the readback".into()),
+        Err(_) => {
+            let Some(full) = completion else {
+                return Err("cannot check the kinds of the readback".into());
+            };
+            let full = read(&english(full)).map_err(|err| err.code().to_string())?;
+            pappaya_check::check(&full).map_err(|_| "the completion must pass the checker")?;
+            let full_text = say_back(&full).join("\n");
+            if !full_text.starts_with(&format!("{text}\n")) {
+                return Err("the completion changes the readback before the missing step".into());
+            }
+            return grammar(&full, &full_text);
+        }
     };
     let (total, positive) = list_equalities(&checked);
     let verbs: Vec<_> = outside_text(text).filter(|(_, w)| *w == "are").collect();
@@ -300,7 +331,13 @@ fn grammar(program: &Program, text: &str) -> Result<(), String> {
     Ok(())
 }
 
-fn record(name: &str, program: Program, files: Option<&[SourceFile]>, problems: &mut Vec<String>) {
+fn record(
+    name: &str,
+    program: Program,
+    files: Option<&[SourceFile]>,
+    completion: Option<&str>,
+    problems: &mut Vec<String>,
+) {
     let lines = say_back(&program);
     let names = written_names(&program, files);
     for (i, line) in lines.iter().enumerate() {
@@ -311,14 +348,14 @@ fn record(name: &str, program: Program, files: Option<&[SourceFile]>, problems: 
             problems.push(format!("{name}:{} leaked {word}", i + 1));
         }
     }
-    if let Err(problem) = grammar(&program, &lines.join("\n")) {
+    if let Err(problem) = grammar_with_completion(&program, &lines.join("\n"), completion) {
         problems.push(format!("{name}: {problem}"));
     }
 }
 
 fn record_english(name: &str, files: &[SourceFile], problems: &mut Vec<String>) {
     match read(files) {
-        Ok(program) => record(name, program, Some(files), problems),
+        Ok(program) => record(name, program, Some(files), None, problems),
         Err(err) => problems.push(format!("{name}: {}", err.code())),
     }
 }
@@ -342,7 +379,7 @@ fn cases(problems: &mut Vec<String>) -> usize {
             record_english(name, &files, problems);
         } else {
             let strict = source(&expectation.with_extension("papx"));
-            record(name, parse(&strict).unwrap(), None, problems);
+            record(name, parse(&strict).unwrap(), None, None, problems);
         }
     }
     count
@@ -357,7 +394,13 @@ fn examples(dir: &Path, problems: &mut Vec<String>) -> usize {
             count += examples(&program, problems);
         } else if program.extension().is_some_and(|s| s == "papx") {
             count += 1;
-            record(name, parse(&source(&program)).unwrap(), None, problems);
+            record(
+                name,
+                parse(&source(&program)).unwrap(),
+                None,
+                None,
+                problems,
+            );
         } else if program.extension().is_some_and(|s| s == "pap") {
             count += 1;
             record_english(name, &english(&source(&program)), problems);
@@ -378,15 +421,30 @@ fn the_cases_examples_and_guide_read_as_short_english() {
         .output()
         .is_ok_and(|found| found.stdout.trim_ascii() == b"true");
     let mut guide = 0;
-    for example in
-        guide_examples::examples_in(&root.join(guide_examples::GUIDE), ignore_case).unwrap()
-    {
+    let programs =
+        guide_examples::examples_in(&root.join(guide_examples::GUIDE), ignore_case).unwrap();
+    for example in &programs {
         if example.language == guide_examples::Language::English {
             let files = english(&example.program);
             match read(&files) {
                 Ok(program) => {
                     guide += 1;
-                    record(&example.location, program, Some(&files), &mut problems);
+                    let completion = programs
+                        .iter()
+                        .find(|other| {
+                            example.status == Some(3)
+                                && other.language == guide_examples::Language::English
+                                && other.status == Some(0)
+                                && other.program.starts_with(&example.program)
+                        })
+                        .map(|other| other.program.as_str());
+                    record(
+                        &example.location,
+                        program,
+                        Some(&files),
+                        completion,
+                        &mut problems,
+                    );
                 }
                 Err(why)
                     if example.status == Some(3)
@@ -398,10 +456,10 @@ fn the_cases_examples_and_guide_read_as_short_english() {
                 Err(why) => problems.push(format!("{}: {}", example.location, why.code())),
             }
         }
-        for (name, text) in example.english {
+        for (name, text) in &example.english {
             record_english(
                 &format!("{} {name}", example.location),
-                &english(&text),
+                &english(text),
                 &mut problems,
             );
         }

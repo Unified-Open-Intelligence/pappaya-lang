@@ -1210,11 +1210,66 @@ const RECHECK_PATH: &str = "./tools:/usr/bin:/bin";
 const RERUN_FOLDER: &str = "PAPPAYA_TEST_RERUN_FOLDER";
 
 #[cfg(unix)]
+#[test]
+fn only_a_new_cargo_invocation_extends_the_deadline() {
+    use std::time::{Duration, Instant};
+    let start = Instant::now();
+    let mut limit = bounded::IdleLimit::new(start, bounded::HANG_BOUND);
+    let at = |seconds| start + Duration::from_secs(seconds);
+    assert!(!limit.expired(at(59), 2));
+    assert!(!limit.expired(at(61), 2));
+    assert!(!limit.expired(at(118), 1));
+    assert!(limit.expired(at(119), 2));
+    assert!(limit.expired(at(120), 3));
+}
+
+#[cfg(unix)]
+#[test]
+#[should_panic(expected = "the child or its output made no progress for 0ns")]
+fn a_finished_child_does_not_reopen_an_expired_deadline() {
+    let mut child = bounded::started(Command::new("/bin/sh").args(["-c", "exit 0"]));
+    assert!(child.wait().expect("the child exits").success());
+    bounded::output_with_progress(child, std::time::Duration::ZERO, || 1);
+}
+
+#[cfg(unix)]
+#[test]
+#[should_panic(expected = "the child or its output made no progress for 100ms")]
+fn a_child_that_never_finishes_exhausts_its_idle_limit() {
+    let child = bounded::started(Command::new("/bin/sh").args(["-c", "exec /bin/sleep 60"]));
+    bounded::output_with_progress(child, std::time::Duration::from_millis(100), || 0);
+}
+
+#[cfg(unix)]
+fn cargo_invocations(count: &Path) -> usize {
+    std::fs::metadata(count).map_or(0, |file| file.len() as usize / b"run\n".len())
+}
+
+#[cfg(unix)]
+fn recheck_output(command: &mut Command, count: &Path, expected: usize) -> Output {
+    use std::process::Stdio;
+    let child = bounded::started(
+        command
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped()),
+    );
+    bounded::output_with_progress(child, bounded::HANG_BOUND, || {
+        cargo_invocations(count).min(expected)
+    })
+}
+
+#[cfg(unix)]
 fn recheck(runs: usize, cargo: &str, failing: &[&str]) -> Recheck {
     let scratch = Scratch::new();
-    if let Some(working) = std::env::var_os(RERUN_FOLDER) {
-        assert_eq!(scratch.dir().parent(), Some(Path::new(&working)));
-    }
+    let rerun = std::env::var_os(RERUN_FOLDER);
+    let count = if let Some(working) = &rerun {
+        assert_eq!(scratch.dir().parent(), Some(Path::new(working)));
+        Path::new(working).join("cargo-runs")
+    } else {
+        scratch.dir().join("cargo-runs")
+    };
+    let before = cargo_invocations(&count);
     let base = scratch
         .dir()
         .join("colon:and\nnewline")
@@ -1223,7 +1278,6 @@ fn recheck(runs: usize, cargo: &str, failing: &[&str]) -> Recheck {
     let temporary = base.join("tmp");
     std::fs::create_dir_all(&tools).expect("tools folder");
     std::fs::create_dir_all(&temporary).expect("temporary folder");
-    let count = base.join("cargo-runs");
     let mut fakes = vec![
         ("cargo".to_string(), fake_cargo(cargo)),
         (
@@ -1242,17 +1296,23 @@ fn recheck(runs: usize, cargo: &str, failing: &[&str]) -> Recheck {
         executable::write(&tools.join(name), &script);
     }
     let block = recheck_block().replace("runs=500", &format!("runs={runs}"));
-    let out = Command::new("/bin/sh")
+    let mut command = Command::new("/bin/sh");
+    command
         .args(["-c", &block])
         .current_dir(&base)
         .env("RECHECK_COUNT", &count)
         .env("RECHECK_TMP", &temporary)
-        .env("PATH", RECHECK_PATH)
-        .output()
-        .expect("sh runs the recheck block");
+        .env("PATH", RECHECK_PATH);
+    let out = if rerun.is_some() {
+        command.output().expect("sh runs the recheck block")
+    } else {
+        recheck_output(&mut command, &count, runs)
+    };
     let cargo_runs = std::fs::read_to_string(&count)
         .map(|runs| runs.lines().count())
-        .unwrap_or(0);
+        .unwrap_or(0)
+        .checked_sub(before)
+        .expect("the count only grows");
     let left_behind = walk(&temporary);
     let first_log = temporary.join("recheck").join("run-1.log");
     let first_log_text = std::fs::read_to_string(&first_log).ok();
@@ -1367,7 +1427,9 @@ fn the_recheck_fixture_runs_the_same_under_a_relative_path_and_temporary_folder(
             .expect("a system folder");
         assert_eq!(reached.ok(), Some(wanted), "{entry}");
     }
-    let out = bounded::output(bounded::started(
+    const EXPECTED_CALLS: usize = 500 + 4 + 500;
+    let count = working.join("cargo-runs");
+    let out = recheck_output(
         Command::new(std::env::current_exe().expect("this test binary"))
             .args([
                 "--exact",
@@ -1376,12 +1438,12 @@ fn the_recheck_fixture_runs_the_same_under_a_relative_path_and_temporary_folder(
             .current_dir(&working)
             .env("PATH", &relative_path)
             .env("TMPDIR", ".")
-            .env(RERUN_FOLDER, &working)
-            .stdin(std::process::Stdio::null())
-            .stdout(std::process::Stdio::piped())
-            .stderr(std::process::Stdio::piped()),
-    ));
+            .env(RERUN_FOLDER, &working),
+        &count,
+        EXPECTED_CALLS,
+    );
     assert!(out.status.success(), "{}", shown(&out));
+    assert_eq!(cargo_invocations(&count), EXPECTED_CALLS);
     assert!(text(&out.stdout).contains(SUMMARY), "{}", shown(&out));
 }
 
