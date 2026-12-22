@@ -385,6 +385,43 @@ fn beside_a_hidden_one(c: char) -> bool {
 }
 
 #[test]
+fn default_ignorable_matches_every_unicode_17_scalar() {
+    let data = include_str!("../../../spec/unicode-17/DerivedCoreProperties.txt");
+    assert_eq!(
+        pappaya_rust::inputs::digest_of(data.as_bytes()),
+        "24c7fed1195c482faaefd5c1e7eb821c5ee1fb6de07ecdbaa64b56a99da22c08"
+    );
+    assert!(data.starts_with("# DerivedCoreProperties-17.0.0.txt\n"));
+    let mut expected = vec![false; 0x110000];
+    let mut rows = 0;
+    for line in data.lines() {
+        let fields = line.split('#').next().unwrap();
+        let Some((points, property)) = fields.split_once(';') else {
+            continue;
+        };
+        if property.trim() != "Default_Ignorable_Code_Point" {
+            continue;
+        }
+        let points = points.trim();
+        let (first, last) = points.split_once("..").unwrap_or((points, points));
+        let first = usize::from_str_radix(first, 16).unwrap();
+        let last = usize::from_str_radix(last, 16).unwrap();
+        expected[first..=last].fill(true);
+        rows += 1;
+    }
+    assert_eq!(rows, 27);
+    assert_eq!(expected.iter().filter(|&&set| set).count(), 4174);
+    for c in every_character() {
+        assert_eq!(
+            default_ignorable(c),
+            expected[c as usize],
+            "U+{:04X}",
+            c as u32
+        );
+    }
+}
+
+#[test]
 fn the_shared_default_ignorable_list_is_the_regex_crates() {
     let property = regex::Regex::new(r"^\p{Default_Ignorable_Code_Point}$").unwrap();
     for c in every_character() {
