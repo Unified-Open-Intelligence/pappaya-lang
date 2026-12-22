@@ -62,17 +62,28 @@ pub struct Found<'a> {
 
 impl Inputs {
     pub fn read(found: &Found<'_>) -> Result<Inputs, BuildError> {
-        Ok(Inputs {
-            values: [
-                MANIFEST_VERSION.to_string(),
-                rustc_identity(found.rustc, found.version, found.sysroot)?,
-                linker_identity(&found.linker)?,
-                sdk_identity(found.sdk)?,
-                target_identity(found.host, found.sysroot)?,
-                codegen(&found.codegen),
-                runtime_identity(found.runtime),
-                passed(found.passed),
-            ],
+        std::thread::scope(|scope| {
+            let read_target = || target_identity(found.host, found.sysroot);
+            let target = std::thread::Builder::new().spawn_scoped(scope, read_target);
+            let rustc = rustc_identity(found.rustc, found.version, found.sysroot)?;
+            let linker = linker_identity(&found.linker)?;
+            let sdk = sdk_identity(found.sdk)?;
+            let target = match target {
+                Ok(worker) => worker.join().expect("the target reader completes"),
+                Err(_) => read_target(),
+            }?;
+            Ok(Inputs {
+                values: [
+                    MANIFEST_VERSION.to_string(),
+                    rustc,
+                    linker,
+                    sdk,
+                    target,
+                    codegen(&found.codegen),
+                    runtime_identity(found.runtime),
+                    passed(found.passed),
+                ],
+            })
         })
     }
 
@@ -165,7 +176,10 @@ fn identity(path: &Path) -> Result<String, BuildError> {
     ))
 }
 
-fn listed(folder: &Path, chosen: impl Fn(&OsStr) -> bool) -> Result<Vec<PathBuf>, BuildError> {
+fn listed(
+    folder: &Path,
+    chosen: impl Fn(&OsStr) -> bool,
+) -> Result<Vec<(PathBuf, u64)>, BuildError> {
     let mut files = Vec::new();
     for entry in fs::read_dir(folder).map_err(|error| unreadable(folder, &error))? {
         let file = entry.map_err(|error| unreadable(folder, &error))?.path();
@@ -174,17 +188,17 @@ fn listed(folder: &Path, chosen: impl Fn(&OsStr) -> bool) -> Result<Vec<PathBuf>
         }
         let metadata = fs::metadata(&file).map_err(|error| unreadable(&file, &error))?;
         if metadata.is_file() {
-            files.push(file);
+            files.push((file, metadata.len()));
         }
     }
     files.sort();
     Ok(files)
 }
 
-fn named_digests(files: &[PathBuf]) -> Result<String, BuildError> {
+fn named_digests(files: &[(PathBuf, u64)]) -> Result<String, BuildError> {
     let digests = files
         .iter()
-        .map(|file| {
+        .map(|(file, _)| {
             let name = file.file_name().unwrap_or(file.as_os_str());
             Ok(format!(
                 "{} {}",
@@ -235,13 +249,41 @@ pub fn sdk_identity(sdk: Option<Sdk<'_>>) -> Result<String, BuildError> {
     ))
 }
 
+fn target_digests(files: &[(PathBuf, u64)]) -> Result<String, BuildError> {
+    if files.len() < 2 {
+        return named_digests(files);
+    }
+    let total: u128 = files.iter().map(|(_, size)| u128::from(*size)).sum();
+    let mut left_bytes = 0;
+    let mut split = 1;
+    let mut smallest_gap = u128::MAX;
+    for (index, (_, size)) in files.iter().enumerate().take(files.len() - 1) {
+        left_bytes += u128::from(*size);
+        let gap = left_bytes.abs_diff(total - left_bytes);
+        if gap < smallest_gap {
+            smallest_gap = gap;
+            split = index + 1;
+        }
+    }
+    let (first, last) = files.split_at(split);
+    std::thread::scope(|scope| {
+        let Ok(worker) = std::thread::Builder::new().spawn_scoped(scope, || named_digests(last))
+        else {
+            return named_digests(files);
+        };
+        let first = named_digests(first)?;
+        let last = worker.join().expect("the second target reader completes")?;
+        Ok(format!("{first} {last}"))
+    })
+}
+
 pub fn target_identity(host: &str, sysroot: &Path) -> Result<String, BuildError> {
     let folder = sysroot.join("lib/rustlib").join(host).join("lib");
     let files = listed(&folder, |_| true)?;
     Ok(format!(
         "{} {}",
         escaped(host.as_bytes()),
-        named_digests(&files)?
+        target_digests(&files)?
     ))
 }
 
@@ -548,6 +590,63 @@ mod tests {
         let shown = escaped(b"a\nb\rc\\d e\xff");
         assert_eq!(shown, "a\\nb\\rc\\\\d\\se\\xff");
         assert!(!shown.contains(['\n', '\r', ' ']));
+    }
+
+    #[test]
+    fn target_files_are_sorted_and_measured_by_contents_on_each_read() {
+        let fixture = Fixture::new("target-order");
+        let first = "sysroot/lib/rustlib/aarch64-fixture-host/lib/liba.rlib";
+        fixture.write(first, b"one");
+        let before = fixture.inputs();
+        let target = format!(
+            "{HOST} liba.rlib {} libstd.rlib {}",
+            digest_of(b"one"),
+            digest_of(b"the standard library")
+        );
+        assert_eq!(before.field("target"), Some(target.as_str()));
+        fixture.write(first, b"two");
+        assert_eq!(changed_fields(&before, &fixture.inputs()), ["target"]);
+    }
+
+    #[test]
+    fn target_groups_match_the_serial_reader_including_error_order() {
+        let fixture = Fixture::new("group-order");
+        let files = [
+            (fixture.path("tools/cc"), 1),
+            (fixture.path("sysroot/bin/rustc"), u64::MAX),
+            (fixture.path("tools/ld"), 1),
+        ];
+        for n in 0..=files.len() {
+            assert_eq!(
+                super::target_digests(&files[..n]),
+                super::named_digests(&files[..n])
+            );
+        }
+        fs::remove_file(&files[0].0).expect("the first file goes");
+        fs::remove_file(&files[2].0).expect("the last file goes");
+        let refused = super::target_digests(&files).expect_err("the missing files are refused");
+        assert_eq!(refused.path(), Some(files[0].0.as_path()));
+    }
+
+    #[test]
+    fn concurrent_input_failures_follow_manifest_order() {
+        let fixture = Fixture::new("priority");
+        let absent = [
+            fixture.path("sysroot/bin/rustc"),
+            fixture.path("tools/cc"),
+            fixture.path("sdk/usr/lib/libSystem.tbd"),
+            fixture.path("sysroot/lib/rustlib/aarch64-fixture-host/lib"),
+        ];
+        for path in &absent {
+            fs::rename(path, path.with_extension("hidden")).expect("the input moves aside");
+        }
+        for path in &absent {
+            let refused = fixture.read().expect_err("one or more inputs are missing");
+            assert_eq!(refused.exit_status(), 74);
+            assert_eq!(refused.path(), Some(path.as_path()));
+            fs::rename(path.with_extension("hidden"), path).expect("the input returns");
+        }
+        fixture.inputs();
     }
 
     #[test]
