@@ -30,11 +30,14 @@ impl IdleLimit {
     }
 
     pub fn expired(&mut self, now: Instant, completed: usize) -> bool {
+        if now.duration_since(self.last_progress) >= self.timeout {
+            return true;
+        }
         if completed > self.most_completed {
             self.most_completed = completed;
             self.last_progress = now;
         }
-        now.duration_since(self.last_progress) >= self.timeout
+        false
     }
 }
 
@@ -51,6 +54,11 @@ pub fn output_with_progress(
     let stderr = drained(child.stderr.take());
     let mut limit = IdleLimit::new(Instant::now(), timeout);
     loop {
+        let progress = completed();
+        if limit.expired(Instant::now(), progress) {
+            stop(&mut child);
+            panic!("the child or its output made no progress for {timeout:?}");
+        }
         if let Some(status) = child.try_wait().expect("the child can be waited for")
             && stdout.is_finished()
             && stderr.is_finished()
@@ -60,10 +68,6 @@ pub fn output_with_progress(
                 stdout: stdout.join().expect("standard output is read"),
                 stderr: stderr.join().expect("standard error is read"),
             };
-        }
-        if limit.expired(Instant::now(), completed()) {
-            stop(&mut child);
-            panic!("the child or its output made no progress for {timeout:?}");
         }
         thread::sleep(POLL);
     }

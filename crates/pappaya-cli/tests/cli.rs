@@ -1220,6 +1220,16 @@ fn only_a_new_cargo_invocation_extends_the_deadline() {
     assert!(!limit.expired(at(61), 2));
     assert!(!limit.expired(at(118), 1));
     assert!(limit.expired(at(119), 2));
+    assert!(limit.expired(at(120), 3));
+}
+
+#[cfg(unix)]
+#[test]
+#[should_panic(expected = "the child or its output made no progress for 0ns")]
+fn a_finished_child_does_not_reopen_an_expired_deadline() {
+    let mut child = bounded::started(Command::new("/bin/sh").args(["-c", "exit 0"]));
+    assert!(child.wait().expect("the child exits").success());
+    bounded::output_with_progress(child, std::time::Duration::ZERO, || 1);
 }
 
 #[cfg(unix)]

@@ -60,17 +60,32 @@ pub struct Found<'a> {
     pub passed: &'a [(&'a str, OsString)],
 }
 
+fn room_for_three_readers(input: &Path) -> bool {
+    let Ok(first) = fs::File::open(input) else {
+        return false;
+    };
+    let Ok(_second) = first.try_clone() else {
+        return false;
+    };
+    first.try_clone().is_ok()
+}
+
 impl Inputs {
     pub fn read(found: &Found<'_>) -> Result<Inputs, BuildError> {
         std::thread::scope(|scope| {
-            let read_target = || target_identity(found.host, found.sysroot);
-            let target = std::thread::Builder::new().spawn_scoped(scope, read_target);
+            let target = if room_for_three_readers(found.rustc) {
+                std::thread::Builder::new()
+                    .spawn_scoped(scope, || target_identity(found.host, found.sysroot))
+                    .ok()
+            } else {
+                None
+            };
             let rustc = rustc_identity(found.rustc, found.version, found.sysroot)?;
             let linker = linker_identity(&found.linker)?;
             let sdk = sdk_identity(found.sdk)?;
             let target = match target {
-                Ok(worker) => worker.join().expect("the target reader completes"),
-                Err(_) => read_target(),
+                Some(worker) => worker.join().expect("the target reader completes"),
+                None => read_target(found.host, found.sysroot, false),
             }?;
             Ok(Inputs {
                 values: [
@@ -278,13 +293,18 @@ fn target_digests(files: &[(PathBuf, u64)]) -> Result<String, BuildError> {
 }
 
 pub fn target_identity(host: &str, sysroot: &Path) -> Result<String, BuildError> {
+    read_target(host, sysroot, true)
+}
+
+fn read_target(host: &str, sysroot: &Path, parallel: bool) -> Result<String, BuildError> {
     let folder = sysroot.join("lib/rustlib").join(host).join("lib");
     let files = listed(&folder, |_| true)?;
-    Ok(format!(
-        "{} {}",
-        escaped(host.as_bytes()),
+    let digests = if parallel {
         target_digests(&files)?
-    ))
+    } else {
+        named_digests(&files)?
+    };
+    Ok(format!("{} {}", escaped(host.as_bytes()), digests))
 }
 
 pub fn codegen(flags: &Codegen<'_>) -> String {
