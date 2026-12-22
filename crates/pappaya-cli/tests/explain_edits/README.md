@@ -4,7 +4,7 @@ For one source, compare the interpreter with its binary byte for byte. For two d
 
 | File | Responsibility |
 |---|---|
-| `attribution.rs` | Matches each failing operation in a reviewed fixture to exactly one source sentence and reconstructs the expected diagnostic from the original text. |
+| `attribution.rs` | Matches each failing operation in a reviewed fixture to exactly one source sentence and reconstructs the expected diagnostic from the original text. The guide includes position 3 in the prices and 10 divided by zero. |
 | `corpus.rs` | Builds the candidate inventory from the conformance expectations, examples and guide. Supplies the argument lists, standard input and initial files. |
 | `edits.rs` | Fixes the vocabulary and generates one edit at a time. |
 | `mod.rs` | Checks the canonical reading, counts the edits independently, compares each accepted edit with the original and reports coverage. |
@@ -28,7 +28,7 @@ The primary group includes every accepted `spec/english-conformance` case, every
 
 - Conformance contributes 205 single files, one two-file folder and 92 strict-first cases. A strict-first case uses its checked `says` lines. Each case supplies its own `argument`, `input` and `file` entries.
 - Examples use all the inputs in `example_runs` and `english_example_runs`, with the contents of `examples/data`. The times table also gets the argument `9223372036854775807`, which overflows at the second product after printing the first. A missing example or missing input list fails the test.
-- The guide supplies 21 accepted English blocks and 20 named alternatives. Each uses its block’s arguments, standard input and files, with absent inputs empty. The 78 accepted strict guide blocks run separately under `strict-guide`, including blocks with an English alternative. The five English and fourteen strict refusals must still be refused and supply no edits.
+- The guide supplies 41 accepted English blocks and 20 named alternatives. Each uses its block’s arguments, standard input and files, with absent inputs empty. The corpus check covers 12 aborts and 14 changes to a diagnostic quotation. The two added aborts each allow both `Print` and `Show` in place of `Say`, accounting for four changes. A trace supplies its input lines in order. The guide test checks when the prompts arrive. The 78 accepted strict guide blocks run separately under `strict-guide`, including blocks with an English alternative. The twelve English and fourteen strict refusals must still be refused and supply no edits.
 - For strict examples and strict guide blocks, check the strict program, generate English and check that it maps back to the same program. The edit and native replay are of the English. Keep the separate strict-guide count in the receipt.
 
 An edit substitutes one maximal run of Unicode alphanumeric characters or underscores with another member of its case-sensitive vocabulary row, inserts one `(` or `)` at any Unicode scalar boundary including either end of a file, or removes one of those characters. The 39 rows in `edits.rs` give 104 source words and 466 directed substitutions. Overlapping rows contribute their union. Count sites even when their results are identical. Include headings, quoted text, step numbers and every file of a folder.

@@ -120,7 +120,11 @@ fn run_words_in(
     limits: Limits,
 ) -> Result<Ran, String> {
     place_example(example, folder)?;
-    run_in(folder, pappaya(), words, input, limits)
+    let trace = words
+        .first()
+        .is_some_and(|word| word == "run")
+        .then_some(example);
+    run_with_trace(folder, pappaya(), words, input, trace, limits)
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -236,11 +240,53 @@ fn place_example(example: &Example, folder: &Path) -> Result<(), String> {
         .try_for_each(|(name, text)| place(folder, name, text.as_bytes()))
 }
 
+struct PromptStream {
+    expected: Vec<u8>,
+    matched: mpsc::Sender<usize>,
+}
+
+fn prompt_stream(expected: &str) -> (PromptStream, Receiver<usize>) {
+    let (matched, progress) = mpsc::channel();
+    let stream = PromptStream {
+        expected: expected.as_bytes().to_vec(),
+        matched,
+    };
+    (stream, progress)
+}
+
+fn wait_for_prompt(
+    stream: &str,
+    progress: &Receiver<usize>,
+    seen: &mut usize,
+    needed: usize,
+    deadline: Instant,
+) -> std::io::Result<()> {
+    while *seen < needed {
+        *seen = progress
+            .recv_timeout(deadline.saturating_duration_since(Instant::now()))
+            .map_err(|e| std::io::Error::other(format!(
+                "waiting for the trace on {stream} before answering ({seen} of {needed} bytes): {e}"
+            )))?;
+    }
+    Ok(())
+}
+
 fn run_in(
+    folder: &Path,
+    program: Command,
+    words: &[String],
+    input: Option<&str>,
+    limits: Limits,
+) -> Result<Ran, String> {
+    run_with_trace(folder, program, words, input, None, limits)
+}
+
+fn run_with_trace(
     folder: &Path,
     mut program: Command,
     words: &[String],
     input: Option<&str>,
+    trace: Option<&Example>,
     limits: Limits,
 ) -> Result<Ran, String> {
     let shown = Path::new(program.get_program()).display().to_string();
@@ -253,23 +299,46 @@ fn run_in(
         .spawn()
         .map_err(|e| format!("{shown} does not start: {e}"))?;
     let mut stdin = child.stdin.take().expect("a pipe to standard input");
-    let input = input.unwrap_or_default().to_string();
-    let writer = in_background(move || match stdin.write_all(input.as_bytes()) {
-        Err(e) if e.kind() == ErrorKind::BrokenPipe => Ok(()),
-        written => written,
-    });
+    let started = Instant::now();
+    let deadline = started + limits.time;
+    let (writer, output_trace, error_trace) = if let Some(example) =
+        trace.filter(|e| !e.trace.is_empty())
+    {
+        let (output_trace, stdout) = prompt_stream(example.stdout.as_deref().unwrap_or_default());
+        let (error_trace, stderr) = prompt_stream(example.stderr.as_deref().unwrap_or_default());
+        let answers = example.trace.clone();
+        let writer = in_background(move || {
+            let mut out = 0;
+            let mut err = 0;
+            for answer in answers {
+                wait_for_prompt("stdout", &stdout, &mut out, answer.stdout_before, deadline)?;
+                wait_for_prompt("stderr", &stderr, &mut err, answer.stderr_before, deadline)?;
+                stdin.write_all(answer.line.as_bytes())?;
+            }
+            Ok(())
+        });
+        (writer, Some(output_trace), Some(error_trace))
+    } else {
+        let input = input.unwrap_or_default().to_string();
+        let writer = in_background(move || match stdin.write_all(input.as_bytes()) {
+            Err(e) if e.kind() == ErrorKind::BrokenPipe => Ok(()),
+            written => written,
+        });
+        (writer, None, None)
+    };
     let overflowed = Arc::new(AtomicBool::new(false));
     let stdout = read_in_background(
         child.stdout.take().expect("a pipe from standard output"),
         limits.output,
         Arc::clone(&overflowed),
+        output_trace,
     );
     let stderr = read_in_background(
         child.stderr.take().expect("a pipe from standard error"),
         limits.output,
         Arc::clone(&overflowed),
+        error_trace,
     );
-    let started = Instant::now();
     let ending = loop {
         if let Some(status) = child.try_wait().map_err(|e| format!("cannot wait: {e}"))? {
             break Ending::Exited(status.code());
@@ -316,14 +385,16 @@ fn read_in_background(
     source: impl Read + Send + 'static,
     limit: usize,
     overflowed: Arc<AtomicBool>,
+    trace: Option<PromptStream>,
 ) -> Receiver<std::io::Result<Vec<u8>>> {
-    in_background(move || read_capped(source, limit, &overflowed))
+    in_background(move || read_capped(source, limit, &overflowed, trace))
 }
 
 fn read_capped(
     mut source: impl Read,
     limit: usize,
     overflowed: &AtomicBool,
+    trace: Option<PromptStream>,
 ) -> std::io::Result<Vec<u8>> {
     let mut bytes = Vec::new();
     let mut chunk = [0u8; 8192];
@@ -341,6 +412,17 @@ fn read_capped(
                     }
                     overflowed.store(true, Ordering::SeqCst);
                     return Ok(bytes);
+                }
+                if let Some(trace) = &trace {
+                    let start = bytes.len() - read;
+                    if trace.expected.get(start..bytes.len()) != Some(&chunk[..read]) {
+                        return Err(std::io::Error::other(format!(
+                            "output differs from the trace after byte {start}"
+                        )));
+                    }
+                    if chunk[..read].contains(&b'\n') {
+                        let _ = trace.matched.send(bytes.len());
+                    }
                 }
             }
             Err(e) if e.kind() == ErrorKind::Interrupted => {}
@@ -464,6 +546,9 @@ impl Said {
         match self {
             Said::Blocks(blocks) => match blocks.get(key) {
                 Some(at) => format!("the ```{key} block at {at}"),
+                None if matches!(key, "stdout" | "stderr") && blocks.contains_key("trace") => {
+                    format!("the ```trace block at {}", blocks["trace"])
+                }
                 None => format!("the guide, with no ```{key} block,"),
             },
             Said::Step(step) => step.clone(),
@@ -704,7 +789,14 @@ fn clean_step(
         .try_for_each(|(name, text)| place(folder, name, text.as_bytes()))?;
     let program = clean.command(format!("./{binary}"));
     let args = example.args.as_deref().unwrap_or(&[]);
-    let ran = run_in(folder, program, args, example.stdin.as_deref(), limits)?;
+    let ran = run_with_trace(
+        folder,
+        program,
+        args,
+        example.stdin.as_deref(),
+        Some(example),
+        limits,
+    )?;
     let left = left_in(folder, after, limits.files)?;
     Ok((ran, left))
 }
@@ -757,7 +849,14 @@ fn build_step(
         launchable(example, folder, binary, &left)?;
         let program = command::colourless(Command::new(folder.join(binary)));
         let args = example.args.as_deref().unwrap_or(&[]);
-        let ran = run_in(folder, program, args, example.stdin.as_deref(), limits)?;
+        let ran = run_with_trace(
+            folder,
+            program,
+            args,
+            example.stdin.as_deref(),
+            Some(example),
+            limits,
+        )?;
         let after_run = left_in(folder, after, limits.files)?;
         fresh.untouched()?;
         Ok((ran, after_run))
@@ -1188,11 +1287,11 @@ fn a_run_that_writes_without_end_is_stopped_and_reported_on_either_stream() {
 #[test]
 fn a_stream_is_cut_on_a_character_boundary() {
     let flag = AtomicBool::new(false);
-    let bytes = read_capped("aaa\u{20ac}".as_bytes(), 4, &flag).expect("bytes");
+    let bytes = read_capped("aaa\u{20ac}".as_bytes(), 4, &flag, None).expect("bytes");
     assert_eq!(bytes, b"aaa");
     assert!(flag.load(Ordering::SeqCst));
     let flag = AtomicBool::new(false);
-    let whole = read_capped("aaa\u{20ac}".as_bytes(), 6, &flag).expect("bytes");
+    let whole = read_capped("aaa\u{20ac}".as_bytes(), 6, &flag, None).expect("bytes");
     assert_eq!(whole, "aaa\u{20ac}".as_bytes());
     assert!(!flag.load(Ordering::SeqCst));
 }
@@ -1207,7 +1306,12 @@ impl Read for Broken {
 
 #[test]
 fn a_stream_that_cannot_be_read_is_reported() {
-    let reader = read_in_background(Broken, LIMITS.output, Arc::new(AtomicBool::new(false)));
+    let reader = read_in_background(
+        Broken,
+        LIMITS.output,
+        Arc::new(AtomicBool::new(false)),
+        None,
+    );
     let problem =
         awaited(reader, Instant::now() + LIMITS.time, "standard output").expect_err("a read error");
     assert!(
@@ -3725,4 +3829,195 @@ fn file_screening_reads_the_parsed_english_with_its_strings_decoded() {
             .expect_err("the program's own name")
             .contains("the program's own file"),
     );
+}
+
+fn english_chapter(name: &str) -> Vec<Example> {
+    let page = format!("{GUIDE}/{name}.md");
+    let markdown = read(&repo_root().join(&page));
+    let found = examples(&page, &markdown).unwrap_or_else(|e| panic!("{e}"));
+    assert!(
+        found
+            .iter()
+            .all(|example| example.language == Language::English)
+    );
+    found
+}
+
+#[test]
+fn chapters_six_to_eleven_pin_every_explanation_and_the_stage_each_program_reaches() {
+    for (name, statuses) in [
+        ("06-functions", &[0, 0, 3, 3][..]),
+        ("07-records-and-choices", &[0, 3, 0, 0]),
+        ("08-lists", &[0, 0, 0, 0, 2]),
+        ("09-input-and-output", &[0, 1, 0]),
+        ("10-files", &[0, 0, 1, 0, 3]),
+        ("11-errors", &[0, 1, 3, 3, 2, 3]),
+    ] {
+        let found = english_chapter(name);
+        assert_eq!(
+            found.iter().map(|e| e.status.unwrap()).collect::<Vec<_>>(),
+            statuses,
+            "{name}"
+        );
+        for (index, example) in found.iter().enumerate() {
+            if refused(example) {
+                continue;
+            }
+            let expected = match (name, index) {
+                ("08-lists", 1 | 2) => {
+                    "Let the prices be a list of 3, 5 and 7.\nSay the item at position 1 in the prices (counting from 0).\n"
+                }
+                ("08-lists", 3) => {
+                    "Let the prices be a list of 3, 5 and 7.\nStart the copy at the prices.\nSet the item at position 0 in the copy (counting from 0) to 9.\nSay the item at position 0 in the prices (counting from 0).\nSay the item at position 0 in the copy (counting from 0).\n"
+                }
+                ("08-lists", 4) => {
+                    "Let the prices be a list of 3, 5 and 7.\nSay the item at position 3 in the prices (counting from 0).\n"
+                }
+                _ => &example.program,
+            };
+            let (ran, _) = pappaya_step(
+                example,
+                &words_of(&["explain", ENGLISH_FILE]),
+                None,
+                Reading::Everything,
+                LIMITS,
+            )
+            .unwrap();
+            assert_eq!(ran.ending, Ending::Exited(Some(0)), "{}", example.location);
+            assert_eq!(
+                String::from_utf8(ran.stdout).unwrap(),
+                expected,
+                "{}",
+                example.location
+            );
+        }
+    }
+}
+
+#[test]
+fn the_english_refusals_preserve_the_underlying_rule_and_the_offending_sentence() {
+    for (chapter, index, code, rule, line) in [
+        ("06-functions", 3, "E0100", "R1", 3),
+        ("07-records-and-choices", 1, "E0105", "R7", 11),
+        ("10-files", 4, "E0204", "R10", 2),
+    ] {
+        let example = &english_chapter(chapter)[index];
+        let (ran, _) = pappaya_step(
+            example,
+            &words_of(&["check", "--json", ENGLISH_FILE]),
+            None,
+            Reading::Everything,
+            LIMITS,
+        )
+        .unwrap();
+        assert_eq!(ran.ending, Ending::Exited(Some(REFUSED)));
+        let report: serde_json::Value = serde_json::from_slice(&ran.stdout).unwrap();
+        let refusal = &report["refusals"][0];
+        assert_eq!(refusal["code"], code);
+        assert_eq!(refusal["rule"], rule);
+        assert_eq!(refusal["line"], line);
+        assert_eq!(
+            refusal["sentence"],
+            example.program.lines().nth(line - 1).unwrap()
+        );
+        assert_eq!(
+            refusal["message"],
+            example
+                .stderr
+                .as_deref()
+                .unwrap()
+                .lines()
+                .nth(1)
+                .unwrap()
+                .trim()
+        );
+    }
+}
+
+#[test]
+fn the_trace_shows_the_prompt_before_the_answer_and_owns_all_three_streams() {
+    let name = "09-input-and-output";
+    let page = format!("{GUIDE}/{name}.md");
+    let source = read(&repo_root().join(&page));
+    let first = &english_chapter(name)[0];
+    assert_eq!(
+        first.trace,
+        [Answer {
+            stdout_before: b"Name?\n".len(),
+            stderr_before: 0,
+            line: "Bo\n".to_string(),
+        }]
+    );
+    assert_eq!(first.stdout.as_deref(), Some("Name?\nHello, Bo\n"));
+    assert_eq!(first.stderr.as_deref(), Some("greeted\n"));
+    let reversed = source.replace("out Name?\nin Bo", "in Bo\nout Name?");
+    assert!(
+        examples(&page, &reversed)
+            .unwrap_err()
+            .contains("prompt before")
+    );
+    for bad in [
+        "ask Name?\nin Bo",
+        "out Name?",
+        "out Name?\nin Bo\n```\n```stdin\nBo",
+        "out Name?\nin Bo\n```\n```stdout\nName?",
+        "out Name?\nin Bo\n```\n```stderr\nerror",
+    ] {
+        let text = english_page(
+            &first.program,
+            &format!("```trace\n{bad}\n```\n```status\n0\n```\n"),
+        );
+        assert!(examples("page", &text).is_err(), "{bad}");
+    }
+}
+
+#[test]
+fn a_trace_waits_for_both_streams_at_each_turn_and_closes_the_input() {
+    let program = "Ask \"Name?\" and call the answer the name.\nSay the name on standard error.\nAsk \"Day?\" and call the answer the day.\nRead the rest of the input and call it the message.\nSay the day followed by the message.\n";
+    let trace = "```trace\nout Name?\nin Bo\nerr Bo\nout Day?\nin Monday\nout Monday\n```\n```status\n0\n```\n";
+    let example = first_example(&english_page(program, trace));
+    assert_eq!(example.trace[1].stdout_before, b"Name?\nDay?\n".len());
+    assert_eq!(example.trace[1].stderr_before, b"Bo\n".len());
+    assert_eq!(english_gate(&example, LIMITS), Vec::<String>::new());
+    for bad in [
+        trace.replace("err Bo", "out Bo"),
+        trace.replace("out Day?", "out Day?\nout Time?"),
+    ] {
+        let wrong = first_example(&english_page(program, &bad));
+        let limits = Limits {
+            time: Duration::from_secs(1),
+            ..LIMITS
+        };
+        let folder = Fresh::new().unwrap();
+        let problem = run_example(&wrong, folder.folder(), limits).unwrap_err();
+        assert!(problem.contains("trace"), "{problem}");
+    }
+}
+
+#[test]
+fn the_scores_file_follows_the_working_folder_even_when_the_source_has_one() {
+    let chapter = english_chapter("10-files");
+    let (given, missing) = (&chapter[1], &chapter[2]);
+    assert_eq!(given.program, missing.program);
+    let source = Fresh::new().unwrap();
+    let elsewhere = Fresh::new().unwrap();
+    place_example(given, source.folder()).unwrap();
+    let build = written_or(given, "build");
+    let built = run_in(source.folder(), pappaya(), &build, None, LIMITS).unwrap();
+    assert_eq!(built.ending, Ending::Exited(Some(0)));
+    let binary = binary_name(&build);
+    let left = left_in(source.folder(), &given_folder(given), LIMITS.files).unwrap();
+    launchable(given, source.folder(), &binary, &left).unwrap();
+    assert!(source.folder().join("scores.txt").is_file());
+    let program = command::colourless(Command::new(source.folder().join(binary)));
+    let ran = run_in(elsewhere.folder(), program, &[], None, LIMITS).unwrap();
+    let mut wanted = wanted_of(missing);
+    wanted.folder.clear();
+    let after = left_in(elsewhere.folder(), Reading::Everything, LIMITS.files).unwrap();
+    assert_eq!(
+        differences(&wanted, &ran, &after, LIMITS),
+        Vec::<String>::new()
+    );
+    source.untouched().unwrap();
+    elsewhere.untouched().unwrap();
 }

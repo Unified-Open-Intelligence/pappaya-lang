@@ -180,8 +180,8 @@ fn corpus_and_inputs_are_accounted_for() {
             changed_diagnostics += explain_edits::check_sample(&sample);
         }
     }
-    assert_eq!(aborts, 10);
-    assert_eq!(changed_diagnostics, 10);
+    assert_eq!(aborts, 12);
+    assert_eq!(changed_diagnostics, 14);
 }
 
 #[test]

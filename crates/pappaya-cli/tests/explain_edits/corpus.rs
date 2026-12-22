@@ -198,7 +198,7 @@ fn guide(out: &mut Vec<Sample>) {
             });
         }
     }
-    assert_eq!(counts, [21, 20, 78, 5, 14]);
+    assert_eq!(counts, [41, 20, 78, 12, 14]);
 }
 
 pub fn corpus() -> Vec<Sample> {
