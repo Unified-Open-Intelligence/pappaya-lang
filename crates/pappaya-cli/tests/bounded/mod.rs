@@ -14,25 +14,58 @@ pub fn started(command: &mut Command) -> Child {
     command.spawn().expect("the child starts")
 }
 
-pub fn output(mut child: Child) -> Output {
+pub struct IdleLimit {
+    last_progress: Instant,
+    timeout: Duration,
+    most_completed: usize,
+}
+
+impl IdleLimit {
+    pub fn new(start: Instant, timeout: Duration) -> Self {
+        Self {
+            last_progress: start,
+            timeout,
+            most_completed: 0,
+        }
+    }
+
+    pub fn expired(&mut self, now: Instant, completed: usize) -> bool {
+        if completed > self.most_completed {
+            self.most_completed = completed;
+            self.last_progress = now;
+        }
+        now.duration_since(self.last_progress) >= self.timeout
+    }
+}
+
+pub fn output(child: Child) -> Output {
+    output_with_progress(child, HANG_BOUND, || 0)
+}
+
+pub fn output_with_progress(
+    mut child: Child,
+    timeout: Duration,
+    completed: impl Fn() -> usize,
+) -> Output {
     let stdout = drained(child.stdout.take());
     let stderr = drained(child.stderr.take());
-    let deadline = Instant::now() + HANG_BOUND;
-    let mut status = None;
-    while status.is_none() || !stdout.is_finished() || !stderr.is_finished() {
-        if status.is_none() {
-            status = child.try_wait().expect("the child can be waited for");
+    let mut limit = IdleLimit::new(Instant::now(), timeout);
+    loop {
+        if let Some(status) = child.try_wait().expect("the child can be waited for")
+            && stdout.is_finished()
+            && stderr.is_finished()
+        {
+            return Output {
+                status,
+                stdout: stdout.join().expect("standard output is read"),
+                stderr: stderr.join().expect("standard error is read"),
+            };
         }
-        if Instant::now() > deadline {
+        if limit.expired(Instant::now(), completed()) {
             stop(&mut child);
-            panic!("the child or its output was still open after {HANG_BOUND:?}");
+            panic!("the child or its output made no progress for {timeout:?}");
         }
         thread::sleep(POLL);
-    }
-    Output {
-        status: status.expect("the child has ended"),
-        stdout: stdout.join().expect("standard output is read"),
-        stderr: stderr.join().expect("standard error is read"),
     }
 }
 
