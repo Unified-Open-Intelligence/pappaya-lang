@@ -59,21 +59,14 @@ impl Usage {
                 self.expr(condition);
                 self.block(flow, body);
             }
-            Stmt::For { item, list, body } => {
+            Stmt::For { list, body, .. } => {
                 self.expr(list);
-                if let Some(body) = flow.loop_body(*item, list, body) {
-                    self.block(flow, body);
-                }
+                self.block(flow, body);
             }
             Stmt::Match { scrutinee, cases } => {
                 self.expr(scrutinee);
                 for case in flow.reachable(scrutinee, cases) {
-                    match flow.never_bound(&case.pattern) {
-                        Some(local) => {
-                            self.named.insert(local);
-                        }
-                        None => self.block(flow, &case.body),
-                    }
+                    self.block(flow, &case.body);
                 }
             }
             Stmt::Expr(expr) => self.expr(expr),

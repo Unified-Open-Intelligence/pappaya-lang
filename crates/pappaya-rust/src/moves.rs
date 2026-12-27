@@ -139,10 +139,7 @@ impl Walk<'_, '_, '_> {
             }
             Stmt::While { condition, body } => self.repeated(condition, body, after),
             Stmt::For { item, list, body } => {
-                let looped = match self.flow.loop_body(*item, list, body) {
-                    Some(body) => self.looped(*item, body, after),
-                    None => after.clone(),
-                };
+                let looped = self.looped(*item, body, after);
                 self.unit(&Mentions::of(list), &looped, None)
             }
             Stmt::Match { scrutinee, cases } => {
@@ -202,14 +199,8 @@ impl Walk<'_, '_, '_> {
     }
 
     fn arms(&mut self, scrutinee: &Expr, cases: &[Case], after: &Live) -> Live {
-        if self.flow.diverges(scrutinee) {
-            return after.clone();
-        }
         let mut live = Live::new();
         for case in self.flow.reachable(scrutinee, cases) {
-            if self.flow.never_bound(&case.pattern).is_some() {
-                continue;
-            }
             let mut entered = self.block(&case.body, after);
             for bound in binds(&case.pattern) {
                 entered.remove(&bound);
@@ -245,7 +236,6 @@ impl Walk<'_, '_, '_> {
         let wanted_after = stored == Some(local);
         self.owned[local.0]
             && !Types::is_copy(self.flow.ty(read))
-            && self.flow.widened(read).is_none()
             && mentions.counts.get(&local) == Some(&1)
             && needed_after == wanted_after
     }

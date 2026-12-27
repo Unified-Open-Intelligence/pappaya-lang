@@ -8,7 +8,6 @@ use crate::code::{Code, Prec, literal, site};
 use crate::names::rust_name;
 use crate::types::{BOX, Definition, RUNTIME as RT, Types};
 use crate::usage::changes_something;
-use crate::widen::widened;
 
 pub struct IndexTemp {
     name: String,
@@ -97,20 +96,21 @@ fn compare_symbol(compare: pappaya_check::resolved::Compare) -> &'static str {
 
 impl Body<'_, '_> {
     pub fn value(&self, expr: &Expr) -> Code {
-        if let Some(place) = self.place(expr) {
-            if self.moves.moves(expr) {
-                return place;
-            }
+        if matches!(expr.kind, ExprKind::Field { .. } | ExprKind::Index { .. })
+            && let Some(place) = self.place(expr)
+        {
             return self.read(&place, self.flow.ty(expr));
         }
         match &expr.kind {
             ExprKind::Literal(lit) => literal(lit),
-            ExprKind::Local(local) => Code::atom(widened(
-                self.types,
-                &self.local_place(*local).borrowed(),
-                self.flow.slot(*local),
-                self.flow.ty(expr),
-            )),
+            ExprKind::Local(local) => {
+                let place = self.local_place(*local);
+                if self.moves.moves(expr) {
+                    place
+                } else {
+                    self.read(&place, self.flow.ty(expr))
+                }
+            }
             ExprKind::Negate(Number::Int, inner) => Code::atom(format!(
                 "{RT}::neg({}, {})",
                 self.value(inner).text,
@@ -227,9 +227,7 @@ impl Body<'_, '_> {
 
     pub fn place(&self, expr: &Expr) -> Option<Code> {
         match &expr.kind {
-            ExprKind::Local(local) if self.flow.widened(expr).is_none() => {
-                Some(self.local_place(*local))
-            }
+            ExprKind::Local(local) => Some(self.local_place(*local)),
             ExprKind::Field {
                 record,
                 declared,
@@ -351,10 +349,6 @@ impl Body<'_, '_> {
             }
             (Arg::Value(value), _) => self.value(value).text,
         }
-    }
-
-    pub fn never(&self, expr: &Expr) -> String {
-        format!("{RT}::never({});", self.value(expr).text)
     }
 
     pub fn index_temps(&self, place: &Place) -> Vec<IndexTemp> {

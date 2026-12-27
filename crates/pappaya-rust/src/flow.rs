@@ -1,6 +1,4 @@
-use pappaya_check::resolved::{
-    Block, Case, Expr, ExprKind, Lit, LocalId, Pattern, Place, Stmt, Ty,
-};
+use pappaya_check::resolved::{Block, Case, Expr, ExprKind, Lit, Pattern, Place, Stmt, Ty};
 
 use crate::code::pattern_literal;
 use crate::settle::Settled;
@@ -46,22 +44,6 @@ impl<'t, 'p> Flow<'t, 'p> {
         self.settled.ty(expr)
     }
 
-    pub fn slot(&self, local: LocalId) -> &Ty {
-        self.settled.slot(local)
-    }
-
-    pub fn widened<'e>(&'e self, expr: &'e Expr) -> Option<(&'e Ty, &'e Ty)> {
-        let ExprKind::Local(local) = expr.kind else {
-            return None;
-        };
-        let (slot, ty) = (self.settled.slot(local), self.ty(expr));
-        (slot != ty).then_some((slot, ty))
-    }
-
-    pub fn diverges(&self, expr: &Expr) -> bool {
-        *self.ty(expr) == Ty::Unknown
-    }
-
     fn options_of(&self, ty: &Ty) -> Option<usize> {
         match ty {
             Ty::Unit => Some(1),
@@ -72,9 +54,6 @@ impl<'t, 'p> Flow<'t, 'p> {
     }
 
     pub fn reachable<'c>(&self, scrutinee: &Expr, cases: &'c [Case]) -> Vec<&'c Case> {
-        if self.diverges(scrutinee) {
-            return Vec::new();
-        }
         let total = self.options_of(self.ty(scrutinee));
         let mut covered: Vec<CaseKey> = Vec::new();
         let mut kept = Vec::new();
@@ -93,27 +72,6 @@ impl<'t, 'p> Flow<'t, 'p> {
         kept
     }
 
-    fn never_made(&self, local: LocalId) -> bool {
-        *self.settled.slot(local) == Ty::Unknown
-    }
-
-    pub fn loop_body<'b>(&self, item: LocalId, list: &Expr, body: &'b Block) -> Option<&'b Block> {
-        (!self.diverges(list) && !self.never_made(item)).then_some(body)
-    }
-
-    pub fn never_bound(&self, pattern: &Pattern) -> Option<LocalId> {
-        let binds = match pattern {
-            Pattern::Wrapped { bind, .. } => std::slice::from_ref(bind),
-            Pattern::Variant { binds, .. } => binds.as_slice(),
-            Pattern::Wildcard | Pattern::Literal(_) | Pattern::None => &[],
-        };
-        binds
-            .iter()
-            .flatten()
-            .copied()
-            .find(|local| self.never_made(*local))
-    }
-
     pub fn live<'b>(&self, block: &'b Block) -> &'b [Stmt] {
         let end = block
             .iter()
@@ -126,7 +84,6 @@ impl<'t, 'p> Flow<'t, 'p> {
         match statement {
             Stmt::Return { .. } => true,
             Stmt::While { condition, .. } => is_true(condition),
-            Stmt::For { list, .. } => self.diverges(list),
             Stmt::If {
                 arms, otherwise, ..
             } => {
@@ -138,14 +95,12 @@ impl<'t, 'p> Flow<'t, 'p> {
             }
             Stmt::Match { scrutinee, cases } => {
                 let reachable = self.reachable(scrutinee, cases);
-                self.diverges(scrutinee)
-                    || (!reachable.is_empty()
-                        && reachable.iter().all(|case| {
-                            self.never_bound(&case.pattern).is_some()
-                                || self.block_never_falls_through(&case.body)
-                        }))
+                !reachable.is_empty()
+                    && reachable
+                        .iter()
+                        .all(|case| self.block_never_falls_through(&case.body))
             }
-            Stmt::Let { .. } | Stmt::Assign { .. } | Stmt::Expr(_) => false,
+            Stmt::For { .. } | Stmt::Let { .. } | Stmt::Assign { .. } | Stmt::Expr(_) => false,
         }
     }
 

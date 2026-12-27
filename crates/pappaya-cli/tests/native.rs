@@ -1723,6 +1723,69 @@ fn suite_programs() -> BTreeSet<String> {
 }
 
 #[cfg(unix)]
+fn differential_rustc(folder: &Path, root: &Path) -> runtime_cache::Recording {
+    let finish = r#"case "$1" in
+    -vV|--print) exec "$rustc" "$@" ;;
+esac
+cap=missing
+for arg do
+    shift
+    if [ "$cap" = found ]; then
+        [ "$arg" = warn ] || exit 64
+        set -- "$@" -D warnings
+        cap=replaced
+    elif [ "$arg" = --cap-lints ]; then
+        [ "$cap" = missing ] || exit 64
+        cap=found
+    else
+        set -- "$@" "$arg"
+    fi
+done
+[ "$cap" = replaced ] || exit 64
+exec "$rustc" "$@""#;
+    runtime_cache::in_rustup_root(
+        runtime_cache::recording_rustc_finishing(folder, finish),
+        root,
+    )
+}
+
+#[cfg(unix)]
+#[test]
+fn only_the_differential_rejects_warnings_in_both_generated_crates() {
+    let ordinary = Scratch::new();
+    let strict = Scratch::new();
+    let plain = recording_rustup_root(ordinary.dir(), &ordinary.dir().join("root"));
+    let checked = differential_rustc(strict.dir(), &strict.dir().join("root"));
+    let source = strict.dir().join("program with spaces.rs");
+    fs::write(&source, "pub fn main() { let unused_value = 0; }").unwrap();
+    for kind in ["rlib", "bin"] {
+        for (compiler, succeeds) in [(&plain.rustc, true), (&checked.rustc, false)] {
+            let result = Command::new(compiler)
+                .args([
+                    "--crate-name",
+                    "sample",
+                    "--cap-lints",
+                    "warn",
+                    "--crate-type",
+                    kind,
+                ])
+                .arg(&source)
+                .arg("--emit=metadata")
+                .arg("-o")
+                .arg(strict.dir().join("sample.rmeta"))
+                .output()
+                .unwrap();
+            let diagnostic = text(&result.stderr);
+            assert_eq!(result.status.success(), succeeds, "{kind}: {diagnostic}");
+            assert!(
+                diagnostic.contains("unused variable: `unused_value`"),
+                "{diagnostic}"
+            );
+        }
+    }
+}
+
+#[cfg(unix)]
 fn compared_from_cold(
     cases: &[Case],
     scratch: &Scratch,
@@ -1730,7 +1793,7 @@ fn compared_from_cold(
 ) -> (Vec<String>, Vec<String>) {
     let tools = Scratch::new();
     let root = tools.dir().join("rustup-root");
-    let recording = recording_rustup_root(tools.dir(), &root);
+    let recording = differential_rustc(tools.dir(), &root);
     let settings = BuildSettings {
         cache,
         rustup_root: Some(&root),
@@ -1793,18 +1856,14 @@ fn one_runtime_with_its_seal(cache: &Path) {
     );
 }
 
-#[test]
-fn every_program_behaves_the_same_interpreted_and_built() {
-    let scratch = Scratch::new();
-    let cache = scratch.dir().join("cache");
-    fs::create_dir(&cache).expect("a new, empty runtime cache");
+fn differential_cases(scratch: &Scratch) -> Vec<Case> {
     let conformance = conformance_cases();
     let examples = example_cases();
     let grammar_gaps = grammar_gap_cases();
     assert_eq!(grammar_gaps.len(), GRAMMAR_GAP_PROGRAM_COUNT);
-    let guide = guide_cases(&scratch);
-    let edges = edge_cases(&scratch);
-    let english = strict_first_english_cases(&scratch);
+    let guide = guide_cases(scratch);
+    let edges = edge_cases(scratch);
+    let english = strict_first_english_cases(scratch);
     assert_eq!(
         english
             .iter()
@@ -1828,6 +1887,87 @@ fn every_program_behaves_the_same_interpreted_and_built() {
     cases.extend(guide);
     cases.extend(edges);
     cases.extend(english);
+    cases
+}
+
+fn closed_heads(block: &pappaya_check::resolved::Block, name: &str) {
+    use pappaya_check::resolved::Stmt;
+
+    for statement in block {
+        match statement {
+            Stmt::For { list, body, .. } => {
+                closed_type(&list.ty, name);
+                closed_heads(body, name);
+            }
+            Stmt::Match { scrutinee, cases } => {
+                closed_type(&scrutinee.ty, name);
+                for case in cases {
+                    closed_heads(&case.body, name);
+                }
+            }
+            Stmt::While { body, .. } => closed_heads(body, name),
+            Stmt::If {
+                arms, otherwise, ..
+            } => {
+                for (_, body) in arms {
+                    closed_heads(body, name);
+                }
+                closed_heads(otherwise, name);
+            }
+            Stmt::Let { .. } | Stmt::Assign { .. } | Stmt::Return { .. } | Stmt::Expr(_) => {}
+        }
+    }
+}
+
+fn closed_type(ty: &pappaya_check::resolved::Ty, name: &str) {
+    assert!(
+        !ty.has_holes() && !ty.has_failed_part(),
+        "{name} has open type {ty:?}"
+    );
+}
+
+#[test]
+fn accepted_programs_have_closed_bindings_and_loop_and_match_heads() {
+    let scratch = Scratch::new();
+    for case in differential_cases(&scratch) {
+        if case.check == Check::Rejects {
+            continue;
+        }
+        let source_path = case
+            .fixtures
+            .as_deref()
+            .unwrap_or(Path::new(""))
+            .join(&case.shown_as);
+        let text = fs::read_to_string(&source_path).expect("a differential source");
+        let program = if source_path.extension().is_some_and(|ext| ext == "pap") {
+            let file = pappaya_english::SourceFile {
+                name: case.shown_as,
+                text,
+            };
+            pappaya_english::check(&[file])
+                .unwrap_or_else(|_| panic!("{} should check", case.name))
+                .in_strict_code()
+                .program
+        } else {
+            let tree = pappaya_syntax::parse(&text)
+                .unwrap_or_else(|_| panic!("{} should parse", case.name));
+            pappaya_check::check(&tree).unwrap_or_else(|_| panic!("{} should check", case.name))
+        };
+        for function in program.functions() {
+            for variable in &function.variables {
+                closed_type(&variable.ty, &case.name);
+            }
+            closed_heads(&function.body, &case.name);
+        }
+    }
+}
+
+#[test]
+fn every_program_behaves_the_same_interpreted_and_built() {
+    let scratch = Scratch::new();
+    let cache = scratch.dir().join("cache");
+    fs::create_dir(&cache).expect("a new, empty runtime cache");
+    let mut cases = differential_cases(&scratch);
     cases.sort_by_key(|case| case.check == Check::Rejects);
     let (failures, cold_start) = compared_from_cold(&cases, &scratch, &cache);
     assert!(

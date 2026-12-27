@@ -1,8 +1,8 @@
 use std::collections::HashMap;
 
 use pappaya_check::resolved::{
-    Arg, Block, Builtin, Callee, Case, Expr, ExprKind, Function, LocalId, Operation, Pattern,
-    Place, Program, Step, Stmt, Ty, Wrapper,
+    Arg, Block, Builtin, Callee, Expr, ExprKind, Function, LocalId, Operation, Place, Program,
+    Step, Stmt, Ty, Wrapper,
 };
 
 use crate::types::Types;
@@ -35,10 +35,6 @@ impl<'f> Settled<'f> {
 
     pub fn function(&self) -> &'f Function {
         self.function
-    }
-
-    pub fn slot(&self, local: LocalId) -> &'f Ty {
-        &self.function.variables[local.0].ty
     }
 
     pub fn widest(&self) -> usize {
@@ -137,14 +133,12 @@ impl Settler<'_> {
                 self.expr(condition, Some(&Ty::Bool));
                 self.block(body);
             }
-            Stmt::For { item, list, body } => {
-                let slot = Ty::list(self.slot(*item));
-                self.arriving(list, &slot);
+            Stmt::For { list, body, .. } => {
+                self.expr(list, None);
                 self.block(body);
             }
             Stmt::Match { scrutinee, cases } => {
-                let matched = self.matched(cases);
-                self.arriving(scrutinee, &matched);
+                self.expr(scrutinee, None);
                 for case in cases {
                     self.block(&case.body);
                 }
@@ -153,30 +147,6 @@ impl Settler<'_> {
                 self.expr(expr, None);
             }
         }
-    }
-
-    fn matched(&self, cases: &[Case]) -> Ty {
-        cases
-            .iter()
-            .fold(Ty::Unknown, |matched, case| match &case.pattern {
-                Pattern::Wrapped {
-                    wrapper,
-                    bind: Some(local),
-                } => {
-                    let carried = self.slot(*local);
-                    matched.fill(&match wrapper {
-                        Wrapper::Some => Ty::option(carried),
-                        Wrapper::Ok => Ty::result(carried, Ty::Unknown),
-                        Wrapper::Err => Ty::result(Ty::Unknown, carried),
-                    })
-                }
-                _ => matched,
-            })
-    }
-
-    fn arriving(&mut self, expr: &Expr, expected: &Ty) {
-        let arrives = synthesized(expr) != Ty::Unknown;
-        self.expr(expr, arrives.then_some(expected));
     }
 
     fn slot(&self, local: LocalId) -> Ty {
