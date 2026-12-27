@@ -10,7 +10,7 @@ use crate::map::Writer;
 use crate::moves::Moves;
 use crate::names::rust_name;
 use crate::settle::Settled;
-use crate::types::{Definition, RUNTIME as RT, Types};
+use crate::types::{Definition, Types};
 use crate::usage::Usage;
 
 pub struct Local {
@@ -154,21 +154,15 @@ impl<'t, 'p> Body<'t, 'p> {
                 self.block(out, body);
                 out.close("}");
             }
-            Stmt::For { list, .. } if self.flow.diverges(list) => {
-                out.line(&self.never(list));
+            Stmt::For { item, list, body } => {
+                out.open(&format!(
+                    "for {} in {} {{",
+                    self.binding(*item),
+                    self.head(list)
+                ));
+                self.block(out, body);
+                out.close("}");
             }
-            Stmt::For { item, list, body } => match self.flow.loop_body(*item, list, body) {
-                Some(body) => {
-                    out.open(&format!(
-                        "for {} in {} {{",
-                        self.binding(*item),
-                        self.head(list)
-                    ));
-                    self.block(out, body);
-                    out.close("}");
-                }
-                None => out.line(&format!("for _ in {} {{}}", self.head(list))),
-            },
             Stmt::Match { scrutinee, cases } => self.match_statement(out, scrutinee, cases),
             Stmt::Expr(expr) => {
                 let value = self.value(expr).text;
@@ -218,10 +212,6 @@ impl<'t, 'p> Body<'t, 'p> {
     }
 
     fn match_statement(&self, out: &mut Writer, scrutinee: &Expr, cases: &[Case]) {
-        if self.flow.diverges(scrutinee) {
-            out.line(&self.never(scrutinee));
-            return;
-        }
         let ty = self.flow.ty(scrutinee);
         let value = self.value(scrutinee);
         let head = match ty {
@@ -232,11 +222,6 @@ impl<'t, 'p> Body<'t, 'p> {
         for case in self.flow.reachable(scrutinee, cases) {
             out.map_to(Some(case.span));
             let pattern = self.pattern(&case.pattern);
-            if let Some(local) = self.flow.never_bound(&case.pattern) {
-                let name = &self.locals[local.0].name;
-                out.line(&format!("{pattern} => {RT}::never({name}),"));
-                continue;
-            }
             out.open(&format!("{pattern} => {{"));
             for unboxed in self.unboxed(&case.pattern) {
                 out.line(&format!("let {unboxed} = *{unboxed};"));

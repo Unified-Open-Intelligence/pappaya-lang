@@ -14,7 +14,6 @@ mod settle;
 mod types;
 mod usage;
 mod variables;
-mod widen;
 
 use pappaya_check::resolved::Program;
 use pappaya_english::Origins;
