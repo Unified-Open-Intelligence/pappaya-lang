@@ -3,7 +3,6 @@ use std::thread;
 use pappaya_english::{SourceFile, Where, read};
 
 const PAST_THE_LIMIT: usize = 101;
-const MAIN_THREAD_STACK: usize = 8 << 20;
 
 const PLACES: [(&str, &str, usize); 11] = [
     ("a Let", "Say \"ok\".\nLet the xs ({K}) be no value.\n", 2),
@@ -83,9 +82,9 @@ fn refusals_of(files: &[SourceFile]) -> Vec<(&'static str, Option<usize>)> {
 
 fn on_a_main_thread_stack<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> T {
     thread::Builder::new()
-        .stack_size(MAIN_THREAD_STACK)
+        .stack_size(pappaya_fixtures::MAIN_THREAD_STACK)
         .spawn(work)
-        .expect("a thread with the stack the CLI's main thread has")
+        .expect("a thread with the shared test stack")
         .join()
         .expect("the reading finishes")
 }

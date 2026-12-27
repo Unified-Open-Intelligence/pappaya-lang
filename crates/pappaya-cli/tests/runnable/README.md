@@ -1,6 +1,6 @@
 # pappaya-cli/tests/runnable
 
-Shared by `build.rs`, `clean_folder.rs`, `guide.rs` and `text_file_busy.rs` through `mod runnable;`. Cargo does not build a subfolder as a test of its own.
+Shared by `agent_kit.rs`, `agent_kit_writer.rs`, `build.rs`, `clean_folder.rs`, `guide.rs` and `text_file_busy.rs` through `mod runnable;`. Cargo does not build a subfolder as a test of its own.
 
 | File | What it holds |
 |---|---|

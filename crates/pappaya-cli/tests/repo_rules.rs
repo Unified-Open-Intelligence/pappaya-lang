@@ -2430,9 +2430,10 @@ fn entries_named_in_tables(readme: &str) -> Vec<String> {
                 cell.split('`')
                     .skip(1)
                     .step_by(2)
-                    .map(|name| name.trim_end_matches('/').to_string()),
+                    .map(|name| name.trim_end_matches('/').to_string())
+                    .chain(linked_entries(cell))
+                    .collect::<BTreeSet<_>>(),
             );
-            named.extend(linked_entries(cell));
         }
     }
     named
@@ -2518,6 +2519,31 @@ fn every_unsafe_in_the_runtime_has_one_row_in_its_readme() {
 }
 
 #[test]
+fn each_integration_test_is_listed_exactly_once_in_its_readme() {
+    for folder in [
+        "crates/pappaya-bench/tests",
+        "crates/pappaya-cases/tests",
+        "crates/pappaya-check/tests",
+        "crates/pappaya-cli/tests",
+        "crates/pappaya-english/tests",
+        "crates/pappaya-interp/tests",
+        "crates/pappaya-resolved/tests",
+        "crates/pappaya-rt/tests",
+        "crates/pappaya-rust/tests",
+        "crates/pappaya-syntax/tests",
+    ] {
+        let dir = repo_root().join(folder);
+        let readme = fs::read_to_string(dir.join("README.md")).unwrap();
+        let mut listed = entries_named_in_tables(&readme);
+        listed.retain(|name| name.ends_with(".rs"));
+        listed.sort();
+        let mut tests = entries(&dir);
+        tests.retain(|name| name.ends_with(".rs"));
+        assert_eq!(listed, tests, "{folder}/README.md");
+    }
+}
+
+#[test]
 fn every_readme_names_only_entries_that_exist() {
     let mut problems = Vec::new();
     for dir in governed_dirs() {
@@ -2535,6 +2561,12 @@ fn every_readme_names_only_entries_that_exist() {
         }
     }
     assert!(problems.is_empty(), "{}", problems.join("\n"));
+}
+
+#[test]
+fn a_link_label_and_its_target_name_one_entry_per_row() {
+    let readme = "| File | What |\n|---|---|\n| [`a.rs`](a.rs) | x |\n| `a.rs` | y |\n";
+    assert_eq!(entries_named_in_tables(readme), ["a.rs", "a.rs"]);
 }
 
 #[test]

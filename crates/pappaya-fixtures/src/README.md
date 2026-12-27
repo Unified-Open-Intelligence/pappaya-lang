@@ -2,7 +2,7 @@
 
 | Entry | What it holds |
 |---|---|
-| `lib.rs` | Exports the four test modules. |
+| `lib.rs` | Exports the four test modules and the shared 8 MiB thread stack size for deep reader and benchmark tests. |
 | `boundaries.rs` | `programs` lists the expectation files for the [long grammar inputs](../../../spec/english-boundaries/README.md). The CLI, compatibility and reader tests use the same list. |
 | `clutter` | Recognizes local files that Git ignores on a developer’s machine. |
 | `comments` | Finds comment markers outside Pappaya text literals. |
