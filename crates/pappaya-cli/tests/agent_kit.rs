@@ -3,6 +3,7 @@ mod bounded;
 mod command;
 mod guide_examples;
 mod root;
+mod runnable;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;

@@ -485,7 +485,12 @@ pub fn screened(program: &Program) -> Result<(), String> {
     path_problem(&example).map_or(Ok(()), Err)
 }
 
-pub fn finished(mut command: Command, stdin: &str, folder: &Path) -> (Vec<u8>, Vec<u8>, i32) {
+pub fn finished(command: Command, stdin: &str, folder: &Path) -> (Vec<u8>, Vec<u8>, i32) {
+    let mut command = prepared(command, folder);
+    captured(bounded::started(&mut command), stdin)
+}
+
+fn prepared(mut command: Command, folder: &Path) -> Command {
     command
         .current_dir(folder)
         .env("NO_COLOR", "1")
@@ -494,7 +499,10 @@ pub fn finished(mut command: Command, stdin: &str, folder: &Path) -> (Vec<u8>, V
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    let mut child = bounded::started(&mut command);
+    command
+}
+
+fn captured(mut child: std::process::Child, stdin: &str) -> (Vec<u8>, Vec<u8>, i32) {
     let mut input = child.stdin.take().expect("the child's standard input");
     let given = stdin.as_bytes().to_vec();
     let writer = thread::spawn(move || {
@@ -504,6 +512,34 @@ pub fn finished(mut command: Command, stdin: &str, folder: &Path) -> (Vec<u8>, V
     writer.join().expect("standard input is written");
     let status = output.status.code().expect("the run exits with a status");
     (output.stdout, output.stderr, status)
+}
+
+fn start_example(mut command: Command) -> Result<std::process::Child, String> {
+    bounded::try_start(&mut command).map_err(|error| {
+        let tool = Path::new(command.get_program())
+            .file_name()
+            .unwrap_or_default();
+        let args = command.get_args().collect::<Vec<_>>();
+        format!("cannot start {tool:?} with arguments {args:?}: {error}")
+    })
+}
+
+#[test]
+fn a_launch_failure_names_the_example_command_without_the_environment_or_workspace() {
+    let fresh = Fresh::new();
+    let mut missing = Command::new(fresh.folder().join("missing-program"));
+    missing
+        .args(["run", "two words.pap"])
+        .env("FIXTURE", "hidden");
+    let message = start_example(missing).unwrap_err();
+    assert!(
+        message.starts_with(
+            r#"cannot start "missing-program" with arguments ["run", "two words.pap"]: "#
+        ),
+        "{message}"
+    );
+    assert!(!message.contains("hidden"));
+    assert!(!message.contains(fresh.folder().to_str().unwrap()));
 }
 
 pub fn executed(
@@ -516,7 +552,8 @@ pub fn executed(
     let command = match binary {
         Some(built) => {
             let copy = fresh.folder().join(BINARY);
-            fs::copy(built, &copy).map_err(|e| format!("cannot copy the built program: {e}"))?;
+            crate::runnable::copy(built, &copy)
+                .map_err(|e| format!("cannot copy the built program: {e}"))?;
             let mut command = Command::new(copy);
             command.args(&program.args);
             command
@@ -531,7 +568,8 @@ pub fn executed(
     for (name, value) in &program.files {
         fresh.place(name, value.as_bytes());
     }
-    let (stdout, stderr, status) = finished(command, &program.stdin, fresh.folder());
+    let child = start_example(prepared(command, fresh.folder()))?;
+    let (stdout, stderr, status) = captured(child, &program.stdin);
     let mut files = fresh.files()?;
     if files.remove(BINARY).is_some() && binary.is_none() {
         return Err(format!(

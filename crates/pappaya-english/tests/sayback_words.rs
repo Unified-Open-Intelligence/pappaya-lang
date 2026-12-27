@@ -121,7 +121,27 @@ fn an_incomplete_choice_needs_a_checked_completion_with_the_same_readback_so_far
     let full = format!("{source}2. If it is large, say \"L\".\n");
     assert!(grammar(&program, &text).is_err());
     assert!(grammar_with_completion(&program, &text, Some(source)).is_err());
-    assert!(grammar_with_completion(&program, &text, Some(&full)).is_ok());
+    let refused = guide_examples::Example {
+        location: "choices.md:20".into(),
+        language: guide_examples::Language::English,
+        program: source.into(),
+        status: Some(3),
+        ..Default::default()
+    };
+    let mut answers = [guide_examples::Example {
+        location: "choices.md:10".into(),
+        program: full.clone(),
+        status: Some(0),
+        ..refused.clone()
+    }];
+    let completion = chapter_completion(&refused, &answers);
+    assert_eq!(completion, Some(full.as_str()));
+    assert!(grammar_with_completion(&program, &text, completion).is_ok());
+    answers[0].location = "other.md:10".into();
+    assert_eq!(chapter_completion(&refused, &answers), None);
+    answers[0].location = "choices.md:10".into();
+    answers[0].program = full.replace("say", "print");
+    assert_eq!(chapter_completion(&refused, &answers), None);
     assert!(grammar_with_completion(&program, &text, Some(&full.replace("S", "X"))).is_err());
 }
 
@@ -409,6 +429,28 @@ fn examples(dir: &Path, problems: &mut Vec<String>) -> usize {
     count
 }
 
+fn chapter_completion<'a>(
+    example: &guide_examples::Example,
+    programs: &'a [guide_examples::Example],
+) -> Option<&'a str> {
+    if example.status != Some(3) {
+        return None;
+    }
+    let (chapter, _) = example.location.rsplit_once(':')?;
+    programs
+        .iter()
+        .find(|other| {
+            other.language == guide_examples::Language::English
+                && other.status == Some(0)
+                && other
+                    .location
+                    .rsplit_once(':')
+                    .is_some_and(|(page, _)| page == chapter)
+                && other.program.starts_with(&example.program)
+        })
+        .map(|other| other.program.as_str())
+}
+
 #[test]
 fn the_cases_examples_and_guide_read_as_short_english() {
     let mut problems = Vec::new();
@@ -429,15 +471,7 @@ fn the_cases_examples_and_guide_read_as_short_english() {
             match read(&files) {
                 Ok(program) => {
                     guide += 1;
-                    let completion = programs
-                        .iter()
-                        .find(|other| {
-                            example.status == Some(3)
-                                && other.language == guide_examples::Language::English
-                                && other.status == Some(0)
-                                && other.program.starts_with(&example.program)
-                        })
-                        .map(|other| other.program.as_str());
+                    let completion = chapter_completion(example, &programs);
                     record(
                         &example.location,
                         program,

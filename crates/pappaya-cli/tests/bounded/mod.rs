@@ -9,9 +9,13 @@ pub const HANG_BOUND: Duration = Duration::from_secs(60);
 const POLL: Duration = Duration::from_millis(10);
 
 pub fn started(command: &mut Command) -> Child {
+    try_start(command).expect("the child starts")
+}
+
+pub fn try_start(command: &mut Command) -> std::io::Result<Child> {
     #[cfg(unix)]
     command.process_group(0);
-    command.spawn().expect("the child starts")
+    command.spawn()
 }
 
 pub struct IdleLimit {

@@ -12,7 +12,6 @@ use pappaya_syntax::ast::{Block, Expr, ExprKind, Item, Program, Stmt, StmtKind};
 use pappaya_syntax::{MAX_NESTING, parse, render};
 
 const DEPTHS: [usize; 2] = [200, 800];
-const MAIN_THREAD_STACK: usize = 8 << 20;
 const HANG_BOUND: Duration = Duration::from_secs(60);
 const CAPPED_HANG_BOUND: Duration = Duration::from_secs(600);
 const COPIES: usize = 60;
@@ -125,9 +124,9 @@ fn within_the_hang_bound<T: Send + 'static>(work: impl FnOnce() -> T + Send + 's
 fn within<T: Send + 'static>(bound: Duration, work: impl FnOnce() -> T + Send + 'static) -> T {
     let (finished, outcome) = mpsc::channel();
     thread::Builder::new()
-        .stack_size(MAIN_THREAD_STACK)
+        .stack_size(pappaya_fixtures::MAIN_THREAD_STACK)
         .spawn(move || finished.send(work()))
-        .expect("a thread with the stack the CLI's main thread has");
+        .expect("a thread with the shared test stack");
     match outcome.recv_timeout(bound) {
         Ok(value) => value,
         Err(RecvTimeoutError::Timeout) => {

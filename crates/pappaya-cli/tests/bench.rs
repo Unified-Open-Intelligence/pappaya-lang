@@ -898,9 +898,8 @@ fn emitted_clones(path: &str, source: String) -> Option<usize> {
 
 #[test]
 fn every_bench_program_emits_its_exact_number_of_clone_calls() {
-    const MAIN_THREAD_STACK: usize = 8 << 20;
     std::thread::Builder::new()
-        .stack_size(MAIN_THREAD_STACK)
+        .stack_size(pappaya_fixtures::MAIN_THREAD_STACK)
         .spawn(check_bench_clone_counts)
         .expect("a thread with the CLI's stack size")
         .join()

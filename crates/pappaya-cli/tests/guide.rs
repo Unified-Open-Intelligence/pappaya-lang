@@ -3979,15 +3979,28 @@ fn a_trace_waits_for_both_streams_at_each_turn_and_closes_the_input() {
     assert_eq!(example.trace[1].stdout_before, b"Name?\nDay?\n".len());
     assert_eq!(example.trace[1].stderr_before, b"Bo\n".len());
     assert_eq!(english_gate(&example, LIMITS), Vec::<String>::new());
+    let early_error = trace.replace("in Bo\nerr Bo", "err Bo\nin Bo");
+    let early = first_example(&english_page(program, &early_error));
+    assert_eq!(early.stdin, example.stdin);
+    assert_eq!(early.stdout, example.stdout);
+    assert_eq!(early.stderr, example.stderr);
+    assert_eq!(example.trace[0].stderr_before, 0);
+    assert_eq!(early.trace[0].stderr_before, b"Bo\n".len());
+    let limits = Limits {
+        time: Duration::from_secs(1),
+        ..LIMITS
+    };
+    let folder = Fresh::new().unwrap();
+    let problem = run_example(&early, folder.folder(), limits).unwrap_err();
+    assert!(
+        problem.contains("waiting for the trace on stderr before answering (0 of 3 bytes)"),
+        "{problem}"
+    );
     for bad in [
         trace.replace("err Bo", "out Bo"),
         trace.replace("out Day?", "out Day?\nout Time?"),
     ] {
         let wrong = first_example(&english_page(program, &bad));
-        let limits = Limits {
-            time: Duration::from_secs(1),
-            ..LIMITS
-        };
         let folder = Fresh::new().unwrap();
         let problem = run_example(&wrong, folder.folder(), limits).unwrap_err();
         assert!(problem.contains("trace"), "{problem}");
