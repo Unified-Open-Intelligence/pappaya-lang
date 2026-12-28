@@ -36,7 +36,7 @@ results=$(cargo test --locked --offline -p pappaya-cli --test agent_kit \
 }
 printf '%s\n' "$results"
 for check in "${kit_checks[@]}"; do
-    if [ "$(grep -Fxc "test $check ... ok" <<< "$results")" != 1 ]; then
+    if ! count=$(grep -Fxc "test $check ... ok" <<< "$results") || [ "$count" != 1 ]; then
         printf 'Expected one passing kit check named %s.\n' "$check" >&2
         exit 1
     fi
