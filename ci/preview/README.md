@@ -51,7 +51,7 @@ Both runs print `UOI`.
 bash ci/preview/package.sh target/private-preview
 ```
 
-Use a fresh output path. The builder requires Git, the installed Rust pin, a linker, the standard crates.io archive cache and the tools in the scripts. It checks kit freshness, builds the native target offline with the lockfile and writes seven files plus `manifest`. The first six lines are the format, target, version, full source commit, checkout state and Rust pin. Each following line gives a SHA-256 and a fixed relative filename. Signing would add `manifest.sig`. Keep the trusted installer separate.
+Use a fresh output path. The builder requires Git, the installed Rust pin, a linker, the standard crates.io archive cache and the tools in the scripts. It checks the generated reference against its sources and CLI help, verifies the source list, and checks that the skill gives the reference's byte count and chapter headings. Each named test must pass exactly once. A missing or skipped test stops packaging. The builder then builds the native target offline with the lockfile and writes seven files plus `manifest`. The first six lines are the format, target, version, full source commit, checkout state and Rust pin. Each following line gives a SHA-256 and a fixed relative filename. Signing would add `manifest.sig`. Keep the trusted installer separate.
 
 | File | What it does |
 |---|---|
