@@ -24,8 +24,23 @@ state=clean
 [ -z "$changes" ] || state=modified
 dest=${CARGO_TARGET_DIR:-target}
 
-cargo test --locked --offline -p pappaya-cli --test agent_kit \
-    llms_txt_is_what_its_sources_and_the_built_command_give -- --exact
+kit_checks=(
+    llms_txt_is_what_its_sources_and_the_built_command_give
+    the_sources_are_the_spec_the_english_chapters_and_one_refusal_per_code
+    the_skill_indexes_the_reference_outside_program_blocks
+)
+results=$(cargo test --locked --offline -p pappaya-cli --test agent_kit \
+    -- --exact --format pretty --color never "${kit_checks[@]}") || {
+    printf '%s\n' "$results" >&2
+    exit 1
+}
+printf '%s\n' "$results"
+for check in "${kit_checks[@]}"; do
+    if [ "$(grep -Fxc "test $check ... ok" <<< "$results")" != 1 ]; then
+        printf 'Expected one passing kit check named %s.\n' "$check" >&2
+        exit 1
+    fi
+done
 cargo build --release --locked --offline --target "$target" --target-dir "$dest" -p pappaya-cli --bin pappaya
 
 work=$(mktemp -d "$output.build.XXXXXXXX")
