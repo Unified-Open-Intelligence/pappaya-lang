@@ -507,17 +507,19 @@ fn read_line_drops_only_a_line_ending() {
 }
 
 #[test]
-fn pending_output_is_delivered_before_a_limited_run_stops() {
-    use std::cell::RefCell;
+fn a_buffered_writer_that_fails_later_blames_the_print_it_lost() {
     use std::io;
-    use std::rc::Rc;
 
-    struct Capture(Rc<RefCell<Vec<u8>>>);
+    struct Room(usize);
 
-    impl io::Write for Capture {
+    impl io::Write for Room {
         fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-            self.0.borrow_mut().extend_from_slice(bytes);
-            Ok(bytes.len())
+            if self.0 == 0 {
+                return Err(io::ErrorKind::BrokenPipe.into());
+            }
+            let count = bytes.len().min(self.0);
+            self.0 -= count;
+            Ok(count)
         }
 
         fn flush(&mut self) -> io::Result<()> {
@@ -525,21 +527,16 @@ fn pending_output_is_delivered_before_a_limited_run_stops() {
         }
     }
 
-    let program = checked(r#"function main(out: Stdout) { print(out, "ready"); while true {} }"#);
-    let captured = Rc::new(RefCell::new(Vec::new()));
+    let program =
+        checked("function main(out: Stdout) {\n    print(out, \"a\");\n    print(out, \"b\");\n}");
     let mut host = pappaya_interp::SystemHost::with_streams(
         vec![],
         io::empty(),
-        Capture(captured.clone()),
+        io::BufWriter::with_capacity(64, Room(2)),
         io::sink(),
     );
-    for repeat in 1..=2 {
-        assert_eq!(
-            run_main_limited(&program, &mut host, 40),
-            Err(Stopped::OutOfSteps)
-        );
-        assert_eq!(*captured.borrow(), b"ready\n".repeat(repeat));
-    }
+    let abort = aborted(run_main(&program, &mut host).unwrap_err());
+    assert_eq!((abort.span.line, abort.span.col), (3, 5));
 }
 
 #[test]

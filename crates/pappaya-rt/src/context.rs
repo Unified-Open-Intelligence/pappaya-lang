@@ -5,10 +5,10 @@ use std::thread::JoinHandle;
 
 use crate::abort::{Reason, Site, Source, abort, remember, sentence_site};
 use crate::diagnostics;
-use crate::io::{Output, Stderr, Stdout, before_other_handle};
+use crate::io::{Output, Stderr, Stdout, deliver_or_abort};
 use crate::list::List;
 use crate::show::Show;
-use crate::streams::{standard_error, standard_input};
+use crate::streams::{DeliverOnPanic, standard_error, standard_input};
 
 pub const MAX_CALL_DEPTH: usize = 10_000;
 pub const EXIT_SUCCESS: u8 = 0;
@@ -69,6 +69,7 @@ fn too_deep_at(span: [u32; 4], written_by: Option<NonZeroU32>) -> ! {
 }
 
 fn started(main: fn(&mut Cx<'_>) -> u8) -> u8 {
+    let _deliver = DeliverOnPanic;
     let mut shared = Shared {
         arguments: read_arguments(),
         input: standard_input(),
@@ -77,7 +78,7 @@ fn started(main: fn(&mut Cx<'_>) -> u8) -> u8 {
         depth: 0,
         shared: &mut shared,
     });
-    before_other_handle();
+    deliver_or_abort();
     result
 }
 
@@ -167,13 +168,13 @@ fn final_write(stream: impl Output, text: &str, at: Site) {
 }
 
 pub fn finish_value<T: Show>(value: &T, at: Site) -> u8 {
-    before_other_handle();
+    deliver_or_abort();
     write_unless_unit(value, at);
     EXIT_SUCCESS
 }
 
 pub fn finish_result<T: Show, E: Show>(value: &Result<T, E>, at: Site) -> u8 {
-    before_other_handle();
+    deliver_or_abort();
     match value {
         Ok(carried) => {
             write_unless_unit(carried, at);

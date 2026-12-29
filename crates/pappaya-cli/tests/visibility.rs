@@ -43,6 +43,69 @@ const DELIVERED: &[u8] = b"first\n";
 const FILE_SIZE_LIMIT: u64 = 4096;
 const LATER_PRINT: &str = "print(out, \"second\")";
 const UNWRITABLE_REPORT_CASE: &str = "r19-exit/abort-report-cannot-be-written";
+const MANY_PRINTS: &str = "here/many-prints";
+const BUFFER_BYTES: usize = 8192;
+const QUIET: Duration = Duration::from_millis(500);
+const TEXT_PROMPT: &str = "here/prompt-before-text";
+const RENAME: &str = "here/output-before-rename";
+const DEEP_PRINT: &str = "here/print-at-the-depth-limit";
+const PROGRAMS: [(&str, &str); 4] = [
+    (
+        MANY_PRINTS,
+        "function main(out: Stdout) {
+    var n = 0;
+    while n < 5000 {
+        print(out, \"x\");
+        n = n + 1;
+    }
+    while true {
+    }
+}
+",
+    ),
+    (
+        TEXT_PROMPT,
+        "function main(input: Stdin, out: Stdout) {
+    write(out, \"name? \");
+    match read_all(input) {
+        Ok(all) => {
+            write(out, all);
+        }
+        Err(_) => {
+        }
+    }
+}
+",
+    ),
+    (
+        RENAME,
+        "function main(out: Stdout, fs: Fs) {
+    print(out, \"lost\");
+    match rename_file(fs, \"from.txt\", \"to.txt\") {
+        Ok(_) => {
+        }
+        Err(_) => {
+        }
+    }
+}
+",
+    ),
+    (
+        DEEP_PRINT,
+        "function down(n: Int, out: Stdout) {
+    if n == 1 {
+        print(out, to_string(7));
+    } else {
+        down(n - 1, out);
+    }
+}
+
+function main(out: Stdout) {
+    down(9999, out);
+}
+",
+    ),
+];
 
 struct Visible {
     case: &'static str,
@@ -323,6 +386,9 @@ fn ending(header: &Header) -> Ending {
 }
 
 fn source(case: &str) -> String {
+    if let Some((_, program)) = PROGRAMS.iter().find(|(name, _)| *name == case) {
+        return program.to_string();
+    }
     let file = repo_root()
         .join("conformance")
         .join(case)
@@ -811,6 +877,101 @@ fn each_file_operation_waits_for_the_output_before_it_in_both_engines() {
             &ending(&header),
             engine,
         );
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn a_pipe_gets_whole_buffers_while_the_program_computes_in_both_engines() {
+    let scratch = Scratch::new();
+    for (run, engine) in engines(MANY_PRINTS, &scratch).iter().enumerate() {
+        let (_, mut command) = launched(engine, MANY_PRINTS, &scratch, &format!("many-{run}"), &[]);
+        command.stdin(Stdio::null());
+        let reader = one_pipe(&mut command);
+        let mut running = Running::start(command);
+        let mut watched = Watched::new(reader, None);
+        watched.arrived(&b"x\n".repeat(BUFFER_BYTES / 2), GATE_BOUND);
+        let more = watched.chunks.recv_timeout(QUIET);
+        assert!(
+            matches!(more, Err(RecvTimeoutError::Timeout)),
+            "{} wrote past its buffer: {more:?}",
+            engine.name()
+        );
+        assert!(running.is_running(), "under {}", engine.name());
+    }
+}
+
+#[test]
+fn a_prompt_arrives_before_the_whole_input_is_read_in_both_engines() {
+    let scratch = Scratch::new();
+    for (run, engine) in engines(TEXT_PROMPT, &scratch).iter().enumerate() {
+        let (_, mut command) = launched(engine, TEXT_PROMPT, &scratch, &format!("text-{run}"), &[]);
+        command.stdin(Stdio::piped());
+        let reader = one_pipe(&mut command);
+        let deadline = Instant::now() + RUN_BOUND;
+        let mut running = Running::start(command);
+        let mut watched = Watched::new(reader, None);
+        let mut input = running.input();
+        watched.arrived(PROMPT, GATE_BOUND);
+        input.write_all(b"Ada\nLin").expect("the text is written");
+        drop(input);
+        watched.until_closed(deadline);
+        assert_eq!(running.ended_by(deadline).code(), Some(0));
+        assert_eq!(
+            text(&watched.bytes),
+            "name? Ada\nLin",
+            "under {}",
+            engine.name()
+        );
+    }
+}
+
+#[test]
+fn a_refused_print_stops_the_program_before_a_rename_in_both_engines() {
+    let scratch = Scratch::new();
+    let (line, col) = place_of(RENAME, UNDELIVERED_PRINT);
+    let ending = Ending {
+        status: ABORT_STATUS,
+        report: Some(Report {
+            code: "R0005".to_string(),
+            line,
+            col,
+        }),
+    };
+    for (run, engine) in engines(RENAME, &scratch).iter().enumerate() {
+        let (folder, mut command) =
+            launched(engine, RENAME, &scratch, &format!("rename-{run}"), &[]);
+        fs::write(folder.join("from.txt"), "kept").expect("the file to rename");
+        let (reader, writer) = io::pipe().expect("a pipe");
+        command
+            .stdin(Stdio::null())
+            .stdout(refusing(&folder))
+            .stderr(Stdio::from(writer));
+        let seen = ran(command, reader, None);
+        held_to(&seen, RENAME, b"", &ending, engine);
+        assert!(folder.join("from.txt").exists(), "under {}", engine.name());
+        assert!(!folder.join("to.txt").exists(), "under {}", engine.name());
+    }
+}
+
+#[test]
+fn a_print_at_the_depth_limit_stops_at_its_conversion_in_both_engines() {
+    let scratch = Scratch::new();
+    let (line, col) = place_of(DEEP_PRINT, "to_string(7)");
+    let ending = Ending {
+        status: ABORT_STATUS,
+        report: Some(Report {
+            code: "R0004".to_string(),
+            line,
+            col,
+        }),
+    };
+    for (run, engine) in engines(DEEP_PRINT, &scratch).iter().enumerate() {
+        let (_, mut command) = launched(engine, DEEP_PRINT, &scratch, &format!("deep-{run}"), &[]);
+        command.stdin(Stdio::null());
+        let reader = one_pipe(&mut command);
+        let seen = ran(command, reader, None);
+        held_to(&seen, DEEP_PRINT, b"", &ending, engine);
     }
 }
 

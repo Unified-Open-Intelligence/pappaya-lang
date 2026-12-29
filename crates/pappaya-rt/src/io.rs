@@ -27,7 +27,7 @@ pub trait Output: Copy {
     fn send(self, text: &str) -> io::Result<()>;
 
     fn send_at(self, text: &str, line: bool, at: Site) {
-        before_other_handle();
+        deliver_or_abort();
         let sent = if line {
             self.send(&format!("{text}\n"))
         } else {
@@ -135,7 +135,7 @@ fn without_line_ending(line: &str) -> &str {
 
 pub fn read_line(_input: Stdin, at: Site, cx: &mut Cx) -> Result<Option<String>, IoError> {
     cx.check_depth(at);
-    before_other_handle();
+    deliver_or_abort();
     let mut bytes = Vec::new();
     cx.input()
         .read_until(b'\n', &mut bytes)
@@ -149,7 +149,7 @@ pub fn read_line(_input: Stdin, at: Site, cx: &mut Cx) -> Result<Option<String>,
 
 pub fn read_all(_input: Stdin, at: Site, cx: &mut Cx) -> Result<String, IoError> {
     cx.check_depth(at);
-    before_other_handle();
+    deliver_or_abort();
     let mut bytes = Vec::new();
     cx.input()
         .read_to_end(&mut bytes)
@@ -157,7 +157,7 @@ pub fn read_all(_input: Stdin, at: Site, cx: &mut Cx) -> Result<String, IoError>
     text(bytes, STANDARD_INPUT)
 }
 
-pub(crate) fn before_other_handle() {
+pub(crate) fn deliver_or_abort() {
     if let Err(at) = deliver_stdout() {
         abort(
             at,
@@ -194,7 +194,7 @@ pub fn write<O: Output>(output: O, text: &str, at: Site, cx: &mut Cx) {
 
 pub fn read_file(_fs: Fs, path: &str, at: Site, cx: &mut Cx) -> Result<String, IoError> {
     cx.check_depth(at);
-    before_other_handle();
+    deliver_or_abort();
     let bytes = fs::read(path).map_err(|error| failure(&error, path))?;
     text(bytes, path)
 }
@@ -207,7 +207,7 @@ pub fn write_file(
     cx: &mut Cx,
 ) -> Result<(), IoError> {
     cx.check_depth(at);
-    before_other_handle();
+    deliver_or_abort();
     fs::write(path, contents).map_err(|error| failure(&error, path))
 }
 
@@ -228,7 +228,7 @@ pub type MoveRefusal = (MoveFailure, RenamePath);
 
 pub fn rename_file(_fs: Fs, from: &str, to: &str, at: Site, cx: &mut Cx) -> Result<(), IoError> {
     cx.check_depth(at);
-    before_other_handle();
+    deliver_or_abort();
     move_file(Path::new(from), Path::new(to)).map_err(|(failure, named)| {
         let blamed = match named {
             RenamePath::From => from,

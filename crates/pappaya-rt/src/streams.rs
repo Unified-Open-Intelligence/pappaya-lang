@@ -95,15 +95,15 @@ const OUTPUT_BYTES: usize = 8 * 1024;
 pub struct PendingOutput<S> {
     bytes: Vec<u8>,
     starts: Vec<(usize, S)>,
-    terminal: bool,
+    immediate: bool,
 }
 
 impl<S: Copy + Eq> PendingOutput<S> {
-    pub fn new(terminal: bool) -> Self {
+    pub fn new(immediate: bool) -> Self {
         Self {
             bytes: Vec::new(),
             starts: Vec::new(),
-            terminal,
+            immediate,
         }
     }
 
@@ -141,7 +141,7 @@ impl<S: Copy + Eq> PendingOutput<S> {
         if line {
             self.bytes.push(b'\n');
         }
-        if self.terminal {
+        if self.immediate {
             self.deliver(writer)?;
         }
         Ok(())
@@ -193,8 +193,26 @@ impl<S: Copy + Eq> PendingOutput<S> {
     }
 }
 
+pub fn stdout_is_immediate() -> bool {
+    !cfg!(unix) || io::stdout().is_terminal()
+}
+
 thread_local! {
-    static STDOUT: RefCell<PendingOutput<Site>> = RefCell::new(PendingOutput::new(io::stdout().is_terminal()));
+    static STDOUT: RefCell<PendingOutput<Site>> = RefCell::new(PendingOutput::new(stdout_is_immediate()));
+}
+
+pub(crate) struct DeliverOnPanic;
+
+impl Drop for DeliverOnPanic {
+    fn drop(&mut self) {
+        if std::thread::panicking() {
+            STDOUT.with(|out| {
+                if let Ok(mut out) = out.try_borrow_mut() {
+                    let _ = out.deliver(&mut standard_output());
+                }
+            });
+        }
+    }
 }
 
 pub(crate) fn hold_stdout(text: &str, line: bool, at: Site) -> Result<(), Site> {
@@ -307,6 +325,31 @@ mod tests {
             assert_eq!(pending.deliver(&mut out), Ok(()));
             assert_eq!(out.calls, attempts);
         }
+    }
+
+    #[test]
+    fn a_full_buffer_waits_for_the_next_print() {
+        let half = "x".repeat(OUTPUT_BYTES / 2);
+        let mut pending = PendingOutput::new(false);
+        let mut out = Writer::default();
+        pending.send(&mut out, &half, false, 1).unwrap();
+        pending.send(&mut out, &half, false, 2).unwrap();
+        assert_eq!(out.calls, 0);
+        pending.send(&mut out, "y", false, 3).unwrap();
+        assert_eq!((out.calls, out.bytes.len()), (1, OUTPUT_BYTES));
+        pending.deliver(&mut out).unwrap();
+        assert_eq!(out.calls, 2);
+        assert_eq!(out.bytes, format!("{half}{half}y").as_bytes());
+    }
+
+    #[test]
+    fn an_immediate_stream_gets_every_print_and_blames_its_own_flush() {
+        let mut pending = PendingOutput::new(true);
+        let mut out = Writer::default();
+        pending.send(&mut out, "a", false, 1).unwrap();
+        assert_eq!((out.calls, out.bytes.as_slice()), (1, b"a".as_slice()));
+        out.fail_flush = true;
+        assert_eq!(pending.send(&mut out, "b", false, 2), Err(2));
     }
 
     #[test]

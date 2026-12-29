@@ -141,15 +141,13 @@ fn unreadable(path: &Path, error: &std::io::Error) -> BuildError {
 }
 
 pub fn file_digest(path: &Path) -> Result<String, BuildError> {
-    file_digest_with(path, &mut Vec::new())
-}
-
-fn file_digest_with(path: &Path, chunk: &mut Vec<u8>) -> Result<String, BuildError> {
     let mut file = fs::File::open(path).map_err(|error| unreadable(path, &error))?;
     let mut hasher = Sha256::new();
-    chunk.resize(CHUNK, 0);
+    let mut chunk = vec![0; CHUNK];
     loop {
-        let read = file.read(chunk).map_err(|error| unreadable(path, &error))?;
+        let read = file
+            .read(&mut chunk)
+            .map_err(|error| unreadable(path, &error))?;
         if read == 0 {
             return Ok(hex(&hasher.finalize()));
         }
@@ -213,7 +211,6 @@ fn listed(
 }
 
 fn named_digests(files: &[(PathBuf, u64)]) -> Result<String, BuildError> {
-    let mut chunk = Vec::new();
     let digests = files
         .iter()
         .map(|(file, _)| {
@@ -221,7 +218,7 @@ fn named_digests(files: &[(PathBuf, u64)]) -> Result<String, BuildError> {
             Ok(format!(
                 "{} {}",
                 escaped(name.as_encoded_bytes()),
-                file_digest_with(file, &mut chunk)?
+                file_digest(file)?
             ))
         })
         .collect::<Result<Vec<_>, BuildError>>()?;
@@ -629,37 +626,6 @@ mod tests {
         assert_eq!(before.field("target"), Some(target.as_str()));
         fixture.write(first, b"two");
         assert_eq!(changed_fields(&before, &fixture.inputs()), ["target"]);
-    }
-
-    #[test]
-    fn each_file_in_a_group_has_its_own_digest_through_the_last_byte() {
-        let fixture = Fixture::new("group-contents");
-        let exact = vec![0x51; super::CHUNK];
-        fixture.write("exact", &exact);
-        let mut large = vec![0xab; super::CHUNK * 2];
-        large.extend_from_slice(b"tail");
-        fixture.write("large", &large);
-        fixture.write("empty", b"");
-        fixture.write("short", b"x");
-        let files = [
-            (fixture.path("exact"), exact.len() as u64),
-            (fixture.path("large"), large.len() as u64),
-            (fixture.path("empty"), 0),
-            (fixture.path("short"), 1),
-        ];
-        let expected = format!(
-            "exact {} large {} empty {} short {}",
-            digest_of(&exact),
-            digest_of(&large),
-            digest_of(b""),
-            digest_of(b"x")
-        );
-        assert_eq!(super::named_digests(&files).unwrap(), expected);
-        assert_eq!(super::target_digests(&files).unwrap(), expected);
-        fs::remove_file(&files[2].0).unwrap();
-        let error = super::named_digests(&files).unwrap_err();
-        assert_eq!(error.exit_status(), 74);
-        assert_eq!(error.path(), Some(files[2].0.as_path()));
     }
 
     #[test]

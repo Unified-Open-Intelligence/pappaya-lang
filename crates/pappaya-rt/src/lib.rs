@@ -26,7 +26,7 @@ pub use crate::numbers::{
     abs, add, checked_add, checked_mul, checked_sub, clamp, div, max, min, mul, neg, rem, sub,
 };
 pub use crate::show::{Show, shown};
-pub use crate::streams::PendingOutput;
+pub use crate::streams::{PendingOutput, stdout_is_immediate};
 pub use crate::text::{
     chars, concat, contains, get, is_digit, item, item_mut, join, list_length, parse_int, push,
     split, split_words, starts_with, substring, take_item, text_length, to_lower, to_string, trim,

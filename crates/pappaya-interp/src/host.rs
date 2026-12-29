@@ -1,10 +1,10 @@
 use std::fs;
-use std::io::{self, BufRead, IsTerminal, Write};
+use std::io::{self, BufRead, Write};
 use std::path::{Path, PathBuf};
 
 use pappaya_diag::Span;
 use pappaya_resolved::{Handle, IoFailure};
-use pappaya_rt::{MoveFailure, PendingOutput};
+use pappaya_rt::{MoveFailure, PendingOutput, stdout_is_immediate};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Stream {
@@ -197,7 +197,7 @@ impl SystemHost {
             arguments,
             stdin,
             stdout,
-            pending: PendingOutput::new(io::stdout().is_terminal()),
+            pending: PendingOutput::new(stdout_is_immediate()),
             stderr,
             folder: None,
         }
@@ -213,7 +213,7 @@ impl SystemHost {
             arguments,
             stdin: Box::new(stdin),
             stdout: Box::new(stdout),
-            pending: PendingOutput::new(false),
+            pending: PendingOutput::new(true),
             stderr: Box::new(stderr),
             folder: None,
         }

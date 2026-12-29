@@ -1381,8 +1381,10 @@ fn native_json_preserves_overflow_and_call_depth_diagnostics() {
     }
 }
 
+const HELD_AT_THE_PANIC: &str = "held when the worker panicked";
+
 fn native_thread_failure(failure: &str) {
-    use pappaya_rt::{Launch, Source, Stderr, launch_thread, run_with, site, write};
+    use pappaya_rt::{Launch, Source, Stderr, Stdout, launch_thread, run_with, site, write};
     use std::process::ExitCode;
     use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -1406,6 +1408,7 @@ fn native_thread_failure(failure: &str) {
     };
     let result = run_with(launch, source, &mut std::io::stderr(), |cx| {
         write(Stderr, "prior output", site(1, 1, 1, 2), cx);
+        write(Stdout, HELD_AT_THE_PANIC, site(1, 1, 1, 2), cx);
         panic!("worker panic must stay out of the stream")
     });
     assert_eq!(result, ExitCode::from(status));
@@ -1446,6 +1449,10 @@ fn native_json_reports_launch_failure_and_worker_panic_without_raw_text() {
                     .contains("thread unavailable")
             );
         } else {
+            assert!(
+                String::from_utf8_lossy(&output.stdout).contains(HELD_AT_THE_PANIC),
+                "{output:?}"
+            );
             assert_eq!(
                 records,
                 [
