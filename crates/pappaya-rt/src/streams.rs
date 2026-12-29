@@ -238,7 +238,8 @@ mod tests {
         calls: usize,
         remaining: Option<usize>,
         interrupt: bool,
-        fail_flush: bool,
+        flushes: usize,
+        fail_flush: Option<io::ErrorKind>,
     }
 
     impl Write for Writer {
@@ -258,10 +259,11 @@ mod tests {
         }
 
         fn flush(&mut self) -> io::Result<()> {
-            if self.fail_flush {
-                return Err(io::ErrorKind::BrokenPipe.into());
+            self.flushes += 1;
+            match self.fail_flush.take() {
+                Some(kind) => Err(kind.into()),
+                None => Ok(()),
             }
-            Ok(())
         }
     }
 
@@ -348,8 +350,19 @@ mod tests {
         let mut out = Writer::default();
         pending.send(&mut out, "a", false, 1).unwrap();
         assert_eq!((out.calls, out.bytes.as_slice()), (1, b"a".as_slice()));
-        out.fail_flush = true;
+        out.fail_flush = Some(io::ErrorKind::BrokenPipe);
         assert_eq!(pending.send(&mut out, "b", false, 2), Err(2));
+    }
+
+    #[test]
+    fn an_interrupted_flush_is_a_failure_and_is_not_made_again() {
+        let mut pending = PendingOutput::new(true);
+        let mut out = Writer {
+            fail_flush: Some(io::ErrorKind::Interrupted),
+            ..Writer::default()
+        };
+        assert_eq!(pending.send(&mut out, "a", true, 1), Err(1));
+        assert_eq!((out.flushes, out.bytes.as_slice()), (1, b"a\n".as_slice()));
     }
 
     #[test]
@@ -360,7 +373,7 @@ mod tests {
         pending.deliver(&mut out).unwrap();
         pending.send(&mut out, "next", true, 2).unwrap();
         pending.send(&mut out, "last", true, 3).unwrap();
-        out.fail_flush = true;
+        out.fail_flush = Some(io::ErrorKind::BrokenPipe);
         assert_eq!(pending.deliver(&mut out), Err(2));
     }
 

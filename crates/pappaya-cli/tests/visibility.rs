@@ -49,7 +49,17 @@ const QUIET: Duration = Duration::from_millis(500);
 const TEXT_PROMPT: &str = "here/prompt-before-text";
 const RENAME: &str = "here/output-before-rename";
 const DEEP_PRINT: &str = "here/print-at-the-depth-limit";
-const PROGRAMS: [(&str, &str); 4] = [
+const PART_OF_A_LINE: &str = "here/part-of-a-line";
+const PROGRAMS: [(&str, &str); 5] = [
+    (
+        PART_OF_A_LINE,
+        "function main(out: Stdout) {
+    write(out, \"two\");
+    while true {
+    }
+}
+",
+    ),
     (
         MANY_PRINTS,
         "function main(out: Stdout) {
@@ -801,12 +811,13 @@ fn terminal() -> (fs::File, fs::File) {
 #[cfg(unix)]
 fn on_a_terminal(
     engine: &Engine,
+    case: &str,
     scratch: &Scratch,
     folder: &str,
     args: &[&str],
 ) -> (Command, fs::File) {
     let (leader, follower) = terminal();
-    let (_, mut command) = launched(engine, TERMINAL_CASE, scratch, folder, args);
+    let (_, mut command) = launched(engine, case, scratch, folder, args);
     command
         .stdin(Stdio::null())
         .stdout(Stdio::from(follower.try_clone().expect("a second end")))
@@ -819,8 +830,13 @@ fn on_a_terminal(
 fn each_line_reaches_a_terminal_at_its_newline_while_the_program_runs_in_both_engines() {
     let scratch = Scratch::new();
     for (run, engine) in engines(TERMINAL_CASE, &scratch).iter().enumerate() {
-        let (command, leader) =
-            on_a_terminal(engine, &scratch, &format!("waiting-{run}"), &[KEEP_WAITING]);
+        let (command, leader) = on_a_terminal(
+            engine,
+            TERMINAL_CASE,
+            &scratch,
+            &format!("waiting-{run}"),
+            &[KEEP_WAITING],
+        );
         let mut running = Running::start(command);
         let mut watched = Watched::new(leader, Some(libc::EIO));
         watched.arrived(LINES_ON_A_TERMINAL, GATE_BOUND);
@@ -830,13 +846,38 @@ fn each_line_reaches_a_terminal_at_its_newline_while_the_program_runs_in_both_en
             engine.name()
         );
         drop(running);
-        let (command, leader) = on_a_terminal(engine, &scratch, &format!("terminal-{run}"), &[]);
+        let (command, leader) = on_a_terminal(
+            engine,
+            TERMINAL_CASE,
+            &scratch,
+            &format!("terminal-{run}"),
+            &[],
+        );
         let seen = ran(command, leader, Some(libc::EIO));
         let ending = Ending {
             status: 0,
             report: None,
         };
         held_to(&seen, TERMINAL_CASE, ON_A_TERMINAL, &ending, engine);
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn part_of_a_line_reaches_a_terminal_while_the_program_runs_in_both_engines() {
+    let scratch = Scratch::new();
+    for (run, engine) in engines(PART_OF_A_LINE, &scratch).iter().enumerate() {
+        let (command, leader) = on_a_terminal(
+            engine,
+            PART_OF_A_LINE,
+            &scratch,
+            &format!("part-{run}"),
+            &[],
+        );
+        let mut running = Running::start(command);
+        let mut watched = Watched::new(leader, Some(libc::EIO));
+        watched.arrived(b"two", GATE_BOUND);
+        assert!(running.is_running(), "under {}", engine.name());
     }
 }
 
