@@ -12,6 +12,9 @@ refuted = [
 
 commands = [
     { arguments = ["check", "draft.pap"], status = 0, stdout = "" },
+    { arguments = ["explain", "--diff", "draft.pap", "pass.pap"], status = 0, stdout = "- draft.pap:2: 1. If score is more than 50 (50 is not included), say \"pass\".\n+ pass.pap:2: 1. If score is at least 50 (50 is included), say \"pass\".\n" },
+    { arguments = ["explain", "E0100"], status = 0, stdout = "E0100 (R1) type mismatch\nThe expected type and the supplied value disagree. Check where the value comes from and convert it explicitly if needed.\n" },
+    { arguments = ["explain", "--reach", "pass.pap"], status = 0, stdout = "For each score from 49 to 51 (both ends included and worked out once):\n1. If score is at least 50 (50 is included), say \"pass\".\n1. Otherwise, say \"fail\".\n\nOutside access\nThis program can use standard output.\n" },
     { arguments = ["explain", "draft.pap"], status = 0, stdout = '''
 For each score from 49 to 51 (both ends included and worked out once):
 1. If score is more than 50 (50 is not included), say "pass".

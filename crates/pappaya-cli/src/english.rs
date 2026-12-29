@@ -23,7 +23,7 @@ use crate::commands::{
     text_arguments,
 };
 use crate::diagnostics::{self, Form, Object, Range, Stage, named, stopped};
-use crate::output::{exit_once_written, print_stdout, status_once_written, write_stdout};
+use crate::output::{exit_once_written, print_stdout, status_once_written};
 use crate::places::is_pappaya_source;
 use crate::report::{on_one_line, shown, shown_path};
 
@@ -215,26 +215,27 @@ pub fn check_command(files: &[SourceFile], json: bool, form: Form, core: Core<'_
     }
 }
 
-pub fn explain_command(path: &Path, core: Core<'_>) -> ExitCode {
-    let program = match program_files(path, Form::Text) {
-        Ok(program) => program,
-        Err(exit) => return exit,
-    };
-    let said = match pappaya_english::check_all_with(&program.files, core) {
-        Ok(checked) => checked.said_back(),
-        Err(refused) => {
-            return exit_once_written(report(&refused, &mut standard_error()), EXIT_REJECTED);
-        }
-    };
-    let text = if program.folder {
-        file_by_file(&said)
+pub(crate) fn explanation(
+    path: &Path,
+    core: Core<'_>,
+) -> Result<crate::commands::Explanation, ExitCode> {
+    let program = program_files(path, Form::Text)?;
+    let checked = pappaya_english::check_all_with(&program.files, core).map_err(|refused| {
+        exit_once_written(report(&refused, &mut standard_error()), EXIT_REJECTED)
+    })?;
+    let said = checked.said_back();
+    let reading = if program.folder {
+        crate::commands::Reading::Folder(said)
     } else {
-        said.iter().map(|file| said_lines(&file.lines)).collect()
+        crate::commands::Reading::Single(said.iter().map(|file| said_lines(&file.lines)).collect())
     };
-    exit_once_written(write_stdout(&text), EXIT_SUCCESS)
+    Ok(crate::commands::Explanation {
+        reading,
+        inputs: checked.inputs().to_vec(),
+    })
 }
 
-fn file_by_file(said: &[SaidFile]) -> String {
+pub(crate) fn file_by_file(said: &[SaidFile]) -> String {
     said.iter()
         .map(|file| {
             format!(
@@ -247,7 +248,7 @@ fn file_by_file(said: &[SaidFile]) -> String {
         .join("\n")
 }
 
-fn file_label(name: &str) -> String {
+pub(crate) fn file_label(name: &str) -> String {
     let escaped = name.escape_debug().to_string();
     match escaped == name {
         true => escaped,

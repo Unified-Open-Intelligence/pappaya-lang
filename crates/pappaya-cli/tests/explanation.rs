@@ -8,8 +8,10 @@ mod explain_edits;
 mod guide_examples;
 mod root;
 
+use common::{Scratch, text};
 use explain_edits::{Input, Reading, edited_sources};
 use pappaya_interp::Reason;
+use std::process::Output;
 
 const LAST: &str = "Say the item at position 1 in the xs.";
 const SAME_LINE: &str =
@@ -188,4 +190,182 @@ fn corpus_and_inputs_are_accounted_for() {
 #[ignore]
 fn release_candidate_explanation_sweep() {
     explain_edits::sweep();
+}
+
+fn explain_at(scratch: &Scratch, args: &[&str]) -> Output {
+    command::pappaya()
+        .current_dir(scratch.dir())
+        .arg("explain")
+        .args(args)
+        .output()
+        .unwrap()
+}
+
+#[test]
+fn explain_compares_only_changed_readback_lines_and_accepts_layout_edits() {
+    let scratch = Scratch::new();
+    scratch.file("before.pap", "Say 1.\nSay 2.\nSay 3.\n");
+    scratch.file("after.pap", "Say 1.\nSay 4.\nSay 3.\n");
+    let diff = explain_at(&scratch, &["--diff", "before.pap", "after.pap"]);
+    assert_eq!(diff.status.code(), Some(0), "{}", text(&diff.stderr));
+    assert!(diff.stderr.is_empty());
+    assert_eq!(
+        text(&diff.stdout),
+        "- before.pap:2: Say 2.\n+ after.pap:2: Say 4.\n"
+    );
+    scratch.file("after.pap", "Say   1.\n\nSay 2.\nSay 3.\n");
+    let same = explain_at(&scratch, &["--diff", "before.pap", "after.pap"]);
+    assert!(same.status.success() && same.stderr.is_empty() && same.stdout.is_empty());
+    scratch.file("after.pap", "Say the absent.\n");
+    let refused = explain_at(&scratch, &["--diff", "before.pap", "after.pap"]);
+    assert_eq!(refused.status.code(), Some(3));
+    assert!(refused.stdout.is_empty());
+    assert_eq!(refused.stderr, explain_at(&scratch, &["after.pap"]).stderr);
+    let missing = explain_at(&scratch, &["--diff", "before.pap", "absent.pap"]);
+    assert_eq!(missing.status.code(), Some(66));
+    assert!(missing.stdout.is_empty());
+}
+
+#[test]
+fn explain_lists_access_apart_from_program_text_only_on_request() {
+    let scratch = Scratch::new();
+    scratch.file("write.pap", "Say 1.\n");
+    let text_only = explain_at(&scratch, &["write.pap"]);
+    assert_eq!(text(&text_only.stdout), "Say 1.\n");
+    let with_access = explain_at(&scratch, &["--reach", "write.pap"]);
+    assert!(with_access.status.success() && with_access.stderr.is_empty());
+    assert_eq!(
+        text(&with_access.stdout),
+        "Say 1.\n\nOutside access\nThis program can use standard output.\n"
+    );
+    for args in [
+        &["--diff", "write.pap"][..],
+        &["write.pap", "write.pap"],
+        &["--reach", "--diff", "write.pap", "write.pap"],
+    ] {
+        assert_eq!(explain_at(&scratch, args).status.code(), Some(64));
+    }
+}
+
+#[test]
+fn explain_helps_with_each_public_code_and_distinguishes_an_unknown_code() {
+    let scratch = Scratch::new();
+    let core = pappaya_diag::Code::ALL
+        .iter()
+        .map(|code| (code.id(), code.rule(), code.title()));
+    let english = pappaya_english::GCode::ALL
+        .into_iter()
+        .map(|code| (code.id(), code.rule(), code.meaning()));
+    for (id, rule, title) in core.chain(english) {
+        let out = explain_at(&scratch, &[id]);
+        assert!(out.status.success() && out.stderr.is_empty(), "{id}");
+        let output = text(&out.stdout);
+        let (heading, detail) = output.split_once('\n').unwrap();
+        assert_eq!(heading, format!("{id} ({rule}) {title}"));
+        assert!(
+            detail.split_whitespace().count() >= 8 && detail.ends_with(".\n"),
+            "{id}"
+        );
+    }
+    let unknown = explain_at(&scratch, &["E9999"]);
+    assert_eq!(unknown.status.code(), Some(64));
+    assert!(unknown.stdout.is_empty());
+    assert_eq!(
+        text(&unknown.stderr),
+        "pappaya: unknown diagnostic code E9999\n"
+    );
+    scratch.file("E9999/main.pap", "Say 1.\n");
+    let folder = explain_at(&scratch, &["E9999"]);
+    assert!(folder.status.success());
+    assert_eq!(text(&folder.stdout), "File: main.pap\nSay 1.\n");
+}
+
+#[test]
+fn explanation_positions_count_headings_and_restart_in_each_file() {
+    let scratch = Scratch::new();
+    for folder in ["old", "new"] {
+        scratch.file(&format!("{folder}/main.pap"), "Say the x. Say the y.");
+    }
+    scratch.file("old/numbers.pap", "# Values\nThe x is 1. The y is 2.\n");
+    scratch.file("new/numbers.pap", "# Values\n\nThe x is 1.\nThe y is 3.\n");
+    scratch.file("new/empty.pap", "");
+    let diff = explain_at(&scratch, &["--diff", "old", "new"]);
+    assert!(diff.status.success(), "{}", text(&diff.stderr));
+    assert_eq!(
+        text(&diff.stdout),
+        "- old/numbers.pap:3: The y is 2.\n+ new/numbers.pap:3: The y is 3.\n"
+    );
+    scratch.file("old/main.pap", "Say 1. Say 2.\n");
+    scratch.file("one.pap", "Say 1.\nSay 2.\n");
+    let diff = explain_at(&scratch, &["--diff", "one.pap", "old"]);
+    assert!(diff.status.success(), "{}", text(&diff.stderr));
+    assert_eq!(
+        text(&diff.stdout),
+        "+ old/numbers.pap:1: # Values\n+ old/numbers.pap:2: The x is 1.\n+ old/numbers.pap:3: The y is 2.\n"
+    );
+}
+
+#[test]
+fn explanation_positions_follow_changes_to_repeated_lines_and_reflowed_sentences() {
+    let scratch = Scratch::new();
+    scratch.file("a.pap", "# Count\nSay 1. Say 1. Say 3.\n");
+    scratch.file("b.pap", "# Count\n\nSay 1.\nSay 2.\nSay 3.\nSay 4.");
+    let diff = explain_at(&scratch, &["--diff", "a.pap", "b.pap"]);
+    assert!(diff.status.success(), "{}", text(&diff.stderr));
+    assert_eq!(
+        text(&diff.stdout),
+        "- a.pap:3: Say 1.\n+ b.pap:3: Say 2.\n+ b.pap:5: Say 4.\n"
+    );
+}
+
+#[test]
+fn access_is_one_fixed_sentence_for_every_combination_of_inputs() {
+    let scratch = Scratch::new();
+    let options = [
+        ("command arguments", "Let the list be the arguments."),
+        ("standard input", "Read a line and call it the reply."),
+        ("standard output", "Say 1."),
+        ("error output", "Say 2 on standard error."),
+        ("files", r#"Write "hello" to the file "never.txt"."#),
+    ];
+    for mask in 0..32 {
+        let (names, sentences): (Vec<_>, Vec<_>) = options
+            .iter()
+            .copied()
+            .enumerate()
+            .filter_map(|(bit, option)| (mask & (1 << bit) != 0).then_some(option))
+            .unzip();
+        let (source, access) = if names.is_empty() {
+            (
+                "Let the number be 1.".to_string(),
+                "This program asks for no outside access.".to_string(),
+            )
+        } else {
+            (
+                sentences.join("\n"),
+                format!("This program can use {}.", names.join(", ")),
+            )
+        };
+        scratch.file("main.pap", &source);
+        let plain = explain_at(&scratch, &["main.pap"]);
+        let full = explain_at(&scratch, &["--reach", "main.pap"]);
+        assert!(plain.status.success() && full.status.success());
+        assert!(plain.stderr.is_empty() && full.stderr.is_empty());
+        assert_eq!(
+            text(&full.stdout),
+            format!("{}\nOutside access\n{access}\n", text(&plain.stdout))
+        );
+        assert!(access.split_whitespace().count() <= 25);
+        assert!(!scratch.dir().join("never.txt").exists());
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn a_dangling_link_named_like_a_code_stays_a_path() {
+    let scratch = Scratch::new();
+    std::os::unix::fs::symlink("missing.pap", scratch.dir().join("E0100")).unwrap();
+    let out = explain_at(&scratch, &["E0100"]);
+    assert_eq!(out.status.code(), Some(66));
+    assert!(out.stdout.is_empty());
 }

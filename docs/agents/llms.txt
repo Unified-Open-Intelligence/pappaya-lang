@@ -1390,13 +1390,16 @@ Options:
 
 Check a Pappaya program, then say it back in exact English: a `.pap` file with its chapter headings, a folder holding `main.pap` file by file, each under a `File:` line, or a strict `.papx` file without headings. For strict input, exit 3 without printing a program if the English cannot be checked and read back as the same program
 
-Usage: pappaya explain <FILE>
+Usage: pappaya explain [OPTIONS] <FILE_OR_CODE> [OTHER]
 
 Arguments:
-  <FILE>  
+  <FILE_OR_CODE>  Show the checked program or help for a diagnostic code
+  [OTHER]         
 
 Options:
-  -h, --help  Print help
+      --diff   Show removed and added lines of exact English. Count from 1 in each file’s explanation, including chapter headings
+      --reach  List possible outside access under its own heading after the explanation
+  -h, --help   Print help
 
 ## `pappaya fmt --help`
 
