@@ -50,7 +50,21 @@ const TEXT_PROMPT: &str = "here/prompt-before-text";
 const RENAME: &str = "here/output-before-rename";
 const DEEP_PRINT: &str = "here/print-at-the-depth-limit";
 const PART_OF_A_LINE: &str = "here/part-of-a-line";
-const PROGRAMS: [(&str, &str); 5] = [
+const MANY_INTEGERS: &str = "here/many-integers";
+const PROGRAMS: [(&str, &str); 6] = [
+    (
+        MANY_INTEGERS,
+        "function main(out: Stdout) {
+    var n = 0;
+    while n < 5000 {
+        print(out, to_string(7));
+        n = n + 1;
+    }
+    while true {
+    }
+}
+",
+    ),
     (
         PART_OF_A_LINE,
         "function main(out: Stdout) {
@@ -775,6 +789,9 @@ fn the_prompt_arrives_before_the_input_is_written_in_both_engines() {
 }
 
 #[cfg(unix)]
+static NAMING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+#[cfg(unix)]
 fn terminal() -> (fs::File, fs::File) {
     use std::ffi::{CStr, OsStr};
     use std::os::fd::AsRawFd;
@@ -796,6 +813,9 @@ fn terminal() -> (fs::File, fs::File) {
         "the terminal cannot be unlocked: {}",
         io::Error::last_os_error()
     );
+    let naming = NAMING
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
     let name = unsafe { libc::ptsname(fd) };
     assert!(
         !name.is_null(),
@@ -805,6 +825,7 @@ fn terminal() -> (fs::File, fs::File) {
     let follower = PathBuf::from(OsStr::from_bytes(
         unsafe { CStr::from_ptr(name) }.to_bytes(),
     ));
+    drop(naming);
     (leader, opened(&follower))
 }
 
@@ -925,20 +946,22 @@ fn each_file_operation_waits_for_the_output_before_it_in_both_engines() {
 #[test]
 fn a_pipe_gets_whole_buffers_while_the_program_computes_in_both_engines() {
     let scratch = Scratch::new();
-    for (run, engine) in engines(MANY_PRINTS, &scratch).iter().enumerate() {
-        let (_, mut command) = launched(engine, MANY_PRINTS, &scratch, &format!("many-{run}"), &[]);
-        command.stdin(Stdio::null());
-        let reader = one_pipe(&mut command);
-        let mut running = Running::start(command);
-        let mut watched = Watched::new(reader, None);
-        watched.arrived(&b"x\n".repeat(BUFFER_BYTES / 2), GATE_BOUND);
-        let more = watched.chunks.recv_timeout(QUIET);
-        assert!(
-            matches!(more, Err(RecvTimeoutError::Timeout)),
-            "{} wrote past its buffer: {more:?}",
-            engine.name()
-        );
-        assert!(running.is_running(), "under {}", engine.name());
+    for (case, line) in [(MANY_PRINTS, b"x\n"), (MANY_INTEGERS, b"7\n")] {
+        for (run, engine) in engines(case, &scratch).iter().enumerate() {
+            let (_, mut command) = launched(engine, case, &scratch, &format!("many-{run}"), &[]);
+            command.stdin(Stdio::null());
+            let reader = one_pipe(&mut command);
+            let mut running = Running::start(command);
+            let mut watched = Watched::new(reader, None);
+            watched.arrived(&line.repeat(BUFFER_BYTES / line.len()), GATE_BOUND);
+            let more = watched.chunks.recv_timeout(QUIET);
+            assert!(
+                matches!(more, Err(RecvTimeoutError::Timeout)),
+                "{case} under {} wrote past its buffer: {more:?}",
+                engine.name()
+            );
+            assert!(running.is_running(), "{case} under {}", engine.name());
+        }
     }
 }
 

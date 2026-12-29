@@ -88,7 +88,7 @@ pub use descriptors::{standard_error, standard_input, standard_output};
 use std::cell::RefCell;
 use std::io::{self, IsTerminal, Write};
 
-use crate::abort::Site;
+use crate::abort::{Reason, Site, abort};
 
 const OUTPUT_BYTES: usize = 8 * 1024;
 
@@ -122,6 +122,9 @@ impl<S: Copy + Eq> PendingOutput<S> {
     ) -> Result<(), S> {
         let size = bytes.len() + usize::from(line);
         if size == 0 {
+            if self.immediate {
+                writer.flush().map_err(|_| at)?;
+            }
             return Ok(());
         }
         if size > OUTPUT_BYTES - self.bytes.len() {
@@ -205,12 +208,20 @@ pub(crate) struct DeliverOnPanic;
 
 impl Drop for DeliverOnPanic {
     fn drop(&mut self) {
-        if std::thread::panicking() {
-            STDOUT.with(|out| {
-                if let Ok(mut out) = out.try_borrow_mut() {
-                    let _ = out.deliver(&mut standard_output());
-                }
-            });
+        if !std::thread::panicking() {
+            return;
+        }
+        let refused = STDOUT.with(|out| {
+            let mut out = out.try_borrow_mut().ok()?;
+            out.deliver(&mut standard_output()).err()
+        });
+        if let Some(at) = refused {
+            abort(
+                at,
+                Reason::Unwritten {
+                    stream: "standard output",
+                },
+            );
         }
     }
 }
@@ -352,6 +363,18 @@ mod tests {
         assert_eq!((out.calls, out.bytes.as_slice()), (1, b"a".as_slice()));
         out.fail_flush = Some(io::ErrorKind::BrokenPipe);
         assert_eq!(pending.send(&mut out, "b", false, 2), Err(2));
+    }
+
+    #[test]
+    fn an_empty_write_flushes_an_immediate_stream_only() {
+        for (immediate, expected) in [(true, Err(1)), (false, Ok(()))] {
+            let mut pending = PendingOutput::new(immediate);
+            let mut out = Writer {
+                fail_flush: Some(io::ErrorKind::BrokenPipe),
+                ..Writer::default()
+            };
+            assert_eq!(pending.send(&mut out, "", false, 1), expected);
+        }
     }
 
     #[test]

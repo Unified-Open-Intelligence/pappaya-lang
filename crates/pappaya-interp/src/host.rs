@@ -341,3 +341,43 @@ impl Host for MemoryHost {
         Err((IoFailure::Denied, RenamePath::From))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    use pappaya_check::check;
+    use pappaya_syntax::parse;
+
+    use super::*;
+    use crate::{Stopped, run_main_limited};
+
+    struct Capture(Rc<RefCell<Vec<u8>>>);
+
+    impl io::Write for Capture {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            self.0.borrow_mut().extend_from_slice(bytes);
+            Ok(bytes.len())
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn held_output_is_delivered_when_the_step_budget_runs_out() {
+        let source = r#"function main(out: Stdout) { print(out, "ready"); while true {} }"#;
+        let program = check(&parse(source).expect("parses")).expect("checks");
+        let captured = Rc::new(RefCell::new(Vec::new()));
+        let mut host =
+            SystemHost::with_streams(vec![], io::empty(), Capture(captured.clone()), io::sink());
+        host.pending = PendingOutput::new(false);
+        assert_eq!(
+            run_main_limited(&program, &mut host, 40),
+            Err(Stopped::OutOfSteps)
+        );
+        assert_eq!(*captured.borrow(), b"ready\n");
+    }
+}

@@ -55,6 +55,7 @@ impl Output for Stdout {
     }
 
     fn send(self, text: &str) -> io::Result<()> {
+        deliver_stdout().map_err(|_| io::Error::other("an earlier write was refused"))?;
         sent(standard_output(), text)
     }
 

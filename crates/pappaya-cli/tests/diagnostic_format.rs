@@ -1384,7 +1384,9 @@ fn native_json_preserves_overflow_and_call_depth_diagnostics() {
 const HELD_AT_THE_PANIC: &str = "held when the worker panicked";
 
 fn native_thread_failure(failure: &str) {
-    use pappaya_rt::{Launch, Source, Stderr, Stdout, launch_thread, run_with, site, write};
+    use pappaya_rt::{
+        Cx, Launch, Output as _, Source, Stderr, Stdout, launch_thread, run_with, site, write,
+    };
     use std::process::ExitCode;
     use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -1397,7 +1399,8 @@ fn native_thread_failure(failure: &str) {
             |_, _| Err(std::io::Error::other("thread unavailable")),
             EXIT_ABORT,
         ),
-        "internal" => (launch_thread, NATIVE_PANIC_STATUS),
+        "internal" | "refused" => (launch_thread, NATIVE_PANIC_STATUS),
+        "order" => (launch_thread, 0),
         _ => panic!("unexpected test case"),
     };
     let source = Source {
@@ -1406,11 +1409,20 @@ fn native_thread_failure(failure: &str) {
         lines: &[],
         sentences: None,
     };
-    let result = run_with(launch, source, &mut std::io::stderr(), |cx| {
-        write(Stderr, "prior output", site(1, 1, 1, 2), cx);
-        write(Stdout, HELD_AT_THE_PANIC, site(1, 1, 1, 2), cx);
-        panic!("worker panic must stay out of the stream")
-    });
+    let main: fn(&mut Cx<'_>) -> u8 = if failure == "order" {
+        |cx| {
+            write(Stdout, "held, ", site(1, 1, 1, 2), cx);
+            Stdout.send("then sent").expect("an open standard output");
+            0
+        }
+    } else {
+        |cx| {
+            write(Stderr, "prior output", site(1, 1, 1, 2), cx);
+            write(Stdout, HELD_AT_THE_PANIC, site(1, 1, 1, 2), cx);
+            panic!("worker panic must stay out of the stream")
+        }
+    };
+    let result = run_with(launch, source, &mut std::io::stderr(), main);
     assert_eq!(result, ExitCode::from(status));
     if failure == "host" {
         assert!(std::panic::catch_unwind(|| panic!("after the refusal")).is_err());
@@ -1425,18 +1437,43 @@ fn native_json_reports_launch_failure_and_worker_panic_without_raw_text() {
         native_thread_failure(&failure);
         return;
     }
+    let child = |stage: &str| {
+        let mut command = Command::new(std::env::current_exe().expect("this test binary"));
+        command
+            .args([
+                "--exact",
+                "native_json_reports_launch_failure_and_worker_panic_without_raw_text",
+                "--nocapture",
+            ])
+            .env(CHILD, stage)
+            .env(NATIVE_SWITCH, "json")
+            .env("RUST_BACKTRACE", "1");
+        command
+    };
+    let ordered = finished(&mut child("order"));
+    assert!(ordered.status.success(), "{ordered:?}");
+    assert!(
+        String::from_utf8_lossy(&ordered.stdout).contains("held, then sent"),
+        "{ordered:?}"
+    );
+    let refused = bounded::output(bounded::started(
+        child("refused")
+            .stdin(Stdio::null())
+            .stdout(
+                fs::File::open(std::env::current_exe().expect("this test binary"))
+                    .expect("a stream open only for reading"),
+            )
+            .stderr(Stdio::piped()),
+    ));
+    assert_eq!(refused.status.code(), Some(i32::from(EXIT_ABORT)));
+    let reported: Vec<serde_json::Value> = text(&refused.stderr)
+        .lines()
+        .map(|line| serde_json::from_str(line).expect("one record a line"))
+        .collect();
+    assert_eq!(reported[0], output_record("prior output"));
+    assert_eq!(reported[1]["code"], "R0005", "{reported:?}");
     for stage in ["host", "internal"] {
-        let output = finished(
-            Command::new(std::env::current_exe().expect("this test binary"))
-                .args([
-                    "--exact",
-                    "native_json_reports_launch_failure_and_worker_panic_without_raw_text",
-                    "--nocapture",
-                ])
-                .env(CHILD, stage)
-                .env(NATIVE_SWITCH, "json")
-                .env("RUST_BACKTRACE", "1"),
-        );
+        let output = finished(&mut child(stage));
         assert!(output.status.success(), "{output:?}");
         let records = native_records(&output);
         if stage == "host" {
