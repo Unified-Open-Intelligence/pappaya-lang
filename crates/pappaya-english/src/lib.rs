@@ -80,6 +80,10 @@ impl Checked {
         same_program(&self.mapped, program)
     }
 
+    pub fn inputs(&self) -> &[resolved::Input] {
+        self.resolved.inputs()
+    }
+
     pub fn said_back(&self) -> Vec<SaidFile> {
         let divisions = divisions::kinds_of(&self.resolved);
         sayback::said_in_its_files(&self.mapped, &self.text, divisions)

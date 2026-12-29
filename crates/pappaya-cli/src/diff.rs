@@ -146,6 +146,23 @@ pub fn unified(old: &str, new: &str, label: impl AsRef<OsStr>, destination: Dest
     out
 }
 
+pub(crate) fn changes(before: &str, old: &str, after: &str, new: &str) -> String {
+    let old = old.lines().collect::<Vec<_>>();
+    let new = new.lines().collect::<Vec<_>>();
+    let mut output = String::new();
+    let (mut left, mut right) = (1, 1);
+    for edit in edits(&old, &new) {
+        match edit {
+            Edit::Kept(_) => {}
+            Edit::Removed(line) => writeln!(output, "- {before}:{left}: {line}").unwrap(),
+            Edit::Added(line) => writeln!(output, "+ {after}:{right}: {line}").unwrap(),
+        }
+        left += usize::from(edit.in_old());
+        right += usize::from(edit.in_new());
+    }
+    output
+}
+
 fn edits<'a>(old: &[&'a str], new: &[&'a str]) -> Vec<Edit<'a>> {
     let mut edits = Vec::with_capacity(old.len() + new.len());
     compare(old, new, &mut edits);

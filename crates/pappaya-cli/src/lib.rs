@@ -1,3 +1,4 @@
+mod code_help;
 pub mod colour;
 pub mod commands;
 pub mod conformance;
