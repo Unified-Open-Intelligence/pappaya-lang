@@ -19,13 +19,14 @@ pub use crate::context::{
 };
 pub use crate::io::{
     Fs, IoError, MoveFailure, MoveRefusal, Output, RenamePath, Stderr, Stdin, Stdout, move_file,
-    print, read_all, read_file, read_line, rename_file, write, write_file,
+    print, print_int, read_all, read_file, read_line, rename_file, write, write_file,
 };
 pub use crate::list::List;
 pub use crate::numbers::{
     abs, add, checked_add, checked_mul, checked_sub, clamp, div, max, min, mul, neg, rem, sub,
 };
 pub use crate::show::{Show, shown};
+pub use crate::streams::{PendingOutput, stdout_is_immediate};
 pub use crate::text::{
     chars, concat, contains, get, is_digit, item, item_mut, join, list_length, parse_int, push,
     split, split_words, starts_with, substring, take_item, text_length, to_lower, to_string, trim,

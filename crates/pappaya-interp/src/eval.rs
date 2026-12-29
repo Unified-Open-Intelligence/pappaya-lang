@@ -229,8 +229,9 @@ impl<'p, 'h, B: Budget> Interpreter<'p, 'h, B> {
                 }
             })
             .collect();
-        self.call_function(main, arguments, main.span)
-            .map(|(result, _)| result)
+        let result = self.call_function(main, arguments, main.span);
+        crate::io::deliver_stdout(self.host).map_err(|error| Stop::Halt(error.into()))?;
+        result.map(|(value, _)| value)
     }
 
     fn call_function(

@@ -2,8 +2,9 @@ use std::fs;
 use std::io::{self, BufRead, Write};
 use std::path::{Path, PathBuf};
 
+use pappaya_diag::Span;
 use pappaya_resolved::{Handle, IoFailure};
-use pappaya_rt::MoveFailure;
+use pappaya_rt::{MoveFailure, PendingOutput, stdout_is_immediate};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Stream {
@@ -32,6 +33,12 @@ pub trait Host {
     fn read_line(&mut self, input: Handle) -> Result<Option<String>, IoFailure>;
     fn read_all(&mut self, input: Handle) -> Result<String, IoFailure>;
     fn write(&mut self, stream: Stream, text: &str) -> Result<(), Undelivered>;
+    fn write_stdout(&mut self, text: &str, at: Span) -> Result<(), Span> {
+        self.write(Stream::Stdout, text).map_err(|_| at)
+    }
+    fn deliver_stdout(&mut self) -> Result<(), Span> {
+        Ok(())
+    }
     fn read_file(&mut self, fs: Handle, path: &str) -> Result<String, IoFailure>;
     fn write_file(&mut self, fs: Handle, path: &str, text: &str) -> Result<(), IoFailure>;
     fn rename_file(&mut self, fs: Handle, from: &str, to: &str) -> Result<(), RenameFailure>;
@@ -178,6 +185,7 @@ pub struct SystemHost {
     arguments: Vec<String>,
     stdin: Input,
     stdout: Output,
+    pending: PendingOutput<Span>,
     stderr: Output,
     folder: Option<PathBuf>,
 }
@@ -189,6 +197,7 @@ impl SystemHost {
             arguments,
             stdin,
             stdout,
+            pending: PendingOutput::new(stdout_is_immediate()),
             stderr,
             folder: None,
         }
@@ -204,6 +213,7 @@ impl SystemHost {
             arguments,
             stdin: Box::new(stdin),
             stdout: Box::new(stdout),
+            pending: PendingOutput::new(true),
             stderr: Box::new(stderr),
             folder: None,
         }
@@ -258,6 +268,14 @@ impl Host for SystemHost {
             .write_all(text.as_bytes())
             .and_then(|()| output.flush())
             .map_err(|_| Undelivered)
+    }
+
+    fn write_stdout(&mut self, text: &str, at: Span) -> Result<(), Span> {
+        self.pending.send(&mut self.stdout, text, false, at)
+    }
+
+    fn deliver_stdout(&mut self) -> Result<(), Span> {
+        self.pending.deliver(&mut self.stdout)
     }
 
     fn read_file(&mut self, _fs: Handle, path: &str) -> Result<String, IoFailure> {
@@ -321,5 +339,45 @@ impl Host for MemoryHost {
 
     fn rename_file(&mut self, _fs: Handle, _from: &str, _to: &str) -> Result<(), RenameFailure> {
         Err((IoFailure::Denied, RenamePath::From))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    use pappaya_check::check;
+    use pappaya_syntax::parse;
+
+    use super::*;
+    use crate::{Stopped, run_main_limited};
+
+    struct Capture(Rc<RefCell<Vec<u8>>>);
+
+    impl io::Write for Capture {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            self.0.borrow_mut().extend_from_slice(bytes);
+            Ok(bytes.len())
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn held_output_is_delivered_when_the_step_budget_runs_out() {
+        let source = r#"function main(out: Stdout) { print(out, "ready"); while true {} }"#;
+        let program = check(&parse(source).expect("parses")).expect("checks");
+        let captured = Rc::new(RefCell::new(Vec::new()));
+        let mut host =
+            SystemHost::with_streams(vec![], io::empty(), Capture(captured.clone()), io::sink());
+        host.pending = PendingOutput::new(false);
+        assert_eq!(
+            run_main_limited(&program, &mut host, 40),
+            Err(Stopped::OutOfSteps)
+        );
+        assert_eq!(*captured.borrow(), b"ready\n");
     }
 }

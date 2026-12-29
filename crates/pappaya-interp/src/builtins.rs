@@ -378,18 +378,18 @@ pub(crate) fn call_builtin(
             pushed(list.items_mut()?, item.used_up())?;
             Value::Unit
         }
-        (Builtin::ReadLine, [input]) => io.read_line(input.handle_of(Handle::Stdin)?),
-        (Builtin::ReadAll, [input]) => io.read_all(input.handle_of(Handle::Stdin)?),
+        (Builtin::ReadLine, [input]) => io.read_line(input.handle_of(Handle::Stdin)?)?,
+        (Builtin::ReadAll, [input]) => io.read_all(input.handle_of(Handle::Stdin)?)?,
         (Builtin::Print, [stream, text]) => {
             io.write(stream.stream()?, &format!("{}\n", text.text()?), span)?
         }
         (Builtin::Write, [stream, text]) => io.write(stream.stream()?, text.text()?, span)?,
-        (Builtin::ReadFile, [fs, path]) => io.read_file(fs.handle_of(Handle::Fs)?, path.text()?),
+        (Builtin::ReadFile, [fs, path]) => io.read_file(fs.handle_of(Handle::Fs)?, path.text()?)?,
         (Builtin::WriteFile, [fs, path, text]) => {
-            io.write_file(fs.handle_of(Handle::Fs)?, path.text()?, text.text()?)
+            io.write_file(fs.handle_of(Handle::Fs)?, path.text()?, text.text()?)?
         }
         (Builtin::RenameFile, [fs, from, to]) => {
-            io.rename_file(fs.handle_of(Handle::Fs)?, from.text()?, to.text()?)
+            io.rename_file(fs.handle_of(Handle::Fs)?, from.text()?, to.text()?)?
         }
         (builtin, args) => return Err(misapplied(builtin, args.len())),
     };

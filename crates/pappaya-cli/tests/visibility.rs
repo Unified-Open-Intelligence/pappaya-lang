@@ -43,6 +43,93 @@ const DELIVERED: &[u8] = b"first\n";
 const FILE_SIZE_LIMIT: u64 = 4096;
 const LATER_PRINT: &str = "print(out, \"second\")";
 const UNWRITABLE_REPORT_CASE: &str = "r19-exit/abort-report-cannot-be-written";
+const MANY_PRINTS: &str = "here/many-prints";
+const BUFFER_BYTES: usize = 8192;
+const QUIET: Duration = Duration::from_millis(500);
+const TEXT_PROMPT: &str = "here/prompt-before-text";
+const RENAME: &str = "here/output-before-rename";
+const DEEP_PRINT: &str = "here/print-at-the-depth-limit";
+const PART_OF_A_LINE: &str = "here/part-of-a-line";
+const MANY_INTEGERS: &str = "here/many-integers";
+const PROGRAMS: [(&str, &str); 6] = [
+    (
+        MANY_INTEGERS,
+        "function main(out: Stdout) {
+    var n = 0;
+    while n < 5000 {
+        print(out, to_string(7));
+        n = n + 1;
+    }
+    while true {
+    }
+}
+",
+    ),
+    (
+        PART_OF_A_LINE,
+        "function main(out: Stdout) {
+    write(out, \"two\");
+    while true {
+    }
+}
+",
+    ),
+    (
+        MANY_PRINTS,
+        "function main(out: Stdout) {
+    var n = 0;
+    while n < 5000 {
+        print(out, \"x\");
+        n = n + 1;
+    }
+    while true {
+    }
+}
+",
+    ),
+    (
+        TEXT_PROMPT,
+        "function main(input: Stdin, out: Stdout) {
+    write(out, \"name? \");
+    match read_all(input) {
+        Ok(all) => {
+            write(out, all);
+        }
+        Err(_) => {
+        }
+    }
+}
+",
+    ),
+    (
+        RENAME,
+        "function main(out: Stdout, fs: Fs) {
+    print(out, \"lost\");
+    match rename_file(fs, \"from.txt\", \"to.txt\") {
+        Ok(_) => {
+        }
+        Err(_) => {
+        }
+    }
+}
+",
+    ),
+    (
+        DEEP_PRINT,
+        "function down(n: Int, out: Stdout) {
+    if n == 1 {
+        print(out, to_string(7));
+    } else {
+        down(n - 1, out);
+    }
+}
+
+function main(out: Stdout) {
+    down(9999, out);
+}
+",
+    ),
+];
 
 struct Visible {
     case: &'static str,
@@ -323,6 +410,9 @@ fn ending(header: &Header) -> Ending {
 }
 
 fn source(case: &str) -> String {
+    if let Some((_, program)) = PROGRAMS.iter().find(|(name, _)| *name == case) {
+        return program.to_string();
+    }
     let file = repo_root()
         .join("conformance")
         .join(case)
@@ -699,6 +789,9 @@ fn the_prompt_arrives_before_the_input_is_written_in_both_engines() {
 }
 
 #[cfg(unix)]
+static NAMING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+#[cfg(unix)]
 fn terminal() -> (fs::File, fs::File) {
     use std::ffi::{CStr, OsStr};
     use std::os::fd::AsRawFd;
@@ -720,6 +813,9 @@ fn terminal() -> (fs::File, fs::File) {
         "the terminal cannot be unlocked: {}",
         io::Error::last_os_error()
     );
+    let naming = NAMING
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
     let name = unsafe { libc::ptsname(fd) };
     assert!(
         !name.is_null(),
@@ -729,18 +825,20 @@ fn terminal() -> (fs::File, fs::File) {
     let follower = PathBuf::from(OsStr::from_bytes(
         unsafe { CStr::from_ptr(name) }.to_bytes(),
     ));
+    drop(naming);
     (leader, opened(&follower))
 }
 
 #[cfg(unix)]
 fn on_a_terminal(
     engine: &Engine,
+    case: &str,
     scratch: &Scratch,
     folder: &str,
     args: &[&str],
 ) -> (Command, fs::File) {
     let (leader, follower) = terminal();
-    let (_, mut command) = launched(engine, TERMINAL_CASE, scratch, folder, args);
+    let (_, mut command) = launched(engine, case, scratch, folder, args);
     command
         .stdin(Stdio::null())
         .stdout(Stdio::from(follower.try_clone().expect("a second end")))
@@ -753,8 +851,13 @@ fn on_a_terminal(
 fn each_line_reaches_a_terminal_at_its_newline_while_the_program_runs_in_both_engines() {
     let scratch = Scratch::new();
     for (run, engine) in engines(TERMINAL_CASE, &scratch).iter().enumerate() {
-        let (command, leader) =
-            on_a_terminal(engine, &scratch, &format!("waiting-{run}"), &[KEEP_WAITING]);
+        let (command, leader) = on_a_terminal(
+            engine,
+            TERMINAL_CASE,
+            &scratch,
+            &format!("waiting-{run}"),
+            &[KEEP_WAITING],
+        );
         let mut running = Running::start(command);
         let mut watched = Watched::new(leader, Some(libc::EIO));
         watched.arrived(LINES_ON_A_TERMINAL, GATE_BOUND);
@@ -764,13 +867,38 @@ fn each_line_reaches_a_terminal_at_its_newline_while_the_program_runs_in_both_en
             engine.name()
         );
         drop(running);
-        let (command, leader) = on_a_terminal(engine, &scratch, &format!("terminal-{run}"), &[]);
+        let (command, leader) = on_a_terminal(
+            engine,
+            TERMINAL_CASE,
+            &scratch,
+            &format!("terminal-{run}"),
+            &[],
+        );
         let seen = ran(command, leader, Some(libc::EIO));
         let ending = Ending {
             status: 0,
             report: None,
         };
         held_to(&seen, TERMINAL_CASE, ON_A_TERMINAL, &ending, engine);
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn part_of_a_line_reaches_a_terminal_while_the_program_runs_in_both_engines() {
+    let scratch = Scratch::new();
+    for (run, engine) in engines(PART_OF_A_LINE, &scratch).iter().enumerate() {
+        let (command, leader) = on_a_terminal(
+            engine,
+            PART_OF_A_LINE,
+            &scratch,
+            &format!("part-{run}"),
+            &[],
+        );
+        let mut running = Running::start(command);
+        let mut watched = Watched::new(leader, Some(libc::EIO));
+        watched.arrived(b"two", GATE_BOUND);
+        assert!(running.is_running(), "under {}", engine.name());
     }
 }
 
@@ -815,6 +943,103 @@ fn each_file_operation_waits_for_the_output_before_it_in_both_engines() {
 }
 
 #[cfg(unix)]
+#[test]
+fn a_pipe_gets_whole_buffers_while_the_program_computes_in_both_engines() {
+    let scratch = Scratch::new();
+    for (case, line) in [(MANY_PRINTS, b"x\n"), (MANY_INTEGERS, b"7\n")] {
+        for (run, engine) in engines(case, &scratch).iter().enumerate() {
+            let (_, mut command) = launched(engine, case, &scratch, &format!("many-{run}"), &[]);
+            command.stdin(Stdio::null());
+            let reader = one_pipe(&mut command);
+            let mut running = Running::start(command);
+            let mut watched = Watched::new(reader, None);
+            watched.arrived(&line.repeat(BUFFER_BYTES / line.len()), GATE_BOUND);
+            let more = watched.chunks.recv_timeout(QUIET);
+            assert!(
+                matches!(more, Err(RecvTimeoutError::Timeout)),
+                "{case} under {} wrote past its buffer: {more:?}",
+                engine.name()
+            );
+            assert!(running.is_running(), "{case} under {}", engine.name());
+        }
+    }
+}
+
+#[test]
+fn a_prompt_arrives_before_the_whole_input_is_read_in_both_engines() {
+    let scratch = Scratch::new();
+    for (run, engine) in engines(TEXT_PROMPT, &scratch).iter().enumerate() {
+        let (_, mut command) = launched(engine, TEXT_PROMPT, &scratch, &format!("text-{run}"), &[]);
+        command.stdin(Stdio::piped());
+        let reader = one_pipe(&mut command);
+        let deadline = Instant::now() + RUN_BOUND;
+        let mut running = Running::start(command);
+        let mut watched = Watched::new(reader, None);
+        let mut input = running.input();
+        watched.arrived(PROMPT, GATE_BOUND);
+        input.write_all(b"Ada\nLin").expect("the text is written");
+        drop(input);
+        watched.until_closed(deadline);
+        assert_eq!(running.ended_by(deadline).code(), Some(0));
+        assert_eq!(
+            text(&watched.bytes),
+            "name? Ada\nLin",
+            "under {}",
+            engine.name()
+        );
+    }
+}
+
+#[test]
+fn a_refused_print_stops_the_program_before_a_rename_in_both_engines() {
+    let scratch = Scratch::new();
+    let (line, col) = place_of(RENAME, UNDELIVERED_PRINT);
+    let ending = Ending {
+        status: ABORT_STATUS,
+        report: Some(Report {
+            code: "R0005".to_string(),
+            line,
+            col,
+        }),
+    };
+    for (run, engine) in engines(RENAME, &scratch).iter().enumerate() {
+        let (folder, mut command) =
+            launched(engine, RENAME, &scratch, &format!("rename-{run}"), &[]);
+        fs::write(folder.join("from.txt"), "kept").expect("the file to rename");
+        let (reader, writer) = io::pipe().expect("a pipe");
+        command
+            .stdin(Stdio::null())
+            .stdout(refusing(&folder))
+            .stderr(Stdio::from(writer));
+        let seen = ran(command, reader, None);
+        held_to(&seen, RENAME, b"", &ending, engine);
+        assert!(folder.join("from.txt").exists(), "under {}", engine.name());
+        assert!(!folder.join("to.txt").exists(), "under {}", engine.name());
+    }
+}
+
+#[test]
+fn a_print_at_the_depth_limit_stops_at_its_conversion_in_both_engines() {
+    let scratch = Scratch::new();
+    let (line, col) = place_of(DEEP_PRINT, "to_string(7)");
+    let ending = Ending {
+        status: ABORT_STATUS,
+        report: Some(Report {
+            code: "R0004".to_string(),
+            line,
+            col,
+        }),
+    };
+    for (run, engine) in engines(DEEP_PRINT, &scratch).iter().enumerate() {
+        let (_, mut command) = launched(engine, DEEP_PRINT, &scratch, &format!("deep-{run}"), &[]);
+        command.stdin(Stdio::null());
+        let reader = one_pipe(&mut command);
+        let seen = ran(command, reader, None);
+        held_to(&seen, DEEP_PRINT, b"", &ending, engine);
+    }
+}
+
+#[cfg(unix)]
 fn limited(command: &mut Command) {
     use std::os::unix::process::CommandExt;
     let limit = libc::rlimit {
@@ -836,8 +1061,21 @@ fn limited(command: &mut Command) {
 #[cfg(unix)]
 #[test]
 fn a_failed_delivery_after_a_delivered_one_is_reported_at_the_later_print_in_both_engines() {
+    delivered_prefix(LATER_FAILURE_CASE, DELIVERED, LATER_PRINT);
+}
+
+#[cfg(unix)]
+#[test]
+fn a_partial_delivery_of_adjacent_writes_blames_the_first_missing_byte_in_both_engines() {
+    let case = "r18-handles/undelivered-output-at-first-write";
+    delivered_prefix(case, b"a", r#"write(out, "b")"#);
+    delivered_prefix(case, b"ab5", r#"print(out, to_string(sum))"#);
+}
+
+#[cfg(unix)]
+fn delivered_prefix(case: &str, delivered: &[u8], first_missing: &str) {
     let scratch = Scratch::new();
-    let (line, col) = place_of(LATER_FAILURE_CASE, LATER_PRINT);
+    let (line, col) = place_of(case, first_missing);
     let ending = Ending {
         status: ABORT_STATUS,
         report: Some(Report {
@@ -846,23 +1084,16 @@ fn a_failed_delivery_after_a_delivered_one_is_reported_at_the_later_print_in_bot
             col,
         }),
     };
-    let answer = header(LATER_FAILURE_CASE).setup.stdin;
-    let room = usize::try_from(FILE_SIZE_LIMIT).expect("a small limit") - DELIVERED.len();
-    for (run, engine) in engines(LATER_FAILURE_CASE, &scratch).iter().enumerate() {
-        let (folder, mut command) = launched(
-            engine,
-            LATER_FAILURE_CASE,
-            &scratch,
-            &format!("later-{run}"),
-            &[],
-        );
+    let answer = header(case).setup.stdin;
+    let room = usize::try_from(FILE_SIZE_LIMIT).expect("a small limit") - delivered.len();
+    for (run, engine) in engines(case, &scratch).iter().enumerate() {
+        let (folder, mut command) = launched(engine, case, &scratch, &format!("later-{run}"), &[]);
         let kept = folder.with_extension("stdout");
         let mut filled = vec![b'.'; room];
-        fs::write(&kept, &filled).expect("a file filled to just under its limit");
-        let stdout = fs::OpenOptions::new()
-            .append(true)
-            .open(&kept)
-            .expect("the file opened for appending");
+        let mut stdout = fs::File::create(&kept).expect("an output file");
+        stdout
+            .write_all(&filled)
+            .expect("the offset is just under the limit");
         let (reader, writer) = io::pipe().expect("a pipe");
         command
             .stdin(given(&folder, &answer))
@@ -870,12 +1101,12 @@ fn a_failed_delivery_after_a_delivered_one_is_reported_at_the_later_print_in_bot
             .stderr(Stdio::from(writer));
         limited(&mut command);
         let seen = ran(command, reader, None);
-        held_to(&seen, LATER_FAILURE_CASE, b"", &ending, engine);
-        filled.extend(DELIVERED);
+        held_to(&seen, case, b"", &ending, engine);
+        filled.extend(delivered);
         assert_eq!(
             fs::read(&kept).expect("the output file"),
             filled,
-            "under {} the first print is delivered whole",
+            "under {} the delivered prefix is exact",
             engine.name()
         );
     }

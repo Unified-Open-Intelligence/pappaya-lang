@@ -268,6 +268,15 @@ pub(crate) fn remember(source: Source) {
 #[cold]
 #[inline(never)]
 pub fn abort(at: Site, reason: Reason) -> ! {
+    let (at, reason) = match crate::streams::deliver_stdout() {
+        Ok(()) => (at, reason),
+        Err(first) => (
+            first,
+            Reason::Unwritten {
+                stream: "standard output",
+            },
+        ),
+    };
     let source = SOURCE.get().copied().unwrap_or(Source {
         path: "",
         text: "",

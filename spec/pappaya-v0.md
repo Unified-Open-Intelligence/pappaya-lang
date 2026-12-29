@@ -215,7 +215,7 @@ A chain of calls deeper than 10,000 aborts with `R0004`. `main` is the first cal
 - Unit and `Ok` of Unit write nothing. Any other `Ok(v)` writes `v`, and any other value writes itself, in canonical form and a newline, to standard output. Each exits with status 0.
 - An abort exits with status 2, and the host reports it on standard error. If the value cannot be written, that abort is `R0005`. The report names the program by its file's own name, never the folders typed before it, in `pappaya run` and in a built binary alike, so the two print the same bytes from any folder: `deep/er/abort.papx` dividing by zero on line 3 reports `abort.papx:3:12: R0003 (R15) division by zero`.
 - A program that does not check never runs: `pappaya check` and `pappaya run` write its diagnostics, each naming the file as it was supplied, to standard error (`check --json` writes its R16 document to standard output instead) and exit with status 3.
-- **When output is seen.** `Stdout` text may be held and delivered later only as this table allows; today both engines deliver each write at once. Each case is in `conformance/r18-handles` (`h/`) or `conformance/r19-exit` (`x/`); `crates/pappaya-cli/tests/visibility.rs` runs each in both engines, as its README says.
+- **When output is seen.** `Stdout` text may be held and delivered later only as this table allows. On Unix both engines buffer standard output off a terminal and deliver each terminal write at once. Each case is in `conformance/r18-handles` (`h/`) or `conformance/r19-exit` (`x/`); `crates/pappaya-cli/tests/visibility.rs` runs each in both engines, as its README says.
 
 | When | Rule | Cases |
 |---|---|---|

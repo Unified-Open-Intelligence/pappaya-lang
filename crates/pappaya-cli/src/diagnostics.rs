@@ -316,6 +316,14 @@ impl Host for Recorded<'_> {
         }
     }
 
+    fn write_stdout(&mut self, text: &str, at: Span) -> Result<(), Span> {
+        self.host.write_stdout(text, at)
+    }
+
+    fn deliver_stdout(&mut self) -> Result<(), Span> {
+        self.host.deliver_stdout()
+    }
+
     fn read_file(&mut self, fs: Handle, path: &str) -> Result<String, IoFailure> {
         self.host.read_file(fs, path)
     }
