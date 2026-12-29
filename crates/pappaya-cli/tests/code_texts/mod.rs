@@ -199,7 +199,7 @@ pub const PINNED: [(&str, &str); 52] = [
     ),
     (
         "G0009",
-        "A value has a kind this phrase does not take, or the sentence drops a remainder or a failure without saying so. `followed by` joins two texts, so write `the n as text` for a whole number. `plus` and `Add` do not join texts, so use `followed by`. `the number of items in` takes a list, `the number of characters in` takes a text, and an empty list needs the kind wanted there. Whole numbers divided need `(the remainder is dropped)`. A procedure that can fail is called with `Work out the outcome of` before its name to let a failure pass. As a value it needs `the outcome of` before its name, or `(stopping on failure)` after its result.",
+        "A value has a kind this phrase does not take, or the sentence drops a remainder or a failure without saying so. `followed by` joins two texts, so write `the n as text` for a whole number. `plus` and `Add` do not join texts, so use `followed by`. `the number of items in` takes a list, `the number of characters in` takes a text, and an empty list needs the kind wanted there. Whole numbers divided need `(the remainder is dropped)`. For a call on its own that can fail, `Work out the outcome of` drops the failure and goes on. `Work out the result of`, with `(stopping on failure)` after the call, stops there and gives the failure back, where the procedure or the program gives back the same failure. As a value, the call needs `the outcome of` before the name, or `(stopping on failure)` after the result.",
     ),
     (
         "G0010",
