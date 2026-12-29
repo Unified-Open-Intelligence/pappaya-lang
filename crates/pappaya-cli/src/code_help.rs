@@ -24,7 +24,7 @@ pub(crate) fn explanation(id: &str) -> Option<String> {
 fn core_detail(code: Code) -> &'static str {
     match code {
         Code::UnexpectedToken => {
-            "The marked word or sign does not fit the grammar at this place. Check it and what stands just before it: a missing semicolon or closing bracket shows up at the next word. Names of functions and values start with a small letter or `_`, and names of types, options and constants with a capital. The message says what the grammar takes there."
+            "The marked word or sign does not fit the grammar at this place. Check it and what stands just before it: a missing closing bracket shows up at the next word, and so does a missing semicolon, except where the message offers to insert `;`. Names of functions and values start with a small letter or `_`, and names of types, options and constants with a capital. The message says what the grammar takes there."
         }
         Code::UnterminatedString => {
             "The text has no closing double quote on the line where it starts. Add the quote there, and write `\\n` for a line break inside the text. A backslash just before a quote makes that quote part of the text, so write `\\\\` for a backslash."
@@ -33,7 +33,7 @@ fn core_detail(code: Code) -> &'static str {
             "The reader cannot use this character here. Outside text, remove a stray sign, an unusual space or an invisible character, and write names with the letters a to z in either case, digits and `_`. Text takes straight double quotes. Inside text, a backslash can start only `\\n`, `\\t`, `\\\"` and `\\\\`."
         }
         Code::ReservedWord => {
-            "This word has a fixed job in the language, so it cannot be a name or a value. For a name, pick another one and use it everywhere. An `if` or a `match` gives no value: write it as a statement of its own that sets a `var` or returns."
+            "This word has a fixed job in the language, so it does not fit this place. Where a name belongs, pick another one and use it everywhere. Where a value belongs, an `if` or a `match` gives none: write it as a statement of its own that sets a `var` or returns."
         }
         Code::NumberOutOfRange => {
             "The number is outside the range of its type. An Int lies from -9223372036854775808 to 9223372036854775807, and a Float must be small enough to be finite. Write a number in that range, with any minus sign directly before its digits."
@@ -161,7 +161,7 @@ fn english_detail(code: GCode) -> &'static str {
             "The sentence can be read in more than one way, and none is chosen. Put round brackets around the parts that belong together, such as conditions joined with both `and` and `or`. Make a note agree with its comparison. Put an if that follows the comma of another if in a numbered step."
         }
         GCode::G0003 => {
-            "A part of the sentence does not fit its place, and the message says what is wrong with it or what can stand there. A name in plain words holds no reserved word, such as `result` or `next`, and each of its words begins with a letter. A number has no commas or units, a text closes on its own line, and a list has `and` before its last item."
+            "A part of the sentence does not fit its place, and the message says what is wrong with it or what can stand there. A name in plain words holds no reserved word, such as `result` or `next`, and each of its words begins with a letter. A number has no commas or units, a text closes on its own line, and a list of two or more items has `and` before the last one."
         }
         GCode::G0004 => {
             "A name in plain words holds a number, such as `3` or `three`, or a limit word, such as `most`, `over` or `once`. Choose a name without it, or join the digit to a word, as in `top3`. Any name but an adjective's can also be quoted as strict code writes it, as in `'top_3'`. If the number is a value of its own, put a word such as `plus` before it."
@@ -173,10 +173,10 @@ fn english_detail(code: GCode) -> &'static str {
             "The name or title is already taken, or a definition is made twice. Give each chapter a title of its own, where letter case makes no difference. Give the new kind, option, constant, adjective, procedure or value a name that nothing else in the program and nothing built in has, or remove the repeated sentence. A procedure with the name of a sentence form, such as `rename file`, needs another name before that form is used."
         }
         GCode::G0007 => {
-            "The sentence, its number or its colon stands where it is not allowed, and the message says which rule it breaks. Statements belong in the main file, and a definition is never a numbered step. Steps count up from 1, with none missing, right under a sentence that ends with a colon, and only an if, an Otherwise, a loop, a `Depending on`, a case or a procedure ends so. An Otherwise follows its if in the same chapter, with the same number when the if is a step. `Give back` belongs in a procedure with `giving` or a program that gives back a kind, and `Stop` where no value is given back. `Do nothing` stands alone, `Depending on` never follows a comma, and `the arguments` belong to the main program."
+            "The sentence, its number or its colon stands where it is not allowed, and the message says which rule it breaks. Statements belong in the main file, and a definition is never a numbered step. Steps count up from 1, with none missing, right under a sentence that ends with a colon, and only an if, an Otherwise, a loop, a `Depending on`, a case or a procedure ends so. An Otherwise follows its if in the same chapter, with the same number when the if is a step, and under a `Depending on` it takes the next number. `Give back` belongs in a procedure with `giving` or a program that gives back a kind, and `Stop` where no value is given back. `Do nothing` stands alone, `Depending on` never follows a comma, and `the arguments` belong to the main program."
         }
         GCode::G0009 => {
-            "A value has a kind this phrase does not take, or the sentence drops a remainder or a failure without saying so. `followed by` joins two texts, so write `the n as text` for a whole number. `plus` and `Add` do not join texts, so use `followed by`. `the number of items in` takes a list, `the number of characters in` takes a text, and an empty list needs the kind wanted there. Whole numbers divided need `(the remainder is dropped)`. A procedure that can fail needs `the outcome of` before its name, or `(stopping on failure)` after its result."
+            "A value has a kind this phrase does not take, or the sentence drops a remainder or a failure without saying so. `followed by` joins two texts, so write `the n as text` for a whole number. `plus` and `Add` do not join texts, so use `followed by`. `the number of items in` takes a list, `the number of characters in` takes a text, and an empty list needs the kind wanted there. Whole numbers divided need `(the remainder is dropped)`. A procedure that can fail is called with `Work out the outcome of` before its name to let a failure pass. As a value it needs `the outcome of` before its name, or `(stopping on failure)` after its result."
         }
         GCode::G0010 => {
             "One value can hold up to 256 joining words, such as `plus`, `followed by`, `and` and `or`. Give parts of it names of their own in earlier sentences, then join those names."

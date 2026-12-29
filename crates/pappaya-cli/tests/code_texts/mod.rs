@@ -3,7 +3,7 @@ use pappaya_cli::conformance::unescape;
 pub const PINNED: [(&str, &str); 52] = [
     (
         "P0001",
-        "The marked word or sign does not fit the grammar at this place. Check it and what stands just before it: a missing semicolon or closing bracket shows up at the next word. Names of functions and values start with a small letter or `_`, and names of types, options and constants with a capital. The message says what the grammar takes there.",
+        "The marked word or sign does not fit the grammar at this place. Check it and what stands just before it: a missing closing bracket shows up at the next word, and so does a missing semicolon, except where the message offers to insert `;`. Names of functions and values start with a small letter or `_`, and names of types, options and constants with a capital. The message says what the grammar takes there.",
     ),
     (
         "P0002",
@@ -15,7 +15,7 @@ pub const PINNED: [(&str, &str); 52] = [
     ),
     (
         "P0004",
-        "This word has a fixed job in the language, so it cannot be a name or a value. For a name, pick another one and use it everywhere. An `if` or a `match` gives no value: write it as a statement of its own that sets a `var` or returns.",
+        "This word has a fixed job in the language, so it does not fit this place. Where a name belongs, pick another one and use it everywhere. Where a value belongs, an `if` or a `match` gives none: write it as a statement of its own that sets a `var` or returns.",
     ),
     (
         "P0006",
@@ -179,7 +179,7 @@ pub const PINNED: [(&str, &str); 52] = [
     ),
     (
         "G0003",
-        "A part of the sentence does not fit its place, and the message says what is wrong with it or what can stand there. A name in plain words holds no reserved word, such as `result` or `next`, and each of its words begins with a letter. A number has no commas or units, a text closes on its own line, and a list has `and` before its last item.",
+        "A part of the sentence does not fit its place, and the message says what is wrong with it or what can stand there. A name in plain words holds no reserved word, such as `result` or `next`, and each of its words begins with a letter. A number has no commas or units, a text closes on its own line, and a list of two or more items has `and` before the last one.",
     ),
     (
         "G0004",
@@ -195,11 +195,11 @@ pub const PINNED: [(&str, &str); 52] = [
     ),
     (
         "G0007",
-        "The sentence, its number or its colon stands where it is not allowed, and the message says which rule it breaks. Statements belong in the main file, and a definition is never a numbered step. Steps count up from 1, with none missing, right under a sentence that ends with a colon, and only an if, an Otherwise, a loop, a `Depending on`, a case or a procedure ends so. An Otherwise follows its if in the same chapter, with the same number when the if is a step. `Give back` belongs in a procedure with `giving` or a program that gives back a kind, and `Stop` where no value is given back. `Do nothing` stands alone, `Depending on` never follows a comma, and `the arguments` belong to the main program.",
+        "The sentence, its number or its colon stands where it is not allowed, and the message says which rule it breaks. Statements belong in the main file, and a definition is never a numbered step. Steps count up from 1, with none missing, right under a sentence that ends with a colon, and only an if, an Otherwise, a loop, a `Depending on`, a case or a procedure ends so. An Otherwise follows its if in the same chapter, with the same number when the if is a step, and under a `Depending on` it takes the next number. `Give back` belongs in a procedure with `giving` or a program that gives back a kind, and `Stop` where no value is given back. `Do nothing` stands alone, `Depending on` never follows a comma, and `the arguments` belong to the main program.",
     ),
     (
         "G0009",
-        "A value has a kind this phrase does not take, or the sentence drops a remainder or a failure without saying so. `followed by` joins two texts, so write `the n as text` for a whole number. `plus` and `Add` do not join texts, so use `followed by`. `the number of items in` takes a list, `the number of characters in` takes a text, and an empty list needs the kind wanted there. Whole numbers divided need `(the remainder is dropped)`. A procedure that can fail needs `the outcome of` before its name, or `(stopping on failure)` after its result.",
+        "A value has a kind this phrase does not take, or the sentence drops a remainder or a failure without saying so. `followed by` joins two texts, so write `the n as text` for a whole number. `plus` and `Add` do not join texts, so use `followed by`. `the number of items in` takes a list, `the number of characters in` takes a text, and an empty list needs the kind wanted there. Whole numbers divided need `(the remainder is dropped)`. A procedure that can fail is called with `Work out the outcome of` before its name to let a failure pass. As a value it needs `the outcome of` before its name, or `(stopping on failure)` after its result.",
     ),
     (
         "G0010",
@@ -218,6 +218,7 @@ P0001 ~ function main(out: Stdout) { let Total = 1; } ~ function main(out: Stdou
 P0001 ~ function main(out: Stdout) { if 1 < 2 < 3 { } } ~ function main(out: Stdout) { if 1 < 2 and 2 < 3 { } }
 P0001 ~ enum Empty { } function main(out: Stdout) {  } ~ enum Empty { One } function main(out: Stdout) {  }
 P0001 ~ let K = (1); function main(out: Stdout) {  } ~ let K = 1; function main(out: Stdout) {  }
+P0001 ~ function main(out: Stdout) { let a = 1 let b = 2; } ~ function main(out: Stdout) { let a = 1; let b = 2; }
 P0002 ~ function main(out: Stdout) { print(out, "one\ntwo"); } ~ function main(out: Stdout) { print(out, "one\\ntwo"); }
 P0002 ~ function main(out: Stdout) { print(out, "a\\"); } ~ function main(out: Stdout) { print(out, "a\\\\"); }
 P0003 ~ function main(out: Stdout) { let café = 1; } ~ function main(out: Stdout) { let cafe = 1; }
@@ -227,6 +228,7 @@ P0003 ~ function main(out: Stdout) { let a = 1; } ~ function main(out: Stdout) 
 P0003 ~ function main(out: Stdout) { let a = 1 & 2; } ~ function main(out: Stdout) { let a = 1 + 2; }
 P0004 ~ function main(out: Stdout) { let match = 1; } ~ function main(out: Stdout) { let found = 1; }
 P0004 ~ function main(out: Stdout) { let a = if true { 1 } else { 2 }; } ~ function main(out: Stdout) { var a = 2; if true { a = 1; } }
+P0004 ~ function main(out: Stdout) { let true = 1; } ~ function main(out: Stdout) { let yes = 1; }
 P0006 ~ function main(out: Stdout) { let a = 9223372036854775808; } ~ function main(out: Stdout) { let a = 9223372036854775807; }
 P0006 ~ function main(out: Stdout) { let a = - 9223372036854775808; } ~ function main(out: Stdout) { let a = -9223372036854775808; }
 P0006 ~ function main(out: Stdout) { let a = 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0; } ~ function main(out: Stdout) { let a = 1000000000000000000000000000000.0; }
@@ -370,6 +372,7 @@ G0003 ~ Let the xs be a list of 1, 2, 3. ~ Let the xs be a list of 1, 2 and 3.
 G0003 ~ Say "one\ntwo". ~ Say "one\\ntwo".
 G0003 ~ To draw using line 2 (number):\n1. Say 1. ~ To draw using line2 (number):\n1. Say 1.
 G0003 ~ Let the 'top 3' be 5. ~ Let the 'top_3' be 5.
+G0003 ~ Let the xs be a list of 1, 2. ~ Let the xs be a list of 1 and 2.
 G0004 ~ Let the top 3 be 5. ~ Let the top3 be 5.
 G0004 ~ Let the top 3 be 5. ~ Let the 'top_3' be 5.
 G0004 ~ Let the count twice be 1. ~ Let the count be 1.
@@ -420,9 +423,11 @@ G0009 ~ Let the xs (list of texts) be an empty list of numbers. ~ Let the xs (li
 G0009 ~ To check using n (number), giving nothing or failure of text:\n1. If the n is more than 5, give back failure with "big".\n\nCheck using 9. ~ To check using n (number), giving nothing or failure of text:\n1. If the n is more than 5, give back failure with "big".\n\nWork out the outcome of check using 9.
 G0009 ~ To half using n (number), giving number or failure of text:\n1. If the n is more than 5, give back failure with "big".\n2. Give back the n.\n\nLet the x be the result of half using 9. ~ To half using n (number), giving number or failure of text:\n1. If the n is more than 5, give back failure with "big".\n2. Give back the n.\n\nLet the x be the outcome of half using 9.
 G0009 ~ The program gives back nothing or failure of text.\nTo half using n (number), giving number or failure of text:\n1. If the n is more than 5, give back failure with "big".\n2. Give back the n.\n\nLet the x be the result of half using 3.\nSay the x. ~ The program gives back nothing or failure of text.\nTo half using n (number), giving number or failure of text:\n1. If the n is more than 5, give back failure with "big".\n2. Give back the n.\n\nLet the x be the result of half using 3 (stopping on failure).\nSay the x.
+G0009 ~ To check using n (number), giving number or failure of text:\n1. If the n is 9, give back failure with "nine".\n2. Give back the n.\nCheck using 9. ~ To check using n (number), giving number or failure of text:\n1. If the n is 9, give back failure with "nine".\n2. Give back the n.\nWork out the outcome of check using 9.
 G0007 ~ Let the x be 1.\nIf the x is 1, depending on the x: if it is 1, say 1; otherwise, say 2. ~ Let the x be 1.\nIf the x is 1:\n1. Depending on the x:\n1.1. If it is 1, say 1.\n1.2. Otherwise, say 2.
 G0007 ~ To pick, giving number:\n1. Stop. ~ To pick, giving number:\n1. Give back 1.
 G0007 ~ If true, say 1:\n1. Say 2. ~ If true:\n1. Say 1.\n2. Say 2.
+G0007 ~ Let the n be 1.\nDepending on the n:\n1. If it is 1, say 1.\n1. Otherwise, say 2. ~ Let the n be 1.\nDepending on the n:\n1. If it is 1, say 1.\n2. Otherwise, say 2.
 P0008 ~ function main(out: Stdout) { let a = (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))); } ~ function main(out: Stdout) { let b = ((((((((((((((((((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))))))))))))))))); let a = b; }
 P0008 ~ Let the b be (((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((1))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))). ~ Let the c be ((((((((((((((((((((((((((((((((((((((((((((((((((1)))))))))))))))))))))))))))))))))))))))))))))))))).\nLet the b be the c.
 P0008 ~ function main(out: Stdout) { let a = 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1; } ~ function main(out: Stdout) { let b = 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1; let a = b + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1; }
