@@ -99,7 +99,27 @@ enum Command {
     #[command(
         about = "Check a Pappaya program, then say it back in exact English: a `.pap` file with its chapter headings, a folder holding `main.pap` file by file, each under a `File:` line, or a strict `.papx` file without headings. For strict input, exit 3 without printing a program if the English cannot be checked and read back as the same program"
     )]
-    Explain { file: PathBuf },
+    Explain {
+        #[arg(
+            value_name = "FILE_OR_CODE",
+            help = "Show the checked program or help for a diagnostic code"
+        )]
+        file: PathBuf,
+        #[arg(
+            long,
+            requires = "other",
+            conflicts_with = "reach",
+            help = "Show removed and added lines of exact English. Count from 1 in each file’s explanation, including chapter headings"
+        )]
+        diff: bool,
+        #[arg(requires = "diff", conflicts_with = "reach", value_name = "OTHER")]
+        other: Option<PathBuf>,
+        #[arg(
+            long,
+            help = "List possible outside access under its own heading after the explanation"
+        )]
+        reach: bool,
+    },
     #[command(
         about = "Put strict Pappaya files into the one canonical layout, keeping their meaning"
     )]
@@ -276,7 +296,15 @@ fn main() -> ExitCode {
                 },
             )
         }
-        Command::Explain { file } => commands::explain_command(&file),
+        Command::Explain {
+            file,
+            other: Some(other),
+            ..
+        } => commands::explain_diff_command(&file, &other),
+        Command::Explain {
+            file, reach: true, ..
+        } => commands::explain_reach_command(&file),
+        Command::Explain { file, .. } => commands::explain_command(&file),
         Command::Fmt {
             stdin: true, check, ..
         } => fmt::fmt_stdin_command(check),

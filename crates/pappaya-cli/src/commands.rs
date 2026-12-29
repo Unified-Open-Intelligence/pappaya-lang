@@ -144,39 +144,154 @@ pub fn check_command(file: &Path, json: bool, form: Form) -> ExitCode {
     exit_once_written(written, status)
 }
 
+pub(crate) struct Explanation {
+    pub reading: Reading,
+    pub inputs: Vec<pappaya_check::resolved::Input>,
+}
+
+pub(crate) enum Reading {
+    Single(String),
+    Folder(Vec<pappaya_english::SaidFile>),
+}
+
+impl Explanation {
+    pub(crate) fn text(self) -> String {
+        self.reading.text()
+    }
+}
+
+impl Reading {
+    fn text(self) -> String {
+        match self {
+            Self::Single(text) => text,
+            Self::Folder(files) => english::file_by_file(&files),
+        }
+    }
+
+    fn parts(self, path: &Path) -> Vec<(String, String, String)> {
+        match self {
+            Self::Single(text) => vec![("main.pap".into(), shown_path(path), text)],
+            Self::Folder(files) => files
+                .into_iter()
+                .map(|file| {
+                    let label = english::file_label(&path.join(&file.name).to_string_lossy());
+                    (file.name, label, said_lines(&file.lines))
+                })
+                .collect(),
+        }
+    }
+}
+
+fn compared(before: &Path, first: Reading, after: &Path, second: Reading) -> String {
+    let mut pairs = std::collections::BTreeMap::new();
+    for (name, label, text) in first.parts(before) {
+        pairs.insert(
+            (name != "main.pap", name),
+            ((label, text), Default::default()),
+        );
+    }
+    for (name, label, text) in second.parts(after) {
+        pairs.entry((name != "main.pap", name)).or_default().1 = (label, text);
+    }
+    pairs
+        .into_values()
+        .map(|((before, old), (after, new))| crate::diff::changes(&before, &old, &after, &new))
+        .collect()
+}
+
+fn reach_line(inputs: &[pappaya_check::resolved::Input]) -> String {
+    use pappaya_check::resolved::{Handle, Input};
+    let items = inputs
+        .iter()
+        .map(|input| match input {
+            Input::Arguments => "command arguments",
+            Input::Handle(Handle::Stdin) => "standard input",
+            Input::Handle(Handle::Stdout) => "standard output",
+            Input::Handle(Handle::Stderr) => "error output",
+            Input::Handle(Handle::Fs) => "files",
+        })
+        .collect::<Vec<_>>();
+    if items.is_empty() {
+        "This program asks for no outside access.".to_owned()
+    } else {
+        format!("This program can use {}.", items.join(", "))
+    }
+}
+
 pub fn explain_command(file: &Path) -> ExitCode {
+    if let Some(code) = crate::code_help::requested(file)
+        && matches!(file.symlink_metadata(), Err(error) if error.kind() == io::ErrorKind::NotFound)
+    {
+        return match crate::code_help::explanation(code) {
+            Some(message) => exit_once_written(print_stdout(&message), EXIT_SUCCESS),
+            None => exit_once_written(
+                print_stderr(&format!("pappaya: unknown diagnostic code {code}")),
+                EXIT_USAGE,
+            ),
+        };
+    }
     if english::is_english(file) {
         return english::explain_command(file, &pappaya_check::check);
     }
-    let source = match load(file, Form::Text) {
-        Ok(source) => source,
-        Err(exit) => return exit,
-    };
-    let program = match checked_strict(&source) {
-        Ok(program) => program,
-        Err(diagnostics) => {
-            return exit_once_written(
-                report(file, &source, &diagnostics, print_stderr),
-                EXIT_REJECTED,
-            );
-        }
-    };
-    match verified_explanation(&program, said_lines(&say_back(&program))) {
-        Ok(said) => exit_once_written(write_stdout(&said), EXIT_SUCCESS),
-        Err(reason) => exit_once_written(
+    said(strict_explanation(file).map(Explanation::text))
+}
+
+pub fn explain_reach_command(file: &Path) -> ExitCode {
+    said(explanation(file).map(|explained| {
+        let access = reach_line(&explained.inputs);
+        format!("{}\nOutside access\n{access}\n", explained.text())
+    }))
+}
+
+pub fn explain_diff_command(before: &Path, after: &Path) -> ExitCode {
+    said(explanation(before).and_then(|first| {
+        let second = explanation(after)?;
+        Ok(compared(before, first.reading, after, second.reading))
+    }))
+}
+
+pub(crate) fn said(text: Result<String, ExitCode>) -> ExitCode {
+    match text {
+        Ok(text) => exit_once_written(write_stdout(&text), EXIT_SUCCESS),
+        Err(exit) => exit,
+    }
+}
+
+fn explanation(file: &Path) -> Result<Explanation, ExitCode> {
+    if english::is_english(file) {
+        english::explanation(file, &pappaya_check::check)
+    } else {
+        strict_explanation(file)
+    }
+}
+
+fn strict_explanation(file: &Path) -> Result<Explanation, ExitCode> {
+    let source = load(file, Form::Text)?;
+    let (program, checked) = checked_strict(&source).map_err(|diagnostics| {
+        exit_once_written(
+            report(file, &source, &diagnostics, print_stderr),
+            EXIT_REJECTED,
+        )
+    })?;
+    let text = verified_explanation(&program, said_lines(&say_back(&program))).map_err(|reason| {
+        exit_once_written(
             print_stderr(&format!(
                 "pappaya: {} passed the strict check, but explain cannot say it back in English (E13.2): {reason}",
                 shown_path(file)
             )),
             EXIT_REJECTED,
-        ),
-    }
+        )
+    })?;
+    Ok(Explanation {
+        reading: Reading::Single(text),
+        inputs: checked.inputs().to_vec(),
+    })
 }
 
-fn checked_strict(source: &str) -> Result<ast::Program, Vec<Diagnostic>> {
+fn checked_strict(source: &str) -> Result<(ast::Program, Program), Vec<Diagnostic>> {
     let program = parse(source).map_err(|syntax_error| vec![syntax_error])?;
-    check(&program)?;
-    Ok(program)
+    let checked = check(&program)?;
+    Ok((program, checked))
 }
 
 fn verified_explanation(program: &ast::Program, text: String) -> Result<String, String> {
@@ -525,7 +640,7 @@ mod tests {
 
     #[test]
     fn strict_explanation_refuses_readable_english_that_maps_to_another_program() {
-        let program =
+        let (program, _) =
             checked_strict(r#"function main(out_0: Stdout) { print(out_0, "a"); }"#).unwrap();
         let error = verified_explanation(&program, "Say \"b\".\n".into()).unwrap_err();
         assert_eq!(

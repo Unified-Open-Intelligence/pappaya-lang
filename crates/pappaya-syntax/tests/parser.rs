@@ -1,6 +1,8 @@
+use pappaya_diag::Edit;
 use pappaya_syntax::ast::*;
+use pappaya_syntax::lexer::{Tok, lex, lines};
 use pappaya_syntax::{
-    NameFault, is_lower_name, is_option_name, is_upper_name, lower_name_fault, parse, render,
+    NameFault, is_lower_name, is_option_name, is_upper_name, lower_name_fault, parse, render, shape,
 };
 
 pub const EXAMPLE: &str = r#"
@@ -239,11 +241,242 @@ fn negative_literal() {
     assert!(matches!(e.kind, ExprKind::Lit(Lit::Int(i64::MIN))));
 }
 
+const GAPS: [&str; 4] = [" ", "\n    ", "\r\n", "\r"];
+const COMPLETE_STATEMENTS: [&str; 7] = [
+    "let x = 1",
+    "var x: Int = 1",
+    "x = 1",
+    "x.y[0] = g(\"é😀\")",
+    "g()",
+    "return 1",
+    "let s = \"é😀\"",
+];
+const NEXT_STATEMENTS: [&str; 7] = [
+    "let y = 2;",
+    "var y = 2;",
+    "return;",
+    "if c { }",
+    "while c { }",
+    "for i in c { }",
+    "match c { _ => { } }",
+];
+const NEXT_ITEMS: [&str; 5] = [
+    "let M = 2;",
+    "var M = 2;",
+    "function g() { }",
+    "struct P { x: Int }",
+    "enum E { A }",
+];
+
+fn end_of(text: &str) -> (u32, u32) {
+    let (line, (_, last)) = lines(text).enumerate().last().unwrap();
+    (line as u32 + 1, last.chars().count() as u32 + 1)
+}
+
+fn byte_at(source: &str, line: u32, col: u32) -> usize {
+    let (start, text) = lines(source).nth(line as usize - 1).unwrap();
+    start
+        + text
+            .char_indices()
+            .nth(col as usize - 1)
+            .map_or(text.len(), |(byte, _)| byte)
+}
+
+fn with_edit(source: &str, edit: &Edit) -> String {
+    let span = edit.span;
+    let from = byte_at(source, span.line, span.col);
+    let to = byte_at(source, span.end_line, span.end_col);
+    format!("{}{}{}", &source[..from], edit.replacement, &source[to..])
+}
+
+fn assert_semicolon_offered(before: &str, after: &str) {
+    let source = format!("{before}{after}");
+    let error = parse(&source).unwrap_err();
+    assert_eq!(error.code.id(), "P0001", "{source:?}");
+    let span = error.span;
+    assert_eq!((span.line, span.col), end_of(before), "{source:?}");
+    assert_eq!((span.end_line, span.end_col), end_of(before), "{source:?}");
+    let fix = error
+        .fix
+        .unwrap_or_else(|| panic!("no edit for {source:?}"));
+    assert_eq!(fix.message, "insert `;`");
+    let [edit] = fix.edits.as_slice() else {
+        panic!("expected one edit for {source:?}");
+    };
+    assert_eq!(edit.span, span, "{source:?}");
+    let repaired = with_edit(&source, edit);
+    assert_eq!(repaired, format!("{before};{after}"));
+    parse(&repaired).unwrap_or_else(|left| panic!("{left:?} in {repaired:?}"));
+}
+
+fn assert_no_semicolon_offered(before: &str, after: &str, code: &str) {
+    let source = format!("{before}{after}");
+    let error = parse(&source).unwrap_err();
+    assert_eq!(error.code.id(), code, "{source:?}");
+    assert_eq!(
+        (error.span.line, error.span.col),
+        end_of(before),
+        "{source:?}"
+    );
+    assert_eq!(error.fix, None, "{source:?}");
+}
+
 #[test]
-fn missing_semicolon_is_p0001() {
-    let d = parse("function f() { let x = 1\n  let y = 2; }").unwrap_err();
-    assert_eq!(d.code.id(), "P0001");
-    assert_eq!((d.span.line, d.span.col), (2, 3));
+fn a_missing_semicolon_before_the_next_statement_is_inserted_after_the_last_one() {
+    for statement in COMPLETE_STATEMENTS.into_iter().chain(["return"]) {
+        for gap in GAPS {
+            for next in NEXT_STATEMENTS {
+                assert_semicolon_offered(
+                    &format!("function f() {{ {statement}"),
+                    &format!("{gap}{next} }}"),
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn a_missing_semicolon_before_the_next_item_is_inserted_after_the_constant() {
+    for value in ["1", "-1.5", "\"é😀\"", "true"] {
+        for gap in GAPS {
+            for next in NEXT_ITEMS {
+                assert_semicolon_offered(&format!("let N = {value}"), &format!("{gap}{next}"));
+            }
+        }
+    }
+}
+
+#[test]
+fn no_semicolon_is_suggested_where_another_repair_is_possible() {
+    for (before, after) in [
+        ("function main() -> Int { let n = 2 ", "3; return n; }"),
+        ("function f() { let x = a ", "b; }"),
+        ("function f() { let x = 1 ", "\"t\"; }"),
+        ("let N = 1 ", "2;"),
+        ("function f() { let a = P", "(1); }"),
+        ("function f() { let a = g()", "(h); }"),
+    ] {
+        assert_no_semicolon_offered(before, after, "P0001");
+    }
+    let never_only_a_statement = [
+        "3;", "1.5;", "\"t\";", "true;", "false;", "not c;", "b;", "B;", "b = 2;", "g();", "(b);",
+        "}", "{ }", ")", "]", ",", ":", "=> 1;", "-> 1;", "_ = 1;", "else { }", "in c;",
+        "inout c;", "sink c;", "",
+    ];
+    for gap in GAPS {
+        for next in never_only_a_statement
+            .into_iter()
+            .chain(NEXT_ITEMS[2..].iter().copied())
+        {
+            for statement in COMPLETE_STATEMENTS {
+                assert_no_semicolon_offered(
+                    &format!("function f() {{ {statement}{gap}"),
+                    next,
+                    "P0001",
+                );
+            }
+        }
+        for next in never_only_a_statement
+            .into_iter()
+            .chain(NEXT_STATEMENTS[2..].iter().copied())
+        {
+            assert_no_semicolon_offered(&format!("let N = 1{gap}"), next, "P0001");
+        }
+    }
+}
+
+#[test]
+fn a_bare_return_before_anything_else_is_reported_at_the_next_token() {
+    for gap in GAPS {
+        for (next, code) in [
+            ("}", "P0001"),
+            (")", "P0001"),
+            (",", "P0001"),
+            ("= 1;", "P0001"),
+            ("", "P0001"),
+            ("else { }", "P0004"),
+            ("function g() { }", "P0004"),
+            ("struct P { }", "P0004"),
+        ] {
+            assert_no_semicolon_offered(&format!("function f() {{ return{gap}"), next, code);
+        }
+        for value in ["g()", "-1", "not c", "(b)", "[1]", "\"t\""] {
+            let body = first_fn_body(&format!("function f() {{ return{gap}{value}; }}"));
+            assert!(
+                matches!(
+                    body.as_slice(),
+                    [Stmt {
+                        kind: StmtKind::Return(Some(_)),
+                        ..
+                    }]
+                ),
+                "{value}"
+            );
+        }
+    }
+}
+
+#[test]
+fn a_missing_semicolon_beside_a_lexical_error_keeps_the_first_of_the_two() {
+    for (before, after, code) in [
+        ("function f() { let a = 1 ", "// note", "P0009"),
+        ("function f() { let a = 1 ", "@", "P0003"),
+        ("function f() { let x = 1; let y = ", "@ }", "P0003"),
+        ("function f() { let x = 1 ", "2; let y = @ }", "P0001"),
+    ] {
+        assert_no_semicolon_offered(before, after, code);
+    }
+    let first = parse("function main() { let x = 1 let y = @ }").unwrap_err();
+    assert_eq!((first.code.id(), first.span.col), ("P0001", 28));
+    assert!(first.fix.is_some());
+}
+
+#[test]
+fn a_suggested_semicolon_gives_back_the_program_that_lost_it() {
+    let small = "let N = 1; let M = -2;\nvar L = 3; struct P { x: Int }\nlet S = \";\"; enum E { A }\nlet K = 4; function f() { return; let x = 1; (x); -x; x = x; [x]; return; if N == 1 { return; } g(); while true { g(); g(); } }\nlet Z = 5;\n";
+    let mut offered = 0;
+    for program in [EXAMPLE, small] {
+        for line_end in ["\n", "\r\n", " "] {
+            let original = program.replace('\n', line_end);
+            let tree = shape(&parse(&original).unwrap());
+            let tokens = lex(&original).unwrap();
+            for (removed, next) in tokens.iter().zip(&tokens[1..]) {
+                if removed.tok != Tok::Semi {
+                    continue;
+                }
+                let mut source = original.clone();
+                source.remove(byte_at(&original, removed.span.line, removed.span.col));
+                let suggested = parse(&source).err().and_then(|error| error.fix);
+                assert_eq!(
+                    suggested.is_some(),
+                    matches!(
+                        next.tok,
+                        Tok::Let
+                            | Tok::Var
+                            | Tok::Return
+                            | Tok::If
+                            | Tok::While
+                            | Tok::For
+                            | Tok::Match
+                            | Tok::Struct
+                            | Tok::Enum
+                            | Tok::Function
+                    ),
+                    "{:?} in {source}",
+                    removed.span
+                );
+                if let Some(fix) = suggested {
+                    let [edit] = fix.edits.as_slice() else {
+                        panic!("expected one edit in {source}");
+                    };
+                    let repaired = with_edit(&source, edit);
+                    assert_eq!(shape(&parse(&repaired).unwrap()), tree, "{repaired}");
+                    offered += 1;
+                }
+            }
+        }
+    }
+    assert!(offered >= 30, "only {offered} edits were offered");
 }
 
 #[test]
