@@ -245,6 +245,25 @@ fn check_json_parses() {
 }
 
 #[test]
+fn check_json_inserts_a_missing_semicolon_before_the_gap() {
+    for gap in ["\n    ", " "] {
+        let scratch = Scratch::new();
+        let source = format!("function main() {{\n    let x = 1{gap}let y = 2;\n}}\n");
+        let file = scratch.file("missing-semicolon.papx", &source);
+        let out = pappaya(&["check", "--json", file.to_str().unwrap()]);
+        assert_eq!(out.status.code(), Some(3));
+        assert_eq!(text(&out.stderr), "");
+        assert_eq!(
+            text(&out.stdout),
+            concat!(
+                r#"{"diagnostics":[{"code":"P0001","fix":{"edits":[{"replacement":";","span":{"col":14,"end_col":14,"end_line":2,"line":2}}],"message":"insert `;`"},"message":"expected `;`, found `let`","rule":"S2","span":{"col":14,"end_col":14,"end_line":2,"line":2}}]}"#,
+                "\n"
+            )
+        );
+    }
+}
+
+#[test]
 fn check_json_when_valid_is_an_empty_document() {
     let scratch = Scratch::new();
     let file = scratch.file("ok.papx", "function main() {}");
@@ -387,7 +406,9 @@ fn parse_error_reported_as_diagnostic() {
     assert_eq!(out.status.code(), Some(3));
     assert_eq!(
         text(&out.stderr),
-        format!("{file_path}:3:1: P0001 (S2) expected `;`, found `}}`\n  |\n3 | }}\n  | ^\n\n")
+        format!(
+            "{file_path}:2:14: P0001 (S2) expected `;`, found `}}`\n  |\n2 |     let x = 1\n  |              ^\n  = fix: insert `;`\n\n"
+        )
     );
 }
 

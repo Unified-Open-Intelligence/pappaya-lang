@@ -1,7 +1,7 @@
 use crate::ast::*;
 use crate::lexer::{Tok, Token, tokens};
 use crate::nesting::{check_nesting, deep};
-use pappaya_diag::{Code, Diagnostic, Span, diag};
+use pappaya_diag::{Code, Diagnostic, Edit, Fix, Span, diag};
 
 type Parsed<T> = Result<T, Diagnostic>;
 
@@ -15,6 +15,7 @@ pub fn parse(src: &str) -> Parsed<Program> {
         at: 0,
         in_header: false,
         cut_short_by_the_lexer,
+        complete_input: lexical_error.is_none(),
     };
     match (parser.items(), lexical_error) {
         (Err(error), Some(lexical)) if starts_before(error.span, lexical.span) => Err(error),
@@ -63,6 +64,7 @@ struct Parser {
     at: usize,
     in_header: bool,
     cut_short_by_the_lexer: bool,
+    complete_input: bool,
 }
 
 fn join(start: Span, end: Span) -> Span {
@@ -210,6 +212,53 @@ impl Parser {
         } else {
             Err(self.unexpected(&tok.describe()))
         }
+    }
+
+    fn semicolon(&mut self) -> Parsed<()> {
+        if self.eat(&Tok::Semi) {
+            return Ok(());
+        }
+        let boundary = match self.peek().tok {
+            Tok::LParen => self.peek().span.line > self.previous_span().end_line,
+            Tok::Eof => self.complete_input,
+            Tok::Let
+            | Tok::Var
+            | Tok::Return
+            | Tok::If
+            | Tok::While
+            | Tok::For
+            | Tok::Match
+            | Tok::Ident(_)
+            | Tok::RBrace
+            | Tok::Function
+            | Tok::Struct
+            | Tok::Enum
+            | Tok::Int(_)
+            | Tok::Float(_)
+            | Tok::Str(_)
+            | Tok::True
+            | Tok::False
+            | Tok::Not => true,
+            _ => false,
+        };
+        let mut error = self.unexpected("`;`");
+        if boundary {
+            let previous = self.previous_span();
+            let span = Span {
+                line: previous.end_line,
+                col: previous.end_col,
+                ..previous
+            };
+            error.span = span;
+            error.fix = Some(Fix {
+                message: "insert `;`".into(),
+                edits: vec![Edit {
+                    span,
+                    replacement: ";".into(),
+                }],
+            });
+        }
+        Err(error)
     }
 
     fn eat(&mut self, tok: &Tok) -> bool {
@@ -422,7 +471,7 @@ impl Parser {
             ));
         }
         let value = self.expr()?;
-        self.expect(Tok::Semi)?;
+        self.semicolon()?;
         Ok(ConstDef {
             mutable,
             name,
@@ -509,7 +558,7 @@ impl Parser {
         };
         self.expect(Tok::Assign)?;
         let value = self.expr()?;
-        self.expect(Tok::Semi)?;
+        self.semicolon()?;
         Ok(StmtKind::Let {
             keyword,
             mutable,
@@ -521,12 +570,17 @@ impl Parser {
 
     fn return_stmt(&mut self) -> Parsed<StmtKind> {
         self.advance();
-        let value = if self.check(&Tok::Semi) {
+        let next_statement = self.peek().span.line > self.previous_span().end_line
+            && matches!(
+                self.peek().tok,
+                Tok::Let | Tok::Var | Tok::Return | Tok::If | Tok::While | Tok::For | Tok::Match
+            );
+        let value = if next_statement || matches!(self.peek().tok, Tok::Semi | Tok::RBrace) {
             None
         } else {
             Some(self.expr()?)
         };
-        self.expect(Tok::Semi)?;
+        self.semicolon()?;
         Ok(StmtKind::Return(value))
     }
 
@@ -577,13 +631,13 @@ impl Parser {
             }
             self.advance();
             let value = self.expr()?;
-            self.expect(Tok::Semi)?;
+            self.semicolon()?;
             return Ok(StmtKind::Assign {
                 target: expr,
                 value,
             });
         }
-        self.expect(Tok::Semi)?;
+        self.semicolon()?;
         Ok(StmtKind::Expr(expr))
     }
 

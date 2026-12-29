@@ -26,7 +26,7 @@ Modules (R11), checked capabilities, `once`, `cancellable`, journals and replay 
 8. **Strings** are in double quotes. The escapes are `\n`, `\t`, `\"` and `\\`; any other escape is `P0003`. A string must close on the same line, or it is `P0002`; that includes a `\` at the end of the line.
 9. **Punctuation:** `{ } ( ) [ ] , ; : . => -> ? = == != < <= > >= + - * / %`. Any other character is `P0003`.
 
-**S2 Grammar.** There is one way to write each construct, with no macros and no overloading. A token that does not fit the grammar is `P0001`, reported at that token.
+**S2 Grammar.** There is one way to write each construct, with no macros and no overloading. A token that does not fit the grammar is `P0001`, reported at that token. A missing `;` at a statement or item boundary is reported just after the previous token, with an insertion there.
 
 ```
 file      = { item }

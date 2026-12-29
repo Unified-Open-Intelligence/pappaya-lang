@@ -243,7 +243,57 @@ fn negative_literal() {
 fn missing_semicolon_is_p0001() {
     let d = parse("function f() { let x = 1\n  let y = 2; }").unwrap_err();
     assert_eq!(d.code.id(), "P0001");
-    assert_eq!((d.span.line, d.span.col), (2, 3));
+    assert_eq!((d.span.line, d.span.col), (1, 25));
+    let fix = d.fix.unwrap();
+    let [edit] = fix.edits.as_slice() else {
+        panic!("expected one insertion");
+    };
+    assert_eq!(edit.span, d.span);
+    assert_eq!(edit.replacement, ";");
+}
+
+#[test]
+fn missing_semicolons_beside_new_statements_and_at_end_of_input() {
+    for (before, after) in [
+        ("function f() { let s = \"é😀\"", "\r\n let y = 2; }"),
+        ("function f() { let x = 1", "\n (g()); }"),
+        ("function f() { return", "\n let y = 2; }"),
+        ("let MAX = 3", "\n\n"),
+    ] {
+        let source = format!("{before}{after}");
+        let d = parse(&source).unwrap_err();
+        assert_eq!(d.code.id(), "P0001", "{source}");
+        let column = before.chars().count() + 1;
+        assert_eq!((d.span.line, d.span.col as usize), (1, column), "{source}");
+        assert_eq!((d.span.end_line, d.span.end_col as usize), (1, column));
+        let fix = d.fix.unwrap();
+        assert_eq!(fix.edits.len(), 1);
+        assert_eq!(fix.edits[0].span, d.span);
+        assert_eq!(fix.edits[0].replacement, ";");
+        parse(&format!("{before};{after}")).unwrap();
+    }
+}
+
+#[test]
+fn complete_expressions_continue_across_line_breaks() {
+    for statement in ["let x = a\n(b);", "let x = a\n-b;", "return\ng();"] {
+        parse(&format!("function f() {{ {statement} }}")).unwrap();
+    }
+}
+
+#[test]
+fn missing_semicolons_leave_other_faults_alone() {
+    for (source, expected) in [
+        ("function f() { let a = 1 //", "P0009"),
+        ("function f() { let a = 1 @", "P0003"),
+        ("function f() { let a = 1 , }", "P0001"),
+        ("function f() { let a = P(1); }", "P0001"),
+        ("function f() { let a = g()(h); }", "P0001"),
+    ] {
+        let error = parse(source).unwrap_err();
+        assert_eq!(error.code.id(), expected, "{source}");
+        assert!(error.fix.is_none(), "{source}");
+    }
 }
 
 #[test]
