@@ -245,6 +245,25 @@ fn check_json_parses() {
 }
 
 #[test]
+fn check_json_inserts_a_missing_semicolon_before_the_gap() {
+    for gap in ["\n    ", " "] {
+        let scratch = Scratch::new();
+        let source = format!("function main() {{\n    let x = 1{gap}let y = 2;\n}}\n");
+        let file = scratch.file("missing-semicolon.papx", &source);
+        let out = pappaya(&["check", "--json", file.to_str().unwrap()]);
+        assert_eq!(out.status.code(), Some(3));
+        assert_eq!(text(&out.stderr), "");
+        assert_eq!(
+            text(&out.stdout),
+            concat!(
+                r#"{"diagnostics":[{"code":"P0001","fix":{"edits":[{"replacement":";","span":{"col":14,"end_col":14,"end_line":2,"line":2}}],"message":"insert `;`"},"message":"expected `;`, found `let`","rule":"S2","span":{"col":14,"end_col":14,"end_line":2,"line":2}}]}"#,
+                "\n"
+            )
+        );
+    }
+}
+
+#[test]
 fn check_json_when_valid_is_an_empty_document() {
     let scratch = Scratch::new();
     let file = scratch.file("ok.papx", "function main() {}");

@@ -1,7 +1,7 @@
 use crate::ast::*;
 use crate::lexer::{Tok, Token, tokens};
 use crate::nesting::{check_nesting, deep};
-use pappaya_diag::{Code, Diagnostic, Span, diag};
+use pappaya_diag::{Code, Diagnostic, Edit, Fix, Span, diag};
 
 type Parsed<T> = Result<T, Diagnostic>;
 
@@ -75,6 +75,20 @@ fn join(start: Span, end: Span) -> Span {
         node: 0,
         sentence: None,
     }
+}
+
+fn only_starts_a_statement(tok: &Tok) -> bool {
+    matches!(
+        tok,
+        Tok::Let | Tok::Var | Tok::Return | Tok::If | Tok::While | Tok::For | Tok::Match
+    )
+}
+
+fn only_starts_an_item(tok: &Tok) -> bool {
+    matches!(
+        tok,
+        Tok::Struct | Tok::Enum | Tok::Function | Tok::Let | Tok::Var
+    )
 }
 
 fn is_upper(name: &str) -> bool {
@@ -210,6 +224,29 @@ impl Parser {
         } else {
             Err(self.unexpected(&tok.describe()))
         }
+    }
+
+    fn expect_semicolon(&mut self, only_starts_the_next: fn(&Tok) -> bool) -> Parsed<()> {
+        if self.eat(&Tok::Semi) {
+            return Ok(());
+        }
+        let mut error = self.unexpected("`;`");
+        if only_starts_the_next(&self.peek().tok) {
+            let previous = self.previous_span();
+            error.span = Span {
+                line: previous.end_line,
+                col: previous.end_col,
+                ..previous
+            };
+            error.fix = Some(Fix {
+                message: "insert `;`".into(),
+                edits: vec![Edit {
+                    span: error.span,
+                    replacement: ";".into(),
+                }],
+            });
+        }
+        Err(error)
     }
 
     fn eat(&mut self, tok: &Tok) -> bool {
@@ -422,7 +459,7 @@ impl Parser {
             ));
         }
         let value = self.expr()?;
-        self.expect(Tok::Semi)?;
+        self.expect_semicolon(only_starts_an_item)?;
         Ok(ConstDef {
             mutable,
             name,
@@ -509,7 +546,7 @@ impl Parser {
         };
         self.expect(Tok::Assign)?;
         let value = self.expr()?;
-        self.expect(Tok::Semi)?;
+        self.expect_semicolon(only_starts_a_statement)?;
         Ok(StmtKind::Let {
             keyword,
             mutable,
@@ -521,12 +558,13 @@ impl Parser {
 
     fn return_stmt(&mut self) -> Parsed<StmtKind> {
         self.advance();
-        let value = if self.check(&Tok::Semi) {
+        let next = &self.peek().tok;
+        let value = if *next == Tok::Semi || only_starts_a_statement(next) {
             None
         } else {
             Some(self.expr()?)
         };
-        self.expect(Tok::Semi)?;
+        self.expect_semicolon(only_starts_a_statement)?;
         Ok(StmtKind::Return(value))
     }
 
@@ -577,13 +615,13 @@ impl Parser {
             }
             self.advance();
             let value = self.expr()?;
-            self.expect(Tok::Semi)?;
+            self.expect_semicolon(only_starts_a_statement)?;
             return Ok(StmtKind::Assign {
                 target: expr,
                 value,
             });
         }
-        self.expect(Tok::Semi)?;
+        self.expect_semicolon(only_starts_a_statement)?;
         Ok(StmtKind::Expr(expr))
     }
 

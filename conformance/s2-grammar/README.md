@@ -4,7 +4,7 @@ Conformance tests for spec rule S2. The grammar: one way to write each construct
 
 | Files | Kind | What it checks |
 |---|---|---|
-| `missing-semicolon.papx`, `missing-semicolon.expect` | `error` | A statement must end with `;`. |
+| `missing-semicolon.papx`, `missing-semicolon.expect` | `fix` | Insert `;` immediately after the first value at line 2, column 14. |
 | `chained-comparison.papx`, `chained-comparison.expect` | `error` | Comparisons do not chain. |
 | `nested-pattern.papx`, `nested-pattern.expect` | `error` | Patterns are one level deep. |
 | `empty-option-parens.papx`, `empty-option-parens.expect` | `error` | An option without values takes no parentheses. |
