@@ -1,6 +1,6 @@
 # Pinned help for diagnostic codes
 
-`explain CODE` prints a heading and a help text. `explanation.rs` compares both with this folder, so a changed text needs the same change here.
+`explain CODE` prints a heading and a help text. `explanation.rs` takes the heading from the code tables and compares the help text with `PINNED`, so a changed text needs the same change here.
 
 | File | Responsibility |
 |---|---|
