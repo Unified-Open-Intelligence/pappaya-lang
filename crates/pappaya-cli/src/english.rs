@@ -18,9 +18,9 @@ use pappaya_rust::{Reported, lower_reported};
 use pappaya_syntax::ast;
 
 use crate::commands::{
-    CheckedSource, EXIT_REJECTED, EXIT_SUCCESS, EXIT_UNREADABLE, EXIT_USAGE, Wanted, build_checked,
-    default_output, executable_named, logical_name, run_checked, run_lines, said_lines,
-    text_arguments,
+    CheckedSource, EXIT_REJECTED, EXIT_SUCCESS, EXIT_UNREADABLE, EXIT_USAGE, Explanation, Reading,
+    Wanted, build_checked, default_output, executable_named, logical_name, run_checked, run_lines,
+    said, said_lines, text_arguments,
 };
 use crate::diagnostics::{self, Form, Object, Range, Stage, named, stopped};
 use crate::output::{exit_once_written, print_stdout, status_once_written};
@@ -215,21 +215,22 @@ pub fn check_command(files: &[SourceFile], json: bool, form: Form, core: Core<'_
     }
 }
 
-pub(crate) fn explanation(
-    path: &Path,
-    core: Core<'_>,
-) -> Result<crate::commands::Explanation, ExitCode> {
+pub fn explain_command(path: &Path, core: Core<'_>) -> ExitCode {
+    said(explanation(path, core).map(Explanation::text))
+}
+
+pub(crate) fn explanation(path: &Path, core: Core<'_>) -> Result<Explanation, ExitCode> {
     let program = program_files(path, Form::Text)?;
     let checked = pappaya_english::check_all_with(&program.files, core).map_err(|refused| {
         exit_once_written(report(&refused, &mut standard_error()), EXIT_REJECTED)
     })?;
     let said = checked.said_back();
     let reading = if program.folder {
-        crate::commands::Reading::Folder(said)
+        Reading::Folder(said)
     } else {
-        crate::commands::Reading::Single(said.iter().map(|file| said_lines(&file.lines)).collect())
+        Reading::Single(said.iter().map(|file| said_lines(&file.lines)).collect())
     };
-    Ok(crate::commands::Explanation {
+    Ok(Explanation {
         reading,
         inputs: checked.inputs().to_vec(),
     })

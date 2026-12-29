@@ -154,6 +154,12 @@ pub(crate) enum Reading {
     Folder(Vec<pappaya_english::SaidFile>),
 }
 
+impl Explanation {
+    pub(crate) fn text(self) -> String {
+        self.reading.text()
+    }
+}
+
 impl Reading {
     fn text(self) -> String {
         match self {
@@ -212,10 +218,8 @@ fn reach_line(inputs: &[pappaya_check::resolved::Input]) -> String {
     }
 }
 
-pub fn explain_command(file: &Path, other: Option<&Path>, reach: bool) -> ExitCode {
-    if other.is_none()
-        && !reach
-        && let Some(code) = crate::code_help::requested(file)
+pub fn explain_command(file: &Path) -> ExitCode {
+    if let Some(code) = crate::code_help::requested(file)
         && matches!(file.symlink_metadata(), Err(error) if error.kind() == io::ErrorKind::NotFound)
     {
         return match crate::code_help::explanation(code) {
@@ -226,31 +230,42 @@ pub fn explain_command(file: &Path, other: Option<&Path>, reach: bool) -> ExitCo
             ),
         };
     }
-    let first = match explanation(file) {
-        Ok(result) => result,
-        Err(exit) => return exit,
-    };
-    if let Some(path) = other {
-        let second = match explanation(path) {
-            Ok(result) => result,
-            Err(exit) => return exit,
-        };
-        let changes = compared(file, first.reading, path, second.reading);
-        return exit_once_written(write_stdout(&changes), EXIT_SUCCESS);
+    if english::is_english(file) {
+        return english::explain_command(file, &pappaya_check::check);
     }
-    let mut text = first.reading.text();
-    if reach {
-        text.push_str("\nOutside access\n");
-        text.push_str(&reach_line(&first.inputs));
-        text.push('\n');
+    said(strict_explanation(file).map(Explanation::text))
+}
+
+pub fn explain_reach_command(file: &Path) -> ExitCode {
+    said(explanation(file).map(|explained| {
+        let access = reach_line(&explained.inputs);
+        format!("{}\nOutside access\n{access}\n", explained.text())
+    }))
+}
+
+pub fn explain_diff_command(before: &Path, after: &Path) -> ExitCode {
+    said(explanation(before).and_then(|first| {
+        let second = explanation(after)?;
+        Ok(compared(before, first.reading, after, second.reading))
+    }))
+}
+
+pub(crate) fn said(text: Result<String, ExitCode>) -> ExitCode {
+    match text {
+        Ok(text) => exit_once_written(write_stdout(&text), EXIT_SUCCESS),
+        Err(exit) => exit,
     }
-    exit_once_written(write_stdout(&text), EXIT_SUCCESS)
 }
 
 fn explanation(file: &Path) -> Result<Explanation, ExitCode> {
     if english::is_english(file) {
-        return english::explanation(file, &pappaya_check::check);
+        english::explanation(file, &pappaya_check::check)
+    } else {
+        strict_explanation(file)
     }
+}
+
+fn strict_explanation(file: &Path) -> Result<Explanation, ExitCode> {
     let source = load(file, Form::Text)?;
     let (program, checked) = checked_strict(&source).map_err(|diagnostics| {
         exit_once_written(

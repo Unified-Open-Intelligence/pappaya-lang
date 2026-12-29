@@ -112,7 +112,7 @@ enum Command {
             help = "Show removed and added lines of exact English. Count from 1 in each file’s explanation, including chapter headings"
         )]
         diff: bool,
-        #[arg(requires = "diff", value_name = "OTHER")]
+        #[arg(requires = "diff", conflicts_with = "reach", value_name = "OTHER")]
         other: Option<PathBuf>,
         #[arg(
             long,
@@ -297,8 +297,14 @@ fn main() -> ExitCode {
             )
         }
         Command::Explain {
-            file, other, reach, ..
-        } => commands::explain_command(&file, other.as_deref(), reach),
+            file,
+            other: Some(other),
+            ..
+        } => commands::explain_diff_command(&file, &other),
+        Command::Explain {
+            file, reach: true, ..
+        } => commands::explain_reach_command(&file),
+        Command::Explain { file, .. } => commands::explain_command(&file),
         Command::Fmt {
             stdin: true, check, ..
         } => fmt::fmt_stdin_command(check),
