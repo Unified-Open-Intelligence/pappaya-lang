@@ -199,7 +199,7 @@ Every diagnostic names its code and the rule it enforces: a rule such as `R7` is
 
 ## Installing from source
 
-Install Git, [rustup](https://www.rust-lang.org/tools/install) and a system linker. The workspace requires Rust 1.100 or newer. In this checkout, rustup selects [Rust 1.100.1](/rust-toolchain.toml). By default, Pappaya uses that exact release to build native executables.
+Install Git, [rustup](https://www.rust-lang.org/tools/install) and a system linker. The workspace requires Rust 1.101 or newer. In this checkout, rustup selects [Rust 1.101.0](/rust-toolchain.toml). By default, Pappaya uses that exact release to build native executables.
 
 The local checks run on macOS on Apple silicon and in a Linux arm64 container. A maintainer starts the GitHub workflow for Linux x86_64 before merging a change. Windows is not supported yet.
 
