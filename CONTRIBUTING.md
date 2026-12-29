@@ -14,7 +14,7 @@ Issues and Discussions are disabled here. Questions, bug reports, feature ideas 
 
 Work from the repository root. For the full check, put `jq` and the [pinned osv-scanner version](ci/osv-scanner.txt) on your PATH. The maintainers handle the two-platform gate and the final GitHub run.
 
-The workspace requires Rust 1.100 or newer. The repository pins Rust 1.100.1 in [`rust-toolchain.toml`](rust-toolchain.toml), and `rustup` installs it with `rustfmt` and Clippy the first time you build. Every change must pass the six steps in [`ci/steps.sh`](ci/README.md). GitHub's workflow runs them only when a maintainer starts it, as the last check on a pull request's head commit before it merges (or on `main`, to refresh the shared Cargo cache), so run them on your own machine:
+The workspace requires Rust 1.101 or newer. The repository pins Rust 1.101.0 in [`rust-toolchain.toml`](rust-toolchain.toml), and `rustup` installs it with `rustfmt` and Clippy the first time you build. Every change must pass the six steps in [`ci/steps.sh`](ci/README.md). GitHub's workflow runs them only when a maintainer starts it, as the last check on a pull request's head commit before it merges (or on `main`, to refresh the shared Cargo cache), so run them on your own machine:
 
 ```bash
 ci/steps.sh

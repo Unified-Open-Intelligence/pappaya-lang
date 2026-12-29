@@ -28,6 +28,7 @@ in [Cargo.lock](../../Cargo.lock).
 | Crate | Locked on this path | Blocked release | Blocking requirement |
 | --- | --- | --- | --- |
 | object | `0.39.1` | `0.41.1` | `ar_archive_writer v0.5.5 requires object = "^0.39"` |
+| unicode-security | `0.1.3` | `0.1.4` | `ra-ap-rustc_unicode v0.193.0 requires unicode-security = "=0.1.3"` |
 | windows-link | `0.2.1` | `0.101.0` | `windows-sys v0.61.2 requires windows-link = "^0.2.1"` |
 | windows-sys | `0.61.2` | `0.101.0` | `stacker v0.1.25 requires windows-sys = ">=0.60.0, <0.62.0"` |
 
