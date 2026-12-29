@@ -474,6 +474,30 @@ fn the_advice_for_each_code_leads_from_a_refused_program_to_an_accepted_one() {
 }
 
 #[test]
+fn a_call_on_its_own_drops_its_failure_or_gives_it_back_as_g0009_says() {
+    let scratch = Scratch::new();
+    let check = "To check using n (number), giving number or failure of text:\n1. If the n is 9, give back failure with \"nine\".\n2. Give back the n.\n";
+    let dropped = format!("{check}\nWork out the outcome of check using 9.\nSay \"done\".\n");
+    let given_back = format!(
+        "The program gives back nothing or failure of text.\n{check}\nWork out the result of check using 9 (stopping on failure).\nSay \"done\".\n"
+    );
+    for (file, source, status, stdout, stderr) in [
+        ("dropped.pap", dropped, 0, "done\n", ""),
+        ("given-back.pap", given_back, 1, "", "error: nine\n"),
+    ] {
+        scratch.file(file, &source);
+        let output = command::pappaya()
+            .current_dir(scratch.dir())
+            .args(["run", file])
+            .output()
+            .expect("the program runs");
+        assert_eq!(output.status.code(), Some(status), "{file}");
+        assert_eq!(text(&output.stdout), stdout, "{file}");
+        assert_eq!(text(&output.stderr), stderr, "{file}");
+    }
+}
+
+#[test]
 fn explain_compares_strict_programs_with_each_other_and_with_english() {
     let scratch = Scratch::new();
     let program = |word: &str| {
