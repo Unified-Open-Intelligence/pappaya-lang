@@ -15,7 +15,6 @@ pub fn parse(src: &str) -> Parsed<Program> {
         at: 0,
         in_header: false,
         cut_short_by_the_lexer,
-        complete_input: lexical_error.is_none(),
     };
     match (parser.items(), lexical_error) {
         (Err(error), Some(lexical)) if starts_before(error.span, lexical.span) => Err(error),
@@ -64,7 +63,6 @@ struct Parser {
     at: usize,
     in_header: bool,
     cut_short_by_the_lexer: bool,
-    complete_input: bool,
 }
 
 fn join(start: Span, end: Span) -> Span {
@@ -77,6 +75,20 @@ fn join(start: Span, end: Span) -> Span {
         node: 0,
         sentence: None,
     }
+}
+
+fn only_starts_a_statement(tok: &Tok) -> bool {
+    matches!(
+        tok,
+        Tok::Let | Tok::Var | Tok::Return | Tok::If | Tok::While | Tok::For | Tok::Match
+    )
+}
+
+fn only_starts_an_item(tok: &Tok) -> bool {
+    matches!(
+        tok,
+        Tok::Struct | Tok::Enum | Tok::Function | Tok::Let | Tok::Var
+    )
 }
 
 fn is_upper(name: &str) -> bool {
@@ -214,46 +226,22 @@ impl Parser {
         }
     }
 
-    fn semicolon(&mut self) -> Parsed<()> {
+    fn expect_semicolon(&mut self, only_starts_the_next: fn(&Tok) -> bool) -> Parsed<()> {
         if self.eat(&Tok::Semi) {
             return Ok(());
         }
-        let boundary = match self.peek().tok {
-            Tok::LParen => self.peek().span.line > self.previous_span().end_line,
-            Tok::Eof => self.complete_input,
-            Tok::Let
-            | Tok::Var
-            | Tok::Return
-            | Tok::If
-            | Tok::While
-            | Tok::For
-            | Tok::Match
-            | Tok::Ident(_)
-            | Tok::RBrace
-            | Tok::Function
-            | Tok::Struct
-            | Tok::Enum
-            | Tok::Int(_)
-            | Tok::Float(_)
-            | Tok::Str(_)
-            | Tok::True
-            | Tok::False
-            | Tok::Not => true,
-            _ => false,
-        };
         let mut error = self.unexpected("`;`");
-        if boundary {
+        if only_starts_the_next(&self.peek().tok) {
             let previous = self.previous_span();
-            let span = Span {
+            error.span = Span {
                 line: previous.end_line,
                 col: previous.end_col,
                 ..previous
             };
-            error.span = span;
             error.fix = Some(Fix {
                 message: "insert `;`".into(),
                 edits: vec![Edit {
-                    span,
+                    span: error.span,
                     replacement: ";".into(),
                 }],
             });
@@ -471,7 +459,7 @@ impl Parser {
             ));
         }
         let value = self.expr()?;
-        self.semicolon()?;
+        self.expect_semicolon(only_starts_an_item)?;
         Ok(ConstDef {
             mutable,
             name,
@@ -558,7 +546,7 @@ impl Parser {
         };
         self.expect(Tok::Assign)?;
         let value = self.expr()?;
-        self.semicolon()?;
+        self.expect_semicolon(only_starts_a_statement)?;
         Ok(StmtKind::Let {
             keyword,
             mutable,
@@ -570,17 +558,13 @@ impl Parser {
 
     fn return_stmt(&mut self) -> Parsed<StmtKind> {
         self.advance();
-        let next_statement = self.peek().span.line > self.previous_span().end_line
-            && matches!(
-                self.peek().tok,
-                Tok::Let | Tok::Var | Tok::Return | Tok::If | Tok::While | Tok::For | Tok::Match
-            );
-        let value = if next_statement || matches!(self.peek().tok, Tok::Semi | Tok::RBrace) {
+        let next = &self.peek().tok;
+        let value = if *next == Tok::Semi || only_starts_a_statement(next) {
             None
         } else {
             Some(self.expr()?)
         };
-        self.semicolon()?;
+        self.expect_semicolon(only_starts_a_statement)?;
         Ok(StmtKind::Return(value))
     }
 
@@ -631,13 +615,13 @@ impl Parser {
             }
             self.advance();
             let value = self.expr()?;
-            self.semicolon()?;
+            self.expect_semicolon(only_starts_a_statement)?;
             return Ok(StmtKind::Assign {
                 target: expr,
                 value,
             });
         }
-        self.semicolon()?;
+        self.expect_semicolon(only_starts_a_statement)?;
         Ok(StmtKind::Expr(expr))
     }
 

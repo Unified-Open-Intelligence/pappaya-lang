@@ -406,9 +406,7 @@ fn parse_error_reported_as_diagnostic() {
     assert_eq!(out.status.code(), Some(3));
     assert_eq!(
         text(&out.stderr),
-        format!(
-            "{file_path}:2:14: P0001 (S2) expected `;`, found `}}`\n  |\n2 |     let x = 1\n  |              ^\n  = fix: insert `;`\n\n"
-        )
+        format!("{file_path}:3:1: P0001 (S2) expected `;`, found `}}`\n  |\n3 | }}\n  | ^\n\n")
     );
 }
 
