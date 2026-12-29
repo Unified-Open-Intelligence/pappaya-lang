@@ -1,9 +1,10 @@
 use std::fs;
-use std::io::{self, BufRead, Write};
+use std::io::{self, BufRead, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 
+use pappaya_diag::Span;
 use pappaya_resolved::{Handle, IoFailure};
-use pappaya_rt::MoveFailure;
+use pappaya_rt::{MoveFailure, PendingOutput};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Stream {
@@ -32,6 +33,12 @@ pub trait Host {
     fn read_line(&mut self, input: Handle) -> Result<Option<String>, IoFailure>;
     fn read_all(&mut self, input: Handle) -> Result<String, IoFailure>;
     fn write(&mut self, stream: Stream, text: &str) -> Result<(), Undelivered>;
+    fn write_stdout(&mut self, text: &str, at: Span) -> Result<(), Span> {
+        self.write(Stream::Stdout, text).map_err(|_| at)
+    }
+    fn deliver_stdout(&mut self) -> Result<(), Span> {
+        Ok(())
+    }
     fn read_file(&mut self, fs: Handle, path: &str) -> Result<String, IoFailure>;
     fn write_file(&mut self, fs: Handle, path: &str, text: &str) -> Result<(), IoFailure>;
     fn rename_file(&mut self, fs: Handle, from: &str, to: &str) -> Result<(), RenameFailure>;
@@ -178,6 +185,7 @@ pub struct SystemHost {
     arguments: Vec<String>,
     stdin: Input,
     stdout: Output,
+    pending: PendingOutput<Span>,
     stderr: Output,
     folder: Option<PathBuf>,
 }
@@ -189,6 +197,7 @@ impl SystemHost {
             arguments,
             stdin,
             stdout,
+            pending: PendingOutput::new(io::stdout().is_terminal()),
             stderr,
             folder: None,
         }
@@ -204,6 +213,7 @@ impl SystemHost {
             arguments,
             stdin: Box::new(stdin),
             stdout: Box::new(stdout),
+            pending: PendingOutput::new(false),
             stderr: Box::new(stderr),
             folder: None,
         }
@@ -258,6 +268,14 @@ impl Host for SystemHost {
             .write_all(text.as_bytes())
             .and_then(|()| output.flush())
             .map_err(|_| Undelivered)
+    }
+
+    fn write_stdout(&mut self, text: &str, at: Span) -> Result<(), Span> {
+        self.pending.send(&mut self.stdout, text, false, at)
+    }
+
+    fn deliver_stdout(&mut self) -> Result<(), Span> {
+        self.pending.deliver(&mut self.stdout)
     }
 
     fn read_file(&mut self, _fs: Handle, path: &str) -> Result<String, IoFailure> {

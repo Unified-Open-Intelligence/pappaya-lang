@@ -47,9 +47,11 @@ done
 printf '{"results": [{"measurements": [%s], "summary": {"time_wall_clock": {"count": %s, "stddev": 0.0, "median": 0.01, "min": 0.01, "max": 0.01}}}]}' "$measurements" "$runs" > "$export"
 "#;
 const RUST_TWINS_FOLDER: &str = "bench/rust-twins";
-const RUST_TWINS: [(&str, &str); 2] = [
+const MILLION: (&str, &str) = ("native/print-million", "print-million.rs");
+const RUST_TWINS: [(&str, &str); 3] = [
     ("native/list-read", "list-read.rs"),
     ("native/call", "call.rs"),
+    ("native/print", "print.rs"),
 ];
 const LINES_PARSE_INT_REFUSES: &str = "+5\n7\n-3\nx\n-\n\n";
 const SUM_OF_SEVEN_AND_MINUS_THREE_1000_TIMES: i64 = 4000;
@@ -580,6 +582,7 @@ fn every_rust_twin_is_named_with_its_row() {
         .collect();
     let named: BTreeSet<String> = RUST_TWINS
         .iter()
+        .chain([&MILLION])
         .map(|(_, file)| (*file).to_string())
         .collect();
     assert_eq!(on_disk, named);
@@ -602,6 +605,73 @@ fn each_rust_twin_built_with_the_build_flags_prints_its_rows_check_value_for_n_a
             );
             assert_eq!(output_check(row, lines, &output), Ok(()), "{file}");
         }
+    }
+}
+
+#[test]
+fn the_print_only_row_and_its_rust_twin_write_every_number_once() {
+    use std::fmt::Write;
+
+    let workspace = Workspace::create_in(&std::env::temp_dir()).expect("a folder of its own");
+    let folder = workspace.folder();
+    let found = rows_by_name();
+    let (name, file) = MILLION;
+    let row = &found[name];
+    assert_eq!(row.unit, Unit::Milliseconds);
+    assert_eq!(row.input, Input::None);
+    assert_eq!(row.command, ["{binary}"]);
+    assert_eq!(
+        row.timing,
+        Some(FixedTiming {
+            warmups: 3,
+            runs: 10
+        })
+    );
+    let mut expected = String::new();
+    for n in 1..=1_000_000 {
+        writeln!(expected, "{n}").unwrap();
+    }
+    for binary in [built(program_file(row), folder), rust_twin(file, folder)] {
+        let output = bounded_output(&mut row_command(row, &binary, folder), Stdio::null());
+        assert_eq!(output.status.code(), Some(0), "{}", binary.display());
+        assert!(output.stderr.is_empty(), "{}", binary.display());
+        assert_eq!(output.stdout.len(), expected.len(), "{}", binary.display());
+        assert!(output.stdout == expected.as_bytes(), "{}", binary.display());
+    }
+}
+
+#[test]
+fn printing_an_integer_evaluates_its_argument_once_and_preserves_both_streams() {
+    let workspace = Workspace::create_in(&std::env::temp_dir()).expect("a folder of its own");
+    let folder = workspace.folder();
+    let program_file = folder.join("integers.papx");
+    fs::write(
+        &program_file,
+        r#"function bump(inout n: Int) -> Int {
+    n = n + 1;
+    return n;
+}
+function main(out: Stdout, err: Stderr) -> Int {
+    var n = 0;
+    print(out, to_string(bump(inout n)));
+    print(err, to_string(n));
+    print(out, to_string(-9223372036854775808));
+    print(out, to_string(9223372036854775807));
+    return n;
+}
+"#,
+    )
+    .unwrap();
+    let source = program_file.to_str().unwrap();
+    let binary = built(source, folder);
+    let native = bounded_output(Command::new(binary).current_dir(folder), Stdio::null());
+    for result in [native, pappaya(&["run", source], "")] {
+        assert_eq!(result.status.code(), Some(0), "{result:?}");
+        assert_eq!(
+            result.stdout,
+            b"1\n-9223372036854775808\n9223372036854775807\n1\n"
+        );
+        assert_eq!(result.stderr, b"1\n");
     }
 }
 
@@ -655,6 +725,68 @@ fn the_call_twin_stops_at_a_line_parse_int_refuses_as_the_program_does() {
     );
     assert_eq!(printed_sum(&interpreted), Ok(STOPPED_AT_A_REFUSED_LINE));
     assert_eq!(printed_sum(&twin), Ok(STOPPED_AT_A_REFUSED_LINE));
+}
+
+fn echo_before_next_read(command: &mut Command) {
+    use std::io::{Read, Write};
+
+    let mut child = bounded::started(piped(command, Stdio::piped()));
+    let mut input = child.stdin.take().expect("a pipe for the numbers");
+    let mut output = child.stdout.take().expect("a pipe for the echoes");
+    let exchange = std::thread::spawn(move || {
+        for line in ["007\n", "-3\n"] {
+            input.write_all(line.as_bytes()).expect("a number is sent");
+            let mut echo = vec![0; line.len()];
+            output.read_exact(&mut echo).expect("the echo arrives");
+            assert_eq!(echo, line.as_bytes());
+        }
+        drop(input);
+        let mut sum = Vec::new();
+        output.read_to_end(&mut sum).expect("the final sum");
+        sum
+    });
+    let result = bounded::output(child);
+    assert_eq!(result.status.code(), Some(0), "{command:?} {result:?}");
+    assert!(result.stderr.is_empty(), "{command:?} {result:?}");
+    assert_eq!(exchange.join().expect("both echoes"), b"4\n", "{command:?}");
+}
+
+#[test]
+fn the_print_twin_echoes_each_line_before_parsing_it_and_stops_at_the_first_refusal() {
+    let workspace = Workspace::create_in(&std::env::temp_dir()).expect("a folder of its own");
+    let folder = workspace.folder();
+    let source = program_file(&rows_by_name()["native/print"]).to_owned();
+    let native = built(&source, folder);
+    let twin = rust_twin("print.rs", folder);
+    echo_before_next_read(pappaya_in(&repo_root()).args(["run", &source]));
+    echo_before_next_read(Command::new(&native).current_dir(folder));
+    echo_before_next_read(Command::new(&twin).current_dir(folder));
+    let input = folder.join("numbers");
+    for (text, expected) in [
+        ("", "0\n"),
+        ("007\r\n-3\n2", "007\n-3\n2\n6\n"),
+        ("3\n+5\n7\n", "3\n+5\n-1\n"),
+        ("007\n+5", "007\n+5\n-1\n"),
+        ("\n7\n", "\n-1\n"),
+        ("9223372036854775808\n", "9223372036854775808\n-1\n"),
+    ] {
+        fs::write(&input, text).expect("the input is written");
+        let run = |path: &Path| {
+            bounded_output(
+                Command::new(path).current_dir(folder),
+                Stdio::from(fs::File::open(&input).expect("the input opens")),
+            )
+        };
+        for (engine, result) in [
+            ("interpreter", pappaya(&["run", &source], text)),
+            ("native", run(&native)),
+            ("Rust", run(&twin)),
+        ] {
+            assert_eq!(result.status.code(), Some(0), "{engine} {text:?}");
+            assert!(result.stderr.is_empty(), "{engine} {text:?}");
+            assert_eq!(result.stdout, expected.as_bytes(), "{engine} {text:?}");
+        }
+    }
 }
 
 #[test]
@@ -961,6 +1093,7 @@ fn check_bench_clone_counts() {
         ("bench/programs/loop.pap", Some(0)),
         ("bench/programs/loop.papx", Some(0)),
         ("bench/programs/mixed-chain-1000.papx", Some(0)),
+        ("bench/programs/print-million.papx", Some(0)),
         ("bench/programs/print.pap", Some(0)),
         ("bench/programs/print.papx", Some(0)),
         ("bench/programs/two-thousand-lines.papx", Some(0)),

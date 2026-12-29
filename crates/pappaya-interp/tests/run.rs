@@ -507,6 +507,42 @@ fn read_line_drops_only_a_line_ending() {
 }
 
 #[test]
+fn pending_output_is_delivered_before_a_limited_run_stops() {
+    use std::cell::RefCell;
+    use std::io;
+    use std::rc::Rc;
+
+    struct Capture(Rc<RefCell<Vec<u8>>>);
+
+    impl io::Write for Capture {
+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+            self.0.borrow_mut().extend_from_slice(bytes);
+            Ok(bytes.len())
+        }
+
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    let program = checked(r#"function main(out: Stdout) { print(out, "ready"); while true {} }"#);
+    let captured = Rc::new(RefCell::new(Vec::new()));
+    let mut host = pappaya_interp::SystemHost::with_streams(
+        vec![],
+        io::empty(),
+        Capture(captured.clone()),
+        io::sink(),
+    );
+    for repeat in 1..=2 {
+        assert_eq!(
+            run_main_limited(&program, &mut host, 40),
+            Err(Stopped::OutOfSteps)
+        );
+        assert_eq!(*captured.borrow(), b"ready\n".repeat(repeat));
+    }
+}
+
+#[test]
 fn an_undelivered_write_names_its_stream_in_the_abort() {
     let refused = |src: &str, closed: Stream| {
         let mut host = MemoryHost {

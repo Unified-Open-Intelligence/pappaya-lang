@@ -1,0 +1,5 @@
+program: bench/programs/print-million.papx
+input: none
+command: {binary}
+unit: ms
+timing: 3 warm-ups, 10 runs

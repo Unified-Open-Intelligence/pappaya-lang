@@ -19,6 +19,7 @@ Each `.pap` program but the two balanced-joins programs is the exact English twi
 | `call.pap` | `call.papx` in exact English. |
 | `add.papx` | For each line, adds the number it holds to a sum 1,000 times, a hundred checked additions to a round, and prints the sum. One operation is one checked addition, with a hundredth of the loop's own counting. A round of a hundred keeps each round one chain of dependent additions, so the program runs at the speed of an addition; with ten to a round, rounds overlapped and the program ran at the processor's limit on stores and branches, which changed from one process to the next, so ten runs often spread by more than 10%. |
 | `add.pap` | `add.papx` in exact English: each round is a hundred steps of `Add number to the sum.`, numbered `1.1.1.1.2.1.` to `1.1.1.1.2.100.`. |
+| `print-million.papx` | Prints 1 through 1,000,000, one number per line without reading between writes. |
 | `print.papx` | Prints each line it reads, adds its number to a sum, and prints the sum last. One operation is one print, with the reading and adding of its line; hyperfine sends standard output to `/dev/null`. |
 | `print.pap` | `print.papx` in exact English. |
 | `csv-total.pap` | `examples/csv-total.papx` in exact English, its usage message included. `'column_of'`, `'number_in'` and `'position'` are quoted because `of`, `in` and `position` are words exact English keeps for its own phrases. |

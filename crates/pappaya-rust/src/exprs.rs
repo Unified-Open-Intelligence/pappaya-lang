@@ -1,6 +1,6 @@
 use pappaya_check::resolved::{
-    Arg, Builtin, Callee, Declared, Equality, Expr, ExprKind, FloatArith, LocalId, Logic, Mode,
-    Number, Operation, Place, Step, Ty, Wrapper,
+    Arg, Builtin, Callee, Declared, Equality, Expr, ExprKind, FloatArith, Handle, LocalId, Logic,
+    Mode, Number, Operation, Place, Step, Ty, Wrapper,
 };
 
 use crate::body::Body;
@@ -413,6 +413,23 @@ impl Body<'_, '_> {
                 ))
             }
             Callee::Builtin(which) => {
+                if matches!(which, Builtin::Print)
+                    && let [Arg::Value(output), Arg::Value(text)] = args
+                    && output.ty == Ty::Handle(Handle::Stdout)
+                    && let ExprKind::Call {
+                        callee: Callee::Builtin(Builtin::ToString),
+                        args: conversion,
+                    } = &text.kind
+                    && let [Arg::Value(number)] = conversion.as_slice()
+                {
+                    return Code::atom(format!(
+                        "{RT}::print_int({}, {}, {}, {}, &mut cx_)",
+                        self.value(output).text,
+                        self.value(number).text,
+                        site(text.span),
+                        site(expr.span),
+                    ));
+                }
                 let (name, passes) = builtin(which);
                 let mut given = self.arguments(args, passes);
                 given.push(site(expr.span));

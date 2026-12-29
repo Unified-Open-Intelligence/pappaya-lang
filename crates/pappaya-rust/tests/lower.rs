@@ -70,7 +70,15 @@ fn each_statement_maps_back_to_its_own_pappaya_line() {
     assert_eq!(origin_line(&program, "rt_::mul("), Some(2));
     assert_eq!(origin_line(&program, "pub fn main("), Some(5));
     assert_eq!(origin_line(&program, "let self__: i64 = "), Some(6));
-    assert_eq!(origin_line(&program, "rt_::to_string(self__, "), Some(7));
+    assert_eq!(origin_line(&program, "rt_::print_int("), Some(7));
+    assert!(!program.rust.contains("rt_::to_string(self__, "));
+    let printed = program
+        .rust
+        .lines()
+        .find(|line| line.contains("rt_::print_int("))
+        .unwrap();
+    assert!(printed.contains("rt_::site(7, 16,"), "{printed}");
+    assert!(printed.contains("rt_::site(7, 5,"), "{printed}");
 }
 
 #[test]

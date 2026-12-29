@@ -6,7 +6,7 @@ use crate::abort::{Reason, Site, abort};
 use crate::context::Cx;
 use crate::diagnostics;
 use crate::show::Show;
-use crate::streams::{standard_error, standard_output};
+use crate::streams::{deliver_stdout, hold_stdout, standard_error, standard_output};
 
 const STANDARD_INPUT: &str = "standard input";
 
@@ -25,6 +25,23 @@ pub struct Fs;
 pub trait Output: Copy {
     fn name(self) -> &'static str;
     fn send(self, text: &str) -> io::Result<()>;
+
+    fn send_at(self, text: &str, line: bool, at: Site) {
+        before_other_handle();
+        let sent = if line {
+            self.send(&format!("{text}\n"))
+        } else {
+            self.send(text)
+        };
+        if sent.is_err() {
+            abort(
+                at,
+                Reason::Unwritten {
+                    stream: self.name(),
+                },
+            );
+        }
+    }
 }
 
 fn sent(mut stream: impl Write, text: &str) -> io::Result<()> {
@@ -39,6 +56,17 @@ impl Output for Stdout {
 
     fn send(self, text: &str) -> io::Result<()> {
         sent(standard_output(), text)
+    }
+
+    fn send_at(self, text: &str, line: bool, at: Site) {
+        if let Err(failed) = hold_stdout(text, line, at) {
+            abort(
+                failed,
+                Reason::Unwritten {
+                    stream: self.name(),
+                },
+            );
+        }
     }
 }
 
@@ -107,6 +135,7 @@ fn without_line_ending(line: &str) -> &str {
 
 pub fn read_line(_input: Stdin, at: Site, cx: &mut Cx) -> Result<Option<String>, IoError> {
     cx.check_depth(at);
+    before_other_handle();
     let mut bytes = Vec::new();
     cx.input()
         .read_until(b'\n', &mut bytes)
@@ -120,6 +149,7 @@ pub fn read_line(_input: Stdin, at: Site, cx: &mut Cx) -> Result<Option<String>,
 
 pub fn read_all(_input: Stdin, at: Site, cx: &mut Cx) -> Result<String, IoError> {
     cx.check_depth(at);
+    before_other_handle();
     let mut bytes = Vec::new();
     cx.input()
         .read_to_end(&mut bytes)
@@ -127,12 +157,12 @@ pub fn read_all(_input: Stdin, at: Site, cx: &mut Cx) -> Result<String, IoError>
     text(bytes, STANDARD_INPUT)
 }
 
-fn send<O: Output>(output: O, text: &str, at: Site) {
-    if output.send(text).is_err() {
+pub(crate) fn before_other_handle() {
+    if let Err(at) = deliver_stdout() {
         abort(
             at,
             Reason::Unwritten {
-                stream: output.name(),
+                stream: Stdout.name(),
             },
         );
     }
@@ -140,16 +170,31 @@ fn send<O: Output>(output: O, text: &str, at: Site) {
 
 pub fn print<O: Output>(output: O, line: &str, at: Site, cx: &mut Cx) {
     cx.check_depth(at);
-    send(output, &format!("{line}\n"), at);
+    output.send_at(line, true, at);
+}
+
+#[inline]
+pub fn print_int(_out: Stdout, number: i64, conversion: Site, at: Site, cx: &mut Cx) {
+    cx.check_depth(conversion);
+    cx.check_depth(at);
+    if let Err(failed) = crate::streams::hold_integer(number, at) {
+        abort(
+            failed,
+            Reason::Unwritten {
+                stream: Stdout.name(),
+            },
+        );
+    }
 }
 
 pub fn write<O: Output>(output: O, text: &str, at: Site, cx: &mut Cx) {
     cx.check_depth(at);
-    send(output, text, at);
+    output.send_at(text, false, at);
 }
 
 pub fn read_file(_fs: Fs, path: &str, at: Site, cx: &mut Cx) -> Result<String, IoError> {
     cx.check_depth(at);
+    before_other_handle();
     let bytes = fs::read(path).map_err(|error| failure(&error, path))?;
     text(bytes, path)
 }
@@ -162,6 +207,7 @@ pub fn write_file(
     cx: &mut Cx,
 ) -> Result<(), IoError> {
     cx.check_depth(at);
+    before_other_handle();
     fs::write(path, contents).map_err(|error| failure(&error, path))
 }
 
@@ -182,6 +228,7 @@ pub type MoveRefusal = (MoveFailure, RenamePath);
 
 pub fn rename_file(_fs: Fs, from: &str, to: &str, at: Site, cx: &mut Cx) -> Result<(), IoError> {
     cx.check_depth(at);
+    before_other_handle();
     move_file(Path::new(from), Path::new(to)).map_err(|(failure, named)| {
         let blamed = match named {
             RenamePath::From => from,

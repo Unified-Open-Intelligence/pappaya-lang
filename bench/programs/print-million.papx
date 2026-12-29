@@ -1,0 +1,7 @@
+function main(out: Stdout) {
+    var current = 1;
+    while current <= 1000000 {
+        print(out, to_string(current));
+        current = current + 1;
+    }
+}

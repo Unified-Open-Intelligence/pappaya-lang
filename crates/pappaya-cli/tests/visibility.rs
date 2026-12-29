@@ -836,8 +836,21 @@ fn limited(command: &mut Command) {
 #[cfg(unix)]
 #[test]
 fn a_failed_delivery_after_a_delivered_one_is_reported_at_the_later_print_in_both_engines() {
+    delivered_prefix(LATER_FAILURE_CASE, DELIVERED, LATER_PRINT);
+}
+
+#[cfg(unix)]
+#[test]
+fn a_partial_delivery_of_adjacent_writes_blames_the_first_missing_byte_in_both_engines() {
+    let case = "r18-handles/undelivered-output-at-first-write";
+    delivered_prefix(case, b"a", r#"write(out, "b")"#);
+    delivered_prefix(case, b"ab5", r#"print(out, to_string(sum))"#);
+}
+
+#[cfg(unix)]
+fn delivered_prefix(case: &str, delivered: &[u8], first_missing: &str) {
     let scratch = Scratch::new();
-    let (line, col) = place_of(LATER_FAILURE_CASE, LATER_PRINT);
+    let (line, col) = place_of(case, first_missing);
     let ending = Ending {
         status: ABORT_STATUS,
         report: Some(Report {
@@ -846,23 +859,16 @@ fn a_failed_delivery_after_a_delivered_one_is_reported_at_the_later_print_in_bot
             col,
         }),
     };
-    let answer = header(LATER_FAILURE_CASE).setup.stdin;
-    let room = usize::try_from(FILE_SIZE_LIMIT).expect("a small limit") - DELIVERED.len();
-    for (run, engine) in engines(LATER_FAILURE_CASE, &scratch).iter().enumerate() {
-        let (folder, mut command) = launched(
-            engine,
-            LATER_FAILURE_CASE,
-            &scratch,
-            &format!("later-{run}"),
-            &[],
-        );
+    let answer = header(case).setup.stdin;
+    let room = usize::try_from(FILE_SIZE_LIMIT).expect("a small limit") - delivered.len();
+    for (run, engine) in engines(case, &scratch).iter().enumerate() {
+        let (folder, mut command) = launched(engine, case, &scratch, &format!("later-{run}"), &[]);
         let kept = folder.with_extension("stdout");
         let mut filled = vec![b'.'; room];
-        fs::write(&kept, &filled).expect("a file filled to just under its limit");
-        let stdout = fs::OpenOptions::new()
-            .append(true)
-            .open(&kept)
-            .expect("the file opened for appending");
+        let mut stdout = fs::File::create(&kept).expect("an output file");
+        stdout
+            .write_all(&filled)
+            .expect("the offset is just under the limit");
         let (reader, writer) = io::pipe().expect("a pipe");
         command
             .stdin(given(&folder, &answer))
@@ -870,12 +876,12 @@ fn a_failed_delivery_after_a_delivered_one_is_reported_at_the_later_print_in_bot
             .stderr(Stdio::from(writer));
         limited(&mut command);
         let seen = ran(command, reader, None);
-        held_to(&seen, LATER_FAILURE_CASE, b"", &ending, engine);
-        filled.extend(DELIVERED);
+        held_to(&seen, case, b"", &ending, engine);
+        filled.extend(delivered);
         assert_eq!(
             fs::read(&kept).expect("the output file"),
             filled,
-            "under {} the first print is delivered whole",
+            "under {} the delivered prefix is exact",
             engine.name()
         );
     }
